@@ -1,0 +1,43 @@
+@layer limia.components {
+  .root {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    color: currentcolor;
+  }
+
+  .sm { --_size: var(--lm-size-icon-sm); }
+  .md { --_size: var(--lm-size-icon-md); }
+  .lg { --_size: var(--lm-size-icon-lg); }
+
+  .svg {
+    inline-size: 100%;
+    block-size: 100%;
+    animation: spin calc(var(--lm-duration-slow) * 3) linear infinite;
+  }
+
+  .track,
+  .arc {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.5;
+  }
+
+  .track { opacity: 0.2; }
+
+  .arc {
+    stroke-dasharray: 20 100;
+    stroke-linecap: round;
+  }
+
+  /* Spinning tells people something is happening, so it slows down
+     instead of stopping. */
+  @media (prefers-reduced-motion: reduce) {
+    .svg { animation-duration: calc(var(--lm-duration-base) * 12); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(1turn); }
+  }
+}

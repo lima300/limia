@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Button",
+    "path": "dist/index.js",
+    "import": "{ Button }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "2 kB"
+  },
+  {
+    "name": "TextField",
+    "path": "dist/index.js",
+    "import": "{ TextField }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "4.5 kB"
+  },
+  {
+    "name": "Dialog",
+    "path": "dist/index.js",
+    "import": "{ Dialog }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "3.5 kB"
+  },
+  {
+    "name": "Tabs (React Aria)",
+    "path": "dist/index.js",
+    "import": "{ Tabs, TabItem }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "26 kB"
+  },
+  {
+    "name": "IconButton + Tooltip (React Aria)",
+    "path": "dist/index.js",
+    "import": "{ IconButton }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "14 kB"
+  },
+  {
+    "name": "All components",
+    "path": "dist/index.js",
+    "import": "*",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "40 kB"
+  }
+]

@@ -1,0 +1,128 @@
+@layer limia.components {
+  .root {
+    inline-size: min(var(--_width), calc(100% - var(--lm-space-8)));
+    max-block-size: calc(100% - var(--lm-space-8));
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: var(--lm-radius-xl);
+    background: var(--lm-color-surface-raised);
+    color: var(--lm-color-text-primary);
+    box-shadow: var(--lm-elevation-3);
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--lm-duration-slow) var(--lm-ease-enter),
+      translate var(--lm-duration-slow) var(--lm-ease-enter),
+      overlay var(--lm-duration-slow) allow-discrete,
+      display var(--lm-duration-slow) allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 var(--lm-motion-distance);
+    }
+  }
+
+  .root:not([open]) {
+    opacity: 0;
+    translate: 0 var(--lm-motion-distance);
+    transition-timing-function: var(--lm-ease-exit);
+  }
+
+  .root[data-size="sm"] { --_width: 25rem; }
+  .root[data-size="md"] { --_width: 32rem; }
+  .root[data-size="lg"] { --_width: 45rem; }
+
+  .root::backdrop {
+    background: var(--lm-color-overlay-scrim);
+    opacity: 1;
+    transition:
+      opacity var(--lm-duration-slow) var(--lm-ease-enter),
+      overlay var(--lm-duration-slow) allow-discrete,
+      display var(--lm-duration-slow) allow-discrete;
+
+    @starting-style { opacity: 0; }
+  }
+
+  .root:not([open])::backdrop { opacity: 0; }
+
+  /* The page behind a modal doesn't scroll. */
+  :global(html):has(.root[open]) {
+    overflow: hidden;
+  }
+
+  .surface {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--lm-space-2) var(--lm-space-4);
+    padding: var(--lm-space-6);
+  }
+
+  .title {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: var(--lm-typography-heading-md-font-size);
+    font-weight: var(--lm-typography-heading-md-font-weight);
+    line-height: var(--lm-typography-heading-md-line-height);
+    letter-spacing: var(--lm-typography-heading-md-letter-spacing);
+  }
+
+  .description,
+  .body {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--lm-color-text-secondary);
+  }
+
+  .body { color: var(--lm-color-text-primary); }
+
+  .actions {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: var(--lm-space-3);
+    justify-content: flex-end;
+    padding-block-start: var(--lm-space-4);
+  }
+
+  /* Last in the DOM so it is never the first thing focused, but shown at the top. */
+  .close {
+    display: inline-grid;
+    grid-column: 2;
+    grid-row: 1;
+    place-items: center;
+    inline-size: var(--lm-size-control-sm);
+    block-size: var(--lm-size-control-sm);
+    margin-block-start: calc(var(--lm-space-1) * -1);
+    margin-inline-end: calc(var(--lm-space-2) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--lm-radius-md);
+    background: transparent;
+    color: var(--lm-color-text-secondary);
+    cursor: pointer;
+  }
+
+  .close:hover {
+    background: var(--lm-color-action-ghost-bg-hover);
+    color: var(--lm-color-text-primary);
+  }
+
+  .close > svg {
+    inline-size: var(--lm-size-icon-md);
+    block-size: var(--lm-size-icon-md);
+  }
+
+  @media (width < 40rem) {
+    .actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .root { border: var(--lm-border-width-1) solid CanvasText; }
+  }
+}

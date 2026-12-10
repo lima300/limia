@@ -1,0 +1,139 @@
+@layer limia.components {
+  .root {
+    --_bg: var(--lm-color-action-secondary-bg);
+    --_bg-hover: var(--lm-color-action-secondary-bg-hover);
+    --_fg: var(--lm-color-action-secondary-fg);
+    --_border: var(--lm-color-border-control);
+    --_border-hover: var(--lm-color-border-control-hover);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--lm-space-2);
+    min-block-size: var(--_height);
+    padding-block: var(--lm-space-1);
+    padding-inline: var(--_pad);
+    border: var(--lm-border-width-1) solid var(--_border);
+    border-radius: var(--lm-radius-md);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-family: inherit;
+    font-size: var(--lm-typography-label-md-font-size);
+    font-weight: var(--lm-typography-label-md-font-weight);
+    line-height: var(--lm-typography-label-md-line-height);
+    letter-spacing: var(--lm-typography-label-md-letter-spacing);
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--lm-duration-instant) var(--lm-ease-standard),
+      border-color var(--lm-duration-instant) var(--lm-ease-standard),
+      transform var(--lm-duration-instant) var(--lm-ease-standard);
+  }
+
+  .root[data-size="sm"] { --_height: var(--lm-size-control-sm); --_pad: var(--lm-space-3); }
+  .root[data-size="md"] { --_height: var(--lm-size-control-md); --_pad: var(--lm-space-4); }
+  .root[data-size="lg"] { --_height: var(--lm-size-control-lg); --_pad: var(--lm-space-5); }
+
+  .root[data-variant="primary"] {
+    --_bg: var(--lm-color-action-primary-bg);
+    --_bg-hover: var(--lm-color-action-primary-bg-hover);
+    --_fg: var(--lm-color-action-primary-fg);
+    --_border: var(--lm-color-action-primary-bg);
+    --_border-hover: var(--lm-color-action-primary-bg-hover);
+  }
+
+  .root[data-variant="ghost"] {
+    --_bg: transparent;
+    --_bg-hover: var(--lm-color-action-ghost-bg-hover);
+    --_fg: var(--lm-color-text-primary);
+    --_border: transparent;
+    --_border-hover: transparent;
+  }
+
+  .root[data-variant="danger"] {
+    --_bg: var(--lm-color-action-danger-bg);
+    --_bg-hover: var(--lm-color-action-danger-bg-hover);
+    --_fg: var(--lm-color-action-danger-fg);
+    --_border: var(--lm-color-action-danger-bg);
+    --_border-hover: var(--lm-color-action-danger-bg-hover);
+  }
+
+  .root[data-variant="accent"] {
+    --_bg: var(--lm-color-action-accent-bg);
+    --_bg-hover: var(--lm-color-action-accent-bg-hover);
+    --_fg: var(--lm-color-action-accent-fg);
+    --_border: var(--lm-color-action-accent-bg);
+    --_border-hover: var(--lm-color-action-accent-bg-hover);
+  }
+
+  .root:hover:not(.disabled, [data-loading]) {
+    background: var(--_bg-hover);
+    border-color: var(--_border-hover);
+  }
+
+  .root:active:not(.disabled, [data-loading]) {
+    transform: scale(0.98);
+  }
+
+  .disabled {
+    --_bg: var(--lm-color-action-disabled-bg);
+    --_fg: var(--lm-color-text-disabled);
+    --_border: var(--lm-color-action-disabled-bg);
+
+    cursor: not-allowed;
+  }
+
+  .root[data-variant="ghost"].disabled {
+    --_bg: transparent;
+    --_border: transparent;
+  }
+
+  .root[data-loading] { cursor: progress; }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .icon > svg {
+    inline-size: var(--lm-size-icon-sm);
+    block-size: var(--lm-size-icon-sm);
+  }
+
+  .root[data-size="lg"] .icon > svg {
+    inline-size: var(--lm-size-icon-md);
+    block-size: var(--lm-size-icon-md);
+  }
+
+  .label {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* Without a start icon, the spinner sits over the label, so the width
+     stays the same and the label stays in the accessibility tree. */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .root:has(.overlay) .label,
+  .root:has(.overlay) .icon {
+    opacity: 0;
+  }
+
+  .full { inline-size: 100%; }
+
+  @media (width < 40rem) {
+    .fullMobile { inline-size: 100%; }
+  }
+
+  @media (forced-colors: active) {
+    .root { border-color: ButtonText; }
+    .disabled { border-color: GrayText; color: GrayText; }
+  }
+}

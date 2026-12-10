@@ -1,0 +1,75 @@
+@layer limia.components {
+  .root {
+    --_bg: var(--lm-color-surface-sunken);
+    --_fg: var(--lm-color-text-secondary);
+    --_border: var(--lm-color-border-subtle);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lm-space-1);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+    padding-block: var(--lm-space-0-5);
+    padding-inline: var(--lm-space-2);
+    border: var(--lm-border-width-1) solid var(--_border);
+    border-radius: var(--lm-radius-full);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--lm-typography-label-md-font-size);
+    font-weight: var(--lm-font-weight-medium);
+    line-height: var(--lm-typography-label-md-line-height);
+    vertical-align: middle;
+  }
+
+  .root[data-size="sm"] {
+    padding-block: 0;
+    padding-inline: var(--lm-space-1);
+    font-size: var(--lm-typography-caption-font-size);
+    line-height: var(--lm-typography-caption-line-height);
+  }
+
+  .root[data-tone="brand"] {
+    --_bg: var(--lm-color-highlight-bg);
+    --_fg: var(--lm-color-highlight-fg);
+    --_border: var(--lm-color-highlight-bg);
+  }
+
+  .root[data-tone="success"] {
+    --_bg: var(--lm-color-feedback-success-bg);
+    --_fg: var(--lm-color-feedback-success-text);
+    --_border: var(--lm-color-feedback-success-border);
+  }
+
+  .root[data-tone="warning"] {
+    --_bg: var(--lm-color-feedback-warning-bg);
+    --_fg: var(--lm-color-feedback-warning-text);
+    --_border: var(--lm-color-feedback-warning-border);
+  }
+
+  .root[data-tone="danger"] {
+    --_bg: var(--lm-color-feedback-danger-bg);
+    --_fg: var(--lm-color-feedback-danger-text);
+    --_border: var(--lm-color-feedback-danger-border);
+  }
+
+  .root[data-tone="info"] {
+    --_bg: var(--lm-color-feedback-info-bg);
+    --_fg: var(--lm-color-feedback-info-text);
+    --_border: var(--lm-color-feedback-info-border);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .icon > svg {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  @media (forced-colors: active) {
+    .root { border-color: CanvasText; }
+  }
+}

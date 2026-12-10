@@ -4,7 +4,7 @@
 
 Visual identity and design system of **LIMIA**, the personal brand of Otávio Lima, a Brazilian frontend developer.
 
-> **Status:** Phase 2 (tokens) is implemented; components come in Phase 3. The identity is still a **proposal to validate**. Nothing here has been tested with people yet. Color contrast was calculated by script, which is not a conformance claim.
+> **Status:** Phases 2 (tokens) and 3 (P0 components) are implemented; manual screen reader testing is still to do. The identity is still a **proposal to validate**. Nothing here has been tested with people yet. Color contrast was calculated by script, which is not a conformance claim.
 
 **Essence:** "Cuidar bem, crescer junto" (take good care, grow together). **Promise:** "Bem-feito, para todo mundo" (well made, for everyone).
 
@@ -47,6 +47,9 @@ pnpm check
 | [`@limia/tokens`](packages/tokens) | Tokens in CSS, JS and JSON; `createTheme` for custom themes; contrast report |
 | [`@limia/fonts`](packages/fonts) | Self-hosted Fraunces and Atkinson Hyperlegible, with metric-adjusted fallbacks |
 | [`@limia/stylelint-config`](packages/stylelint-config) | Rules that make components use semantic tokens only |
+| [`@limia/react`](packages/react) | P0 React components, with Storybook, tests in Chrome and axe in every theme |
+
+Storybook: `pnpm --filter @limia/react storybook` (port 6006). End-to-end checks (axe, visual, reflow, 30% longer text): `pnpm --filter @limia/react test:e2e`. Tests use the installed Google Chrome.
 
 Theme demo: run `python3 -m http.server 4174 --directory packages` and open `http://localhost:4174/tokens/demo/`.
 

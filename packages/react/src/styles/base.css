@@ -1,0 +1,41 @@
+@layer limia.reset, limia.tokens, limia.components, limia.theme;
+
+
+/* LIMIA base styles: a small reset and page defaults. Lowest layer, so any
+   component or app rule wins. */
+@layer limia.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :root {
+    color-scheme: light dark;
+    background: var(--lm-color-bg-page);
+    color: var(--lm-color-text-primary);
+    font-family: var(--lm-font-family-sans);
+    font-size: var(--lm-typography-body-md-font-size);
+    line-height: var(--lm-typography-body-md-line-height);
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+
+  [data-theme="light"] { color-scheme: light; }
+  [data-theme="dark"] { color-scheme: dark; }
+
+  body {
+    margin: 0;
+  }
+
+  ::selection {
+    background: var(--lm-color-selection-bg);
+    color: var(--lm-color-selection-fg);
+  }
+
+  :focus-visible {
+    outline: var(--lm-focus-width) solid var(--lm-color-focus-ring);
+    outline-offset: var(--lm-focus-offset);
+    box-shadow: 0 0 0 var(--lm-focus-halo-width) var(--lm-color-focus-halo);
+  }
+}

@@ -1,0 +1,20 @@
+@layer limia.components {
+  .control { padding-inline: 0; }
+
+  .select {
+    appearance: none;
+    padding-inline: var(--lm-space-3) calc(var(--lm-space-3) + var(--lm-size-icon-sm) + var(--lm-space-2));
+    cursor: pointer;
+  }
+
+  .select:disabled { cursor: not-allowed; }
+
+  .chevron {
+    position: absolute;
+    inset-inline-end: var(--lm-space-3);
+    inline-size: var(--lm-size-icon-sm);
+    block-size: var(--lm-size-icon-sm);
+    color: var(--lm-color-text-secondary);
+    pointer-events: none;
+  }
+}

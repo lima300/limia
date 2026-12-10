@@ -1,0 +1,30 @@
+@layer limia.components {
+  .root {
+    z-index: var(--lm-layer-tooltip);
+    max-inline-size: min(20rem, calc(100vw - var(--lm-space-8)));
+    padding-block: var(--lm-space-1);
+    padding-inline: var(--lm-space-2);
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-color-surface-inverse);
+    color: var(--lm-color-text-inverse);
+    font-size: var(--lm-typography-body-sm-font-size);
+    line-height: var(--lm-typography-body-sm-line-height);
+    box-shadow: var(--lm-elevation-2);
+    transition:
+      opacity var(--lm-duration-fast) var(--lm-ease-enter),
+      translate var(--lm-duration-fast) var(--lm-ease-enter);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--lm-motion-distance) / 2);
+    }
+  }
+
+  .root[data-placement="bottom"] {
+    @starting-style { translate: 0 calc(var(--lm-motion-distance) / -2); }
+  }
+
+  @media (forced-colors: active) {
+    .root { border: var(--lm-border-width-1) solid CanvasText; }
+  }
+}

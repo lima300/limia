@@ -28,3 +28,21 @@ jobs:
       - run: pnpm check
       - name: Color docs up to date
         run: node scripts/palette.mjs --check
+      - name: Bundle budgets
+        run: pnpm --filter @limia/react size
+
+  stories:
+    # axe in 5 themes, primitive-color scan, reflow at 320px and 30% longer
+    # text, on every Storybook story. Uses the runner's Google Chrome.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run build --filter=@limia/react...
+      - run: pnpm --filter @limia/react test:e2e

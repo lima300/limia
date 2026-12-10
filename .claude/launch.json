@@ -24,6 +24,22 @@
         "packages"
       ],
       "port": 4174
+    },
+    {
+      "name": "storybook",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "packages/react",
+        "exec",
+        "storybook",
+        "dev",
+        "-p",
+        "6006",
+        "--ci",
+        "--no-open"
+      ],
+      "port": 6006
     }
   ]
 }

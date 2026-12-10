@@ -1,0 +1,110 @@
+@layer limia.components {
+  .root {
+    --_box: 1.25rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-1);
+  }
+
+  .row {
+    display: inline-flex;
+    gap: var(--lm-space-2);
+    align-items: flex-start;
+    min-block-size: var(--lm-size-target-min);
+    padding-block: calc((var(--lm-size-target-min) - var(--_box)) / 2);
+    color: var(--lm-color-text-primary);
+    cursor: pointer;
+  }
+
+  .row:has(.input:disabled) {
+    color: var(--lm-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .box {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    inline-size: var(--_box);
+    block-size: var(--_box);
+  }
+
+  .label {
+    font-size: var(--lm-typography-body-md-font-size);
+    line-height: var(--_box);
+  }
+
+  .input {
+    appearance: none;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    border: var(--lm-border-width-2) solid var(--lm-color-border-control);
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-color-surface-default);
+    cursor: inherit;
+    transition:
+      background-color var(--lm-duration-fast) var(--lm-ease-standard),
+      border-color var(--lm-duration-fast) var(--lm-ease-standard);
+  }
+
+  .row:hover .input:not(:disabled) { border-color: var(--lm-color-border-control-hover); }
+
+  .input:checked,
+  .input:indeterminate {
+    border-color: var(--lm-color-control-checked);
+    background: var(--lm-color-control-checked);
+  }
+
+  .input[aria-invalid="true"]:not(:checked) { border-color: var(--lm-color-feedback-danger-border); }
+
+  .input:disabled {
+    border-color: var(--lm-color-border-subtle);
+    background: var(--lm-color-action-disabled-bg);
+  }
+
+  .mark {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
+
+  .check,
+  .dash {
+    fill: none;
+    stroke: var(--lm-color-control-check-fg);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .check {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--lm-duration-fast) var(--lm-ease-enter);
+  }
+
+  .dash { opacity: 0; }
+
+  .input:checked:not(:indeterminate) + .mark .check { stroke-dashoffset: 0; }
+  .input:indeterminate + .mark .dash { opacity: 1; }
+
+  .input:disabled + .mark .check,
+  .input:disabled + .mark .dash { stroke: var(--lm-color-text-disabled); }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-1);
+    padding-inline-start: calc(var(--_box) + var(--lm-space-2));
+  }
+
+  @media (forced-colors: active) {
+    .input { border-color: CanvasText; }
+    .input:checked, .input:indeterminate { background: Highlight; border-color: Highlight; }
+    .check, .dash { stroke: HighlightText; }
+  }
+}

@@ -1,0 +1,13 @@
+@layer limia.components {
+  .control {
+    align-items: stretch;
+    padding-block: var(--lm-space-2);
+  }
+
+  .input {
+    min-block-size: calc(var(--lm-typography-body-md-line-height) * 3);
+    line-height: var(--lm-typography-body-md-line-height);
+    resize: vertical;
+    field-sizing: content;
+  }
+}

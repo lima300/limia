@@ -1,0 +1,144 @@
+@layer limia.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-1);
+    min-inline-size: 0;
+  }
+
+  .label {
+    padding: 0;
+    color: var(--lm-color-text-primary);
+    font-size: var(--lm-typography-label-md-font-size);
+    font-weight: var(--lm-typography-label-md-font-weight);
+    line-height: var(--lm-typography-label-md-line-height);
+    letter-spacing: var(--lm-typography-label-md-letter-spacing);
+  }
+
+  .optional {
+    color: var(--lm-color-text-secondary);
+    font-weight: var(--lm-font-weight-regular);
+  }
+
+  .meta {
+    display: flex;
+    gap: var(--lm-space-3);
+    justify-content: space-between;
+  }
+
+  .description,
+  .error {
+    margin: 0;
+    font-size: var(--lm-typography-body-sm-font-size);
+    line-height: var(--lm-typography-body-sm-line-height);
+  }
+
+  .description { color: var(--lm-color-text-secondary); }
+
+  .error {
+    display: flex;
+    gap: var(--lm-space-1);
+    align-items: flex-start;
+    color: var(--lm-color-feedback-danger-text);
+  }
+
+  .errorIcon {
+    flex: none;
+    inline-size: var(--lm-size-icon-sm);
+    block-size: var(--lm-size-icon-sm);
+    --_nudge: 0.15em;
+
+    margin-block-start: var(--_nudge);
+  }
+
+  /* The box around text inputs, textareas and selects. The focus ring sits on
+     the box, so icons and buttons inside it are part of the field. */
+  .control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--lm-space-2);
+    min-block-size: var(--_height, var(--lm-size-control-md));
+    padding-inline: var(--lm-space-3);
+    border: var(--lm-border-width-1) solid var(--lm-color-border-control);
+    border-radius: var(--lm-radius-md);
+    background: var(--lm-color-surface-default);
+    color: var(--lm-color-text-primary);
+    transition: border-color var(--lm-duration-instant) var(--lm-ease-standard);
+  }
+
+  .control[data-size="sm"] { --_height: var(--lm-size-control-sm); }
+  .control[data-size="lg"] { --_height: var(--lm-size-control-lg); }
+
+  .control:hover { border-color: var(--lm-color-border-control-hover); }
+
+  .control:has(:focus-visible:not(button)) {
+    border-color: var(--lm-color-border-strong);
+    outline: var(--lm-focus-width) solid var(--lm-color-focus-ring);
+    outline-offset: var(--lm-focus-offset);
+    box-shadow: 0 0 0 var(--lm-focus-halo-width) var(--lm-color-focus-halo);
+  }
+
+  .control[data-invalid] {
+    border-color: var(--lm-color-feedback-danger-border);
+    border-width: var(--lm-border-width-2);
+  }
+
+  .control[data-disabled] {
+    border-color: var(--lm-color-border-subtle);
+    background: var(--lm-color-action-disabled-bg);
+    color: var(--lm-color-text-disabled);
+  }
+
+  .control[data-readonly] {
+    background: var(--lm-color-surface-sunken);
+  }
+
+  .input {
+    flex: 1;
+    min-inline-size: 0;
+    align-self: stretch;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--lm-typography-body-md-font-size);
+  }
+
+  .input:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .input::placeholder {
+    color: var(--lm-color-text-muted);
+    opacity: 1;
+  }
+
+  .adornment {
+    display: inline-flex;
+    flex: none;
+    color: var(--lm-color-text-secondary);
+  }
+
+  .adornment > svg {
+    inline-size: var(--lm-size-icon-sm);
+    block-size: var(--lm-size-icon-sm);
+  }
+
+  .counter {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-body-sm-font-size);
+    line-height: var(--lm-typography-body-sm-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .counter[data-over] { color: var(--lm-color-feedback-danger-text); }
+
+  @media (forced-colors: active) {
+    .control { border-color: FieldText; }
+  }
+}

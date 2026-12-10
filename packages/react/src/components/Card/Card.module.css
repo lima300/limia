@@ -1,0 +1,126 @@
+@layer limia.components {
+  .root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
+    border-radius: var(--lm-radius-lg);
+    background: var(--lm-color-surface-default);
+    color: var(--lm-color-text-primary);
+    transition:
+      box-shadow var(--lm-duration-base) var(--lm-ease-standard),
+      border-color var(--lm-duration-base) var(--lm-ease-standard);
+  }
+
+  .media > :is(img, svg, video, picture) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .root[data-variant="featured"] .media {
+    margin: var(--lm-space-5) var(--lm-space-5) 0;
+    overflow: hidden;
+    border-radius: var(--lm-radius-arch);
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--lm-space-2);
+    padding: var(--lm-space-5);
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-caption-font-size);
+    font-weight: var(--lm-font-weight-semibold);
+    line-height: var(--lm-typography-caption-line-height);
+    letter-spacing: var(--lm-typography-caption-letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--lm-typography-heading-sm-font-size);
+    font-weight: var(--lm-typography-heading-sm-font-weight);
+    line-height: var(--lm-typography-heading-sm-line-height);
+    letter-spacing: var(--lm-typography-heading-sm-letter-spacing);
+    overflow-wrap: break-word;
+  }
+
+  .root[data-variant="featured"] .title {
+    font-family: var(--lm-font-family-display);
+    font-size: var(--lm-typography-heading-md-font-size);
+    line-height: var(--lm-typography-heading-md-line-height);
+  }
+
+  .description {
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-body-md-font-size);
+    line-height: var(--lm-typography-body-md-line-height);
+  }
+
+  .description > :first-child { margin-block-start: 0; }
+  .description > :last-child { margin-block-end: 0; }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lm-space-2);
+    align-items: center;
+    margin-block-start: auto;
+    padding-block-start: var(--lm-space-2);
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-body-sm-font-size);
+    line-height: var(--lm-typography-body-sm-line-height);
+  }
+
+  .actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lm-space-2);
+    padding-block-start: var(--lm-space-2);
+  }
+
+  /* One link covers the card, so there are no nested interactive elements. */
+  .link {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+
+  .link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .linked:hover {
+    border-color: var(--lm-color-border-strong);
+    box-shadow: var(--lm-elevation-1);
+  }
+
+  .linked:hover .link {
+    text-decoration-line: underline;
+    text-decoration-color: var(--lm-color-link-underline);
+    text-decoration-thickness: var(--lm-border-width-2);
+    text-underline-offset: 0.2em;
+  }
+
+  .linked:has(.link:focus-visible) {
+    outline: var(--lm-focus-width) solid var(--lm-color-focus-ring);
+    outline-offset: var(--lm-focus-offset);
+    box-shadow: 0 0 0 var(--lm-focus-halo-width) var(--lm-color-focus-halo);
+  }
+
+  @media (forced-colors: active) {
+    .root { border-color: CanvasText; }
+  }
+}

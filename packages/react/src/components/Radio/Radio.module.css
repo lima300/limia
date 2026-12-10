@@ -1,0 +1,89 @@
+@layer limia.components {
+  .group {
+    --_box: 1.25rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-1);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-0-5);
+  }
+
+  .options[data-orientation="horizontal"] {
+    flex-flow: row wrap;
+    column-gap: var(--lm-space-5);
+  }
+
+  .row {
+    display: inline-flex;
+    gap: var(--lm-space-2);
+    align-items: flex-start;
+    min-block-size: var(--lm-size-target-min);
+    padding-block: calc((var(--lm-size-target-min) - var(--_box)) / 2);
+    color: var(--lm-color-text-primary);
+    cursor: pointer;
+  }
+
+  .row:has(.input:disabled) {
+    color: var(--lm-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .label {
+    font-size: var(--lm-typography-body-md-font-size);
+    line-height: var(--_box);
+  }
+
+  .input {
+    appearance: none;
+    display: inline-grid;
+    flex: none;
+    place-content: center;
+    inline-size: var(--_box);
+    block-size: var(--_box);
+    margin: 0;
+    border: var(--lm-border-width-2) solid var(--lm-color-border-control);
+    border-radius: var(--lm-radius-full);
+    background: var(--lm-color-surface-default);
+    cursor: inherit;
+    transition: border-color var(--lm-duration-fast) var(--lm-ease-standard);
+  }
+
+  .input::before {
+    content: "";
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: var(--lm-radius-full);
+    background: var(--lm-color-control-checked);
+    scale: 0;
+    transition: scale var(--lm-duration-fast) var(--lm-ease-enter);
+  }
+
+  .row:hover .input:not(:disabled) { border-color: var(--lm-color-border-control-hover); }
+  .input:checked { border-color: var(--lm-color-control-checked); }
+  .input:checked::before { scale: 1; }
+
+  .group[aria-invalid="true"] .input:not(:checked) { border-color: var(--lm-color-feedback-danger-border); }
+
+  .input:disabled {
+    border-color: var(--lm-color-border-subtle);
+    background: var(--lm-color-action-disabled-bg);
+  }
+
+  .input:disabled::before { background: var(--lm-color-text-disabled); }
+
+  .meta { padding-inline-start: calc(var(--_box) + var(--lm-space-2)); }
+
+  @media (forced-colors: active) {
+    .input { border-color: CanvasText; }
+    .input::before { background: Highlight; }
+  }
+}

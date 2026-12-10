@@ -1,0 +1,70 @@
+@layer limia.components {
+  .box {
+    padding-block: var(--_pb, 0);
+    padding-inline: var(--_pi, 0);
+    border-radius: var(--_radius, 0);
+    box-shadow: var(--_shadow, none);
+  }
+
+  .box[data-border] { border: var(--lm-border-width-1) solid var(--lm-color-border-subtle); }
+  .box[data-surface="page"] { background: var(--lm-color-bg-page); }
+  .box[data-surface="default"] { background: var(--lm-color-surface-default); }
+  .box[data-surface="raised"] { background: var(--lm-color-surface-raised); }
+  .box[data-surface="sunken"] { background: var(--lm-color-surface-sunken); }
+
+  .box[data-surface="inverse"] {
+    background: var(--lm-color-surface-inverse);
+    color: var(--lm-color-text-inverse);
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--_gap);
+    align-items: var(--_align, stretch);
+    justify-content: var(--_justify, flex-start);
+    min-inline-size: 0;
+  }
+
+  .stack[data-direction="row"] { flex-direction: row; }
+  .stack[data-wrap] { flex-wrap: wrap; }
+
+  :is(ul, ol).stack,
+  :is(ul, ol).grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .grid {
+    --_n: var(--_cols, 1);
+
+    display: grid;
+    grid-template-columns: repeat(var(--_n), minmax(0, 1fr));
+    gap: var(--_gap);
+  }
+
+  @media (width >= 40rem) { .grid { --_n: var(--_cols-sm, var(--_cols, 1)); } }
+  @media (width >= 48rem) { .grid { --_n: var(--_cols-md, var(--_cols-sm, var(--_cols, 1))); } }
+  @media (width >= 64rem) { .grid { --_n: var(--_cols-lg, var(--_cols-md, var(--_cols-sm, var(--_cols, 1)))); } }
+  @media (width >= 80rem) { .grid { --_n: var(--_cols-xl, var(--_cols-lg, var(--_cols-md, var(--_cols-sm, var(--_cols, 1))))); } }
+
+  .grid[data-auto] {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--_min), 100%), 1fr));
+  }
+
+  .container {
+    inline-size: 100%;
+    max-inline-size: var(--_max);
+    margin-inline: auto;
+    padding-inline: var(--lm-space-4);
+  }
+
+  @media (width >= 48rem) {
+    .container { padding-inline: var(--lm-space-6); }
+  }
+
+  .container[data-size="prose"] { --_max: calc(var(--lm-container-prose) + var(--lm-space-12)); }
+  .container[data-size="content"] { --_max: calc(var(--lm-container-content) + var(--lm-space-12)); }
+  .container[data-size="wide"] { --_max: calc(var(--lm-container-wide) + var(--lm-space-12)); }
+}

@@ -1,0 +1,54 @@
+@layer limia.components {
+  .root {
+    --_delay: 300ms;
+    --_step: 1ms;
+    --_line-gap: 0.25em;
+
+    display: block;
+    inline-size: 100%;
+    block-size: 1em;
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-color-skeleton-bg);
+    animation:
+      appear var(--_step) linear var(--_delay) both,
+      pulse calc(var(--lm-duration-expressive) * 2.5) var(--lm-ease-standard) var(--_delay) infinite alternate;
+  }
+
+  .root[data-shape="text"] {
+    block-size: 0.75em;
+    margin-block: var(--_line-gap);
+  }
+
+  .root[data-shape="rect"] {
+    block-size: 6rem;
+    border-radius: var(--lm-radius-md);
+  }
+
+  .root[data-shape="circle"] {
+    inline-size: var(--lm-size-control-md);
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: var(--lm-radius-full);
+  }
+
+  .stack {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .stack > .root:last-child:not(:first-child) { inline-size: 70%; }
+
+  @keyframes appear {
+    from { visibility: hidden; }
+    to { visibility: visible; }
+  }
+
+  @keyframes pulse {
+    to { opacity: 0.5; }
+  }
+
+  /* No pulse with reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .root { animation: appear var(--_step) linear var(--_delay) both; }
+  }
+}

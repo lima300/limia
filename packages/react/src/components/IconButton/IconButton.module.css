@@ -1,0 +1,21 @@
+@layer limia.components {
+  .root[data-size] {
+    --_pad: 0;
+
+    inline-size: var(--_height);
+    flex: none;
+  }
+
+  /* On touch screens the hit area grows to 44px without changing the look. */
+  @media (pointer: coarse) {
+    .root::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      inline-size: max(100%, var(--lm-size-target-touch));
+      block-size: max(100%, var(--lm-size-target-touch));
+      translate: -50% -50%;
+    }
+  }
+}

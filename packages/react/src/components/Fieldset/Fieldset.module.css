@@ -1,0 +1,17 @@
+@layer limia.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-1);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-0-5);
+  }
+}

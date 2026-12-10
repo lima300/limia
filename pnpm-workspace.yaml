@@ -1,5 +1,7 @@
 packages:
   - "packages/*"
   - "apps/*"
+allowBuilds:
+  esbuild: true
 minimumReleaseAgeExclude:
   - "@types/node@22.20.8"

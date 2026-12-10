@@ -1,0 +1,25 @@
+@layer limia.components {
+  .input[type="search"]::-webkit-search-decoration { appearance: none; }
+
+  .reveal {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--lm-size-target-min);
+    block-size: var(--lm-size-target-min);
+    margin-inline-end: calc(var(--lm-space-1) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--lm-radius-sm);
+    background: transparent;
+    color: var(--lm-color-text-secondary);
+    cursor: pointer;
+  }
+
+  .reveal:hover { color: var(--lm-color-text-primary); }
+
+  .reveal > svg {
+    inline-size: var(--lm-size-icon-sm);
+    block-size: var(--lm-size-icon-sm);
+  }
+}

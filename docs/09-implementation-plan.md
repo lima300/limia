@@ -52,6 +52,19 @@ F0 Validation ─► F1 Identity ─► F2 Tokens ─► F3 P0 components ─►
 **Depends on:** F2.
 **Completion criteria:** zero axe violations in the stories, also in a test theme; visual regression run on a second theme, proving that no component reads a primitive color; all states documented; manual test with VoiceOver and NVDA recorded per component; ADR on React Aria written; test with 30% longer text without breaking.
 
+**Status (2026-12-10):** built in `packages/react`; the manual screen reader tests are still to do.
+
+| Criterion | Status |
+|---|---|
+| Zero axe violations, also in a test theme | Done: 72 stories × 5 themes (LIMIA light and dark, ocean, graphite dark, contrast), 0 violations |
+| Visual regression on a second theme; no primitive colors | Done: 144 baselines (LIMIA light and ocean). A runtime scan also checks that no element in ocean or graphite dark shows a LIMIA ramp color, and fails when one is planted |
+| All states documented | Done: one story per variant and state, in Storybook |
+| Manual test with VoiceOver and NVDA per component | **Pending:** needs a person with the screen readers. Log in [packages/react/ACCESSIBILITY.md](../packages/react/ACCESSIBILITY.md#manual-test-log) |
+| ADR on React Aria | Done: [ADR 0004](adr/0004-react-aria.md) accepted, with measured bundle sizes |
+| 30% longer text without breaking | Done: every story, with all text grown 30% at 390px; plus reflow at 320px |
+
+Visual comparisons run on macOS only for now; CI skips them until Linux baselines exist.
+
 ## F4 — Documentation and portfolio (2 weeks)
 
 **Deliverables:** documentation site; personal introduction page ([8.1](08-applications.md#81-personal-introduction-page)) live, using only the system; first lesson of the educational experience ([8.3](08-applications.md#83-educational-experience)).
