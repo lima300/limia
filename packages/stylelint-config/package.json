@@ -1,7 +1,7 @@
 {
   "name": "@limia/stylelint-config",
   "version": "0.1.0",
-  "description": "Regras de stylelint da LIMIA: componentes usam só tokens, e só tokens semânticos de cor.",
+  "description": "LIMIA stylelint rules: components use tokens only, and only semantic color tokens.",
   "type": "module",
   "license": "MIT",
   "files": ["index.js", "plugin.js"],

@@ -1,15 +1,15 @@
-# 0006. Portfólio em Astro, separado do Playground
+# 0006. Portfolio in Astro, separate from the Playground
 
-**Status:** proposto (decisão final no início da Fase 4) · **Data:** 2026-12-10
+**Status:** proposed (final decision at the start of Phase 4) · **Date:** 2026-12-10
 
-## Recomendação
+## Recommendation
 
-**Astro** para o portfólio e uma aplicação React (Vite) separada para o Playground.
+**Astro** for the portfolio and a separate React (Vite) application for the Playground.
 
-## Por quê
+## Why
 
-O portfólio é conteúdo com poucos trechos interativos; o Playground é uma aplicação com estado, streaming e chamadas a um modelo. Separar mantém o portfólio leve. Se o Playground precisar de rotas de servidor (por exemplo, para guardar a chave da API do modelo fora do navegador), a alternativa é **Next.js para os dois**.
+The portfolio is content with a few interactive parts; the Playground is an application with state, streaming and calls to a model. Keeping them separate keeps the portfolio light. If the Playground needs server routes (for example, to keep the model's API key out of the browser), the alternative is **Next.js for both**.
 
-## A confirmar na Fase 4
+## To confirm in Phase 4
 
-Onde roda a chamada ao modelo da Fase 5, porque é ela que decide se precisamos de servidor.
+Where the Phase 5 model call runs, because that is what decides whether we need a server.

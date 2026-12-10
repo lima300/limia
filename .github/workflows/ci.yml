@@ -20,11 +20,11 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Build, typecheck e testes de todos os pacotes. Inclui:
-      # - contraste de todos os pares, no tema LIMIA (modo estrito) e nos temas de teste;
-      # - CSS do Style Dictionary idêntico ao createTheme, papel por papel;
-      # - orçamento de fontes (120 KB na primeira visita);
-      # - regras de stylelint que bloqueiam valores soltos e cores primitivas.
+      # Build, typecheck and tests for every package. Includes:
+      # - contrast for every pair, in the LIMIA theme (strict mode) and the test themes;
+      # - Style Dictionary CSS identical to createTheme, role by role;
+      # - font budget (120 KB on first visit);
+      # - stylelint rules that block raw values and primitive colors.
       - run: pnpm check
-      - name: Documentação de cores em dia
+      - name: Color docs up to date
         run: node scripts/palette.mjs --check

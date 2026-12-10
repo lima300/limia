@@ -1,0 +1,77 @@
+# 9. Phased implementation plan
+
+The original 6-week plan (design system + AI layer) gains a validation phase and an identity phase. Total estimate: **10 to 11 weeks** at the pace of a side project alongside work.
+
+```
+F0 Validation ─► F1 Identity ─► F2 Tokens ─► F3 P0 components ─► F4 Docs + portfolio ─► F5 AI layer ─► F6 Final validation
+   1 wk            1–2 wk          1 wk         2 wk                 2 wk                   2 wk           1 wk
+                     └──────── F2 can start in parallel with the end of F1 (the colors already exist) ──┘
+```
+
+## F0 — Strategy validation (1 week)
+
+**Deliverables:**
+- Perception test with 5 to 8 people (recruiters and tech leads, devs, people learning): show the Corte territory and the other two, collect adjectives.
+- Symbol test: show it at 16, 32 and 160px to people who do not know the brand and ask "what do you see?".
+- Prior-rights search: INPI (classes 9, 41 and 42), domain, npm name (`limia`, `@limia/*`), GitHub and social networks.
+- Typography test: Fraunces × Newsreader in a real hero, with PT-BR sentences.
+
+**Depends on:** nothing.
+**Completion criteria:**
+- At least 4 of the 5 target attributes come up spontaneously; no "is not" attribute comes up for more than one person.
+- The Rodela lapidada is described as sophisticated, elegant or well-made by at least 3 of 5 people, and as a juice or food brand by at most 1.
+- Name with no blocking conflict in the relevant classes (or a documented decision to go ahead anyway).
+
+## F1 — Identity (1 to 2 weeks)
+
+**Deliverables:** Rodela lapidada redrawn in Figma with the optical corrections from [section 4.2](04-symbol-and-identity.md#42-the-symbol-rodela-lapidada); "limia" wordmark drawn; horizontal, vertical and reduced versions; favicon and icon files; brand guidelines page.
+**Depends on:** F0.
+**Completion criteria:** all files from [section 4.7](04-symbol-and-identity.md#47-favicon-and-app-icon) exported; symbol checked at 16px in the light and dark themes; misuse documented with examples.
+
+## F2 — Token foundation (1 week)
+
+**Deliverables:** monorepo (pnpm + Turborepo) with the stack from [12](12-tech-stack.md); ADRs for the open decisions ([docs/adr](adr/README.md)); `packages/tokens` with primitives, semantics (light and dark) and a Style Dictionary build (CSS, TS, JSON); `createTheme` with a contrast report ([6.8](06-tokens.md#68-custom-themes)); `scripts/palette.mjs` integrated into CI; Figma variables synced; self-hosted fonts with adjusted fallbacks.
+**Depends on:** palette (ready) and the F0 typography decision.
+**Completion criteria:** CI fails contrast below the minimum; theme switching without reloading the page; stylelint blocks loose values; Figma and code with the same names; the LIMIA theme is defined with `createTheme` and comes out identical to the current values; three test themes (cool, angular, high contrast) are generated with no failing pair.
+
+**Status (2026-12-10):** done, except for the Figma sync.
+
+| Criterion | Status |
+|---|---|
+| CI fails contrast below the minimum | Done: LIMIA in strict mode, 29 pairs × 2 modes per theme |
+| Theme switching without reloading the page | Done: checked in the browser with `packages/tokens/demo` |
+| stylelint blocks loose values | Done: `@limia/stylelint-config`, 16 tests |
+| LIMIA with `createTheme`, identical to the current values | Done: the 88 primitive colors match those from phase 1; CSS and `createTheme` match role by role |
+| Three test themes with no failing pair | Done: ocean, graphite and contrast, with no adjustments |
+| Self-hosted fonts with adjusted fallbacks | Done: 111.5 KB on the first visit |
+| Figma and code with the same names | **Pending:** the Starter plan quota ran out. `dist/json/limia.dtcg.json` is ready to import; see [figma-status](../design/figma-status.md) |
+
+## F3 — P0 components (2 weeks)
+
+**Deliverables:** the P0 components from the [inventory](07-components.md#71-prioritized-inventory), with Storybook, tests (Vitest + Testing Library, Playwright + axe, visual regression) and keyboard and screen reader documentation.
+**Depends on:** F2.
+**Completion criteria:** zero axe violations in the stories, also in a test theme; visual regression run on a second theme, proving that no component reads a primitive color; all states documented; manual test with VoiceOver and NVDA recorded per component; ADR on React Aria written; test with 30% longer text without breaking.
+
+## F4 — Documentation and portfolio (2 weeks)
+
+**Deliverables:** documentation site; personal introduction page ([8.1](08-applications.md#81-personal-introduction-page)) live, using only the system; first lesson of the educational experience ([8.3](08-applications.md#83-educational-experience)).
+**Depends on:** F1 and F3.
+**Completion criteria:** Lighthouse ≥ 95 in accessibility and performance; LCP < 2.0s and INP < 200ms on simulated 4G; full keyboard navigation; dark and light themes checked.
+
+## F5 — AI layer (2 weeks)
+
+**Deliverables:** component manifest; JSON Schema for the UI tree; validator; renderer; playground ([8.2](08-applications.md#82-product-interface-limia-playground)) with theme builder; MCP server; eval suite in CI.
+**Depends on:** F3 (stable components).
+**Completion criteria:** evals with at least 50 prompts; published metrics (valid schema, tokens-only usage, axe violations on the generated screen); streaming announced accessibly.
+
+## F6 — Final validation and release (1 week)
+
+**Deliverables:** repeat of the F0 perception test with the real applications; packages published to npm; case study; 60-second video; 1.0 changelog.
+**Depends on:** F4 and F5.
+**Completion criteria:** checklist from [section 10](10-checklist.md) complete; audit from [section 11](11-audit.md) reviewed with gaps resolved or accepted in writing.
+
+## Priorities if time gets tight
+
+1. **Do not cut:** F0, tokens, P0 components, portfolio. They are the foundation of everything.
+2. **Can reduce:** the educational experience (one lesson is enough to demonstrate) and the number of P1 components.
+3. **Can postpone:** MCP server (the playground already demonstrates the idea) and the high-contrast theme.

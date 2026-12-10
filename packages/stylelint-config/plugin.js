@@ -1,11 +1,11 @@
-// Plugin de stylelint da LIMIA.
+// LIMIA stylelint plugin.
 //
-// limia/use-tokens: em propriedades de cor, espaço, forma, tipografia, sombra,
-//   camada e movimento, o valor precisa vir de um token (var(--lm-...)).
-//   Cor HEX, rgb(), px, rem, ms e pesos numéricos soltos são recusados.
-// limia/no-primitive-colors: componentes não leem cores primitivas
-//   (--lm-color-casca-800); leem papéis (--lm-color-action-primary-bg).
-//   É isso que permite trocar o tema sem tocar nos componentes.
+// limia/use-tokens: for color, space, shape, typography, shadow, layer and
+//   motion properties, the value must come from a token (var(--lm-...)).
+//   Raw HEX, rgb(), px, rem, ms and numeric weights are rejected.
+// limia/no-primitive-colors: components don't read primitive colors
+//   (--lm-color-casca-800); they read roles (--lm-color-action-primary-bg).
+//   That is what lets themes change without touching components.
 
 import stylelint from "stylelint";
 
@@ -20,7 +20,7 @@ const LAYER_PROPS = /^z-index$/;
 
 const NAMED_COLORS = /\b(black|white|red|green|blue|gray|grey|silver|yellow|orange|purple|pink|navy|teal|maroon|olive|lime|aqua|fuchsia|brown|gold)\b/i;
 
-/** Remove var(...) com aninhamento, para olhar só o que sobra fora dos tokens. */
+/** Strips var(...), nested included, to look only at what is left outside tokens. */
 function stripVars(value) {
   let out = "";
   let depth = 0;
@@ -36,29 +36,29 @@ function stripVars(value) {
   return out;
 }
 
-/** Devolve o motivo da recusa, ou null se o valor está ok. */
+/** Returns why the value is rejected, or null if it is fine. */
 export function rawValueProblem(prop, value) {
   const p = prop.toLowerCase();
   const v = stripVars(value).trim();
   if (/^(inherit|initial|unset|revert|revert-layer)$/i.test(v)) return null;
   const color = COLOR_PROPS.test(p) || p === "border" || p === "outline" || p === "background";
   if (color) {
-    if (/#[0-9a-f]{3,8}\b/i.test(v)) return "cor HEX";
-    if (/\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/i.test(v)) return "função de cor";
-    if (NAMED_COLORS.test(v) && !/\b(transparent|currentcolor)\b/i.test(v)) return "cor por nome";
+    if (/#[0-9a-f]{3,8}\b/i.test(v)) return "raw HEX color";
+    if (/\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/i.test(v)) return "raw color function";
+    if (NAMED_COLORS.test(v) && !/\b(transparent|currentcolor)\b/i.test(v)) return "named color";
   }
   const lengths = color || SPACE_PROPS.test(p) || SHAPE_PROPS.test(p) || TYPE_PROPS.test(p);
-  if (lengths && /(^|[\s(,+*/-])\d*\.?\d+(px|rem|em|ch|ex)\b/i.test(v)) return "medida solta";
-  if (MOTION_PROPS.test(p) && /(^|[\s(,])\d*\.?\d+m?s\b/i.test(v)) return "duração solta";
-  if (MOTION_PROPS.test(p) && /cubic-bezier\(/i.test(v)) return "curva solta";
-  if ((p === "font-weight" || p === "line-height" || LAYER_PROPS.test(p)) && /(^|\s)-?\d*\.?\d+(\s|$)/.test(v) && !/^(0|1|-1)$/.test(v)) return "número solto";
-  if (p === "font-family" && v.length > 0) return "família solta";
+  if (lengths && /(^|[\s(,+*/-])\d*\.?\d+(px|rem|em|ch|ex)\b/i.test(v)) return "raw length";
+  if (MOTION_PROPS.test(p) && /(^|[\s(,])\d*\.?\d+m?s\b/i.test(v)) return "raw duration";
+  if (MOTION_PROPS.test(p) && /cubic-bezier\(/i.test(v)) return "raw easing curve";
+  if ((p === "font-weight" || p === "line-height" || LAYER_PROPS.test(p)) && /(^|\s)-?\d*\.?\d+(\s|$)/.test(v) && !/^(0|1|-1)$/.test(v)) return "raw number";
+  if (p === "font-family" && v.length > 0) return "raw font family";
   return null;
 }
 
 const useTokensName = "limia/use-tokens";
 const useTokensMessages = utils.ruleMessages(useTokensName, {
-  rejected: (prop, value, why) => `Use um token em "${prop}: ${value}" (${why}). Ex.: var(--lm-space-4), var(--lm-color-text-primary).`,
+  rejected: (prop, value, why) => `Use a token in "${prop}: ${value}" (${why}). E.g. var(--lm-space-4), var(--lm-color-text-primary).`,
 });
 
 const useTokens = (enabled, options = {}) => (root, result) => {
@@ -79,7 +79,7 @@ const PRIMITIVE = /var\(\s*--lm-color-([a-z]+-\d{2,3}|white|black)\s*[,)]/;
 
 const noPrimitivesName = "limia/no-primitive-colors";
 const noPrimitivesMessages = utils.ruleMessages(noPrimitivesName, {
-  rejected: (name) => `"--lm-color-${name}" é uma cor primitiva. Use um papel semântico, como --lm-color-action-primary-bg, para o componente funcionar em qualquer tema.`,
+  rejected: (name) => `"--lm-color-${name}" is a primitive color. Use a semantic role, such as --lm-color-action-primary-bg, so the component works in any theme.`,
 });
 
 const noPrimitives = (enabled) => (root, result) => {

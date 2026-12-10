@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LIMIA · tokens e temas</title>
+<title>LIMIA · tokens and themes</title>
 <link rel="stylesheet" href="../../fonts/dist/fonts.css">
 <link rel="stylesheet" href="../dist/css/limia.css">
 <link rel="stylesheet" href="../dist/css/sample-themes.css">
 <style>
-  /* A demo usa só tokens semânticos, como um componente faria. */
+  /* The demo uses semantic tokens only, as a component would. */
   @layer limia.components {
     body { margin: 0; background: var(--lm-color-bg-page); color: var(--lm-color-text-primary); font-family: var(--lm-font-family-sans); font-size: var(--lm-typography-body-md-font-size); line-height: var(--lm-typography-body-md-line-height); }
     main { max-width: var(--lm-container-wide); margin: 0 auto; padding: var(--lm-space-8) var(--lm-space-6); display: grid; gap: var(--lm-space-8); }
@@ -49,59 +49,59 @@
 <main>
   <header>
     <div>
-      <h1>Tokens e temas</h1>
-      <p>Tudo aqui usa só tokens semânticos. Troque o tema: nada recarrega.</p>
+      <h1>Tokens and themes</h1>
+      <p>Everything here uses semantic tokens only. Switch the theme: nothing reloads.</p>
     </div>
-    <label>Tema da página
+    <label>Page theme
       <select id="theme">
-        <option value="">LIMIA (segue o sistema)</option>
-        <option value="light">LIMIA claro</option>
-        <option value="dark">LIMIA escuro</option>
-        <option value="oceano">Oceano</option>
-        <option value="oceano-dark">Oceano escuro</option>
-        <option value="grafite">Grafite</option>
-        <option value="grafite-dark">Grafite escuro</option>
-        <option value="contraste">Contraste</option>
-        <option value="contraste-dark">Contraste escuro</option>
+        <option value="">LIMIA (follows the system)</option>
+        <option value="light">LIMIA light</option>
+        <option value="dark">LIMIA dark</option>
+        <option value="ocean">Ocean</option>
+        <option value="ocean-dark">Ocean dark</option>
+        <option value="graphite">Graphite</option>
+        <option value="graphite-dark">Graphite dark</option>
+        <option value="contrast">Contrast</option>
+        <option value="contrast-dark">Contrast dark</option>
       </select>
     </label>
   </header>
 
   <div class="grid">
-    <section class="card" aria-labelledby="t-acoes">
-      <h2 id="t-acoes">Ações</h2>
+    <section class="card" aria-labelledby="t-actions">
+      <h2 id="t-actions">Actions</h2>
       <div class="row">
-        <button class="btn primary">Salvar aula</button>
-        <button class="btn secondary">Cancelar</button>
-        <button class="btn accent">Gerar</button>
-        <button class="btn danger">Excluir</button>
+        <button class="btn primary">Save lesson</button>
+        <button class="btn secondary">Cancel</button>
+        <button class="btn accent">Generate</button>
+        <button class="btn danger">Delete</button>
       </div>
-      <p>Um <a href="#">link no texto</a> e um trecho <mark>destacado</mark>.</p>
+      <p>A <a href="#">link in the text</a> and a <mark>highlighted</mark> passage.</p>
     </section>
 
     <section class="card" aria-labelledby="t-form">
-      <h2 id="t-form">Formulário</h2>
-      <label>Nome do projeto <input type="text" value="Clínica Bem-Estar"></label>
-      <label class="check"><input type="checkbox" checked> Enviar resumo por e-mail</label>
-      <div class="progress" role="progressbar" aria-label="Progresso da trilha" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+      <h2 id="t-form">Form</h2>
+      <label>Project name <input type="text" value="Wellness Clinic"></label>
+      <label class="check"><input type="checkbox" checked> Email me a summary</label>
+      <div class="progress" role="progressbar" aria-label="Track progress" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><span></span></div>
     </section>
 
     <section class="card" aria-labelledby="t-status">
-      <h2 id="t-status">Status (igual em todos os temas)</h2>
-      <div class="alert success">Aula salva. Ela aparece na sua trilha.</div>
-      <div class="alert danger">Não foi possível enviar. Confira a conexão e tente de novo.</div>
-      <p><code>data-theme="oceano"</code></p>
+      <h2 id="t-status">Status (same in every theme)</h2>
+      <div class="alert success">Lesson saved. It now appears in your track.</div>
+      <div class="alert danger">Couldn't send. Check your connection and try again.</div>
+      <p><code>data-theme="ocean"</code></p>
     </section>
   </div>
 
-  <section aria-labelledby="t-lado">
-    <h2 id="t-lado">Lado a lado: o tema vale para um trecho da página</h2>
+  <section aria-labelledby="t-side">
+    <h2 id="t-side">Side by side: a theme can apply to part of the page</h2>
     <div class="side">
-      <div data-theme="light"><strong>LIMIA</strong><button class="btn primary">Salvar</button></div>
-      <div data-theme="dark"><strong>LIMIA escuro</strong><button class="btn primary">Salvar</button></div>
-      <div data-theme="oceano"><strong>Oceano</strong><button class="btn primary">Salvar</button></div>
-      <div data-theme="grafite-dark"><strong>Grafite escuro</strong><button class="btn primary">Salvar</button></div>
-      <div data-theme="contraste"><strong>Contraste</strong><button class="btn primary">Salvar</button></div>
+      <div data-theme="light"><strong>LIMIA</strong><button class="btn primary">Save</button></div>
+      <div data-theme="dark"><strong>LIMIA dark</strong><button class="btn primary">Save</button></div>
+      <div data-theme="ocean"><strong>Ocean</strong><button class="btn primary">Save</button></div>
+      <div data-theme="graphite-dark"><strong>Graphite dark</strong><button class="btn primary">Save</button></div>
+      <div data-theme="contrast"><strong>Contrast</strong><button class="btn primary">Save</button></div>
     </div>
   </section>
 </main>

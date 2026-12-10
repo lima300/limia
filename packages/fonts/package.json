@@ -1,7 +1,7 @@
 {
   "name": "@limia/fonts",
   "version": "0.1.0",
-  "description": "Fontes da LIMIA hospedadas no próprio site, com fallbacks de métricas ajustadas.",
+  "description": "LIMIA fonts, self-hosted, with metric-adjusted fallbacks.",
   "type": "module",
   "license": "MIT",
   "sideEffects": [

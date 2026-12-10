@@ -1,21 +1,21 @@
-# 0004. React Aria nos componentes complexos
+# 0004. React Aria for complex components
 
-**Status:** proposto (decisão final no início da Fase 3) · **Data:** 2026-12-10
+**Status:** proposed (final decision at the start of Phase 3) · **Date:** 2026-12-10
 
-## Contexto
+## Context
 
-Tabs, Menu, Combobox, Table, Tooltip e Toast têm comportamento de teclado e de leitor de tela com muitos casos de borda.
+Tabs, Menu, Combobox, Table, Tooltip and Toast have keyboard and screen reader behavior with many edge cases.
 
-## Recomendação
+## Recommendation
 
-Usar os hooks do **React Aria** nesses componentes e elementos nativos (`<button>`, `<dialog>`, `<select>`, checkbox) nos simples. O estilo continua 100% LIMIA (CSS Modules e tokens).
+Use **React Aria** hooks in these components and native elements (`<button>`, `<dialog>`, `<select>`, checkbox) in the simple ones. The styling stays 100% LIMIA (CSS Modules and tokens).
 
-## Alternativas
+## Alternatives
 
-- **Radix UI:** boa API, menos cobertura de casos de leitor de tela e de internacionalização.
-- **Ariakit:** leve e bem feito; comunidade menor.
-- **Escrever do zero:** mais controle, muito mais risco, e nada a provar com isso.
+- **Radix UI:** good API, less coverage of screen reader and internationalization cases.
+- **Ariakit:** light and well made; smaller community.
+- **Writing from scratch:** more control, much more risk, and nothing to prove by it.
 
-## A confirmar na Fase 3
+## To confirm in Phase 3
 
-Peso no bundle de cada componente (limite do `size-limit`) e compatibilidade com a versão do React adotada.
+Bundle weight of each component (`size-limit` budget) and compatibility with the adopted React version.

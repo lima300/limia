@@ -1,3 +1,3 @@
 # Changesets
 
-Cada mudança que afeta um pacote publicado leva um changeset: rode `pnpm changeset`, escolha os pacotes, o tipo de versão (patch, minor, major) e escreva uma linha para o changelog.
+Every change that affects a published package needs a changeset: run `pnpm changeset`, pick the packages and the version bump (patch, minor, major), and write one line for the changelog.

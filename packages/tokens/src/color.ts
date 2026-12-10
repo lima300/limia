@@ -1,12 +1,12 @@
-// Conversões OKLCH ↔ sRGB e contraste WCAG 2.x.
-// Sem dependências: roda no Node (build) e no navegador (construtor de temas).
+// OKLCH ↔ sRGB conversion and WCAG 2.x contrast.
+// No dependencies: runs in Node (build) and in the browser (theme builder).
 
 export interface Oklch {
-  /** Luminosidade de 0 a 1. */
+  /** Lightness from 0 to 1. */
   l: number;
-  /** Croma (0 = cinza). */
+  /** Chroma (0 = gray). */
   c: number;
-  /** Matiz em graus. */
+  /** Hue in degrees. */
   h: number;
 }
 
@@ -36,8 +36,8 @@ const encode = (v: number) => {
 const decode = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 
 /**
- * Converte OKLCH em HEX. Se a cor não cabe no sRGB, reduz o croma
- * (mantendo luminosidade e matiz) até caber.
+ * Converts OKLCH to HEX. If the color is outside sRGB, reduces chroma
+ * (keeping lightness and hue) until it fits.
  */
 export function oklchToHex(color: Oklch): { hex: string; c: number } {
   let c = color.c;
@@ -57,7 +57,7 @@ export function oklchToHex(color: Oklch): { hex: string; c: number } {
 
 export function hexToOklch(hex: string): Oklch {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
-  if (!m || !m[1]) throw new Error(`Cor inválida: "${hex}". Use #RRGGBB ou oklch(L% C H).`);
+  if (!m || !m[1]) throw new Error(`Invalid color: "${hex}". Use #RRGGBB or oklch(L% C H).`);
   const n = m[1];
   const [r, g, b] = [0, 2, 4].map((i) => decode(parseInt(n.slice(i, i + 2), 16) / 255)) as Rgb;
   const l_ = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
@@ -72,7 +72,7 @@ export function hexToOklch(hex: string): Oklch {
   return { l: L, c, h: c < 1e-4 ? 0 : h };
 }
 
-/** Aceita "#RRGGBB" ou "oklch(L% C H)" (L também pode vir de 0 a 1). */
+/** Accepts "#RRGGBB" or "oklch(L% C H)" (L may also be 0 to 1). */
 export function parseColor(input: string): Oklch {
   const s = input.trim();
   const m = /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)\s*\)$/i.exec(s);
@@ -87,14 +87,14 @@ export function formatOklch({ l, c, h }: Oklch): string {
   return `oklch(${(l * 100).toFixed(1)}% ${c.toFixed(3)} ${Math.round(h * 10) / 10})`;
 }
 
-/** Luminância relativa (WCAG 2.x). */
+/** Relative luminance (WCAG 2.x). */
 export function luminance(hex: string): number {
   const n = hex.replace("#", "");
   const [r, g, b] = [0, 2, 4].map((i) => decode(parseInt(n.slice(i, i + 2), 16) / 255)) as Rgb;
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/** Razão de contraste WCAG 2.x entre duas cores HEX. */
+/** WCAG 2.x contrast ratio between two HEX colors. */
 export function contrast(a: string, b: string): number {
   const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p) as [number, number];
   return (x + 0.05) / (y + 0.05);

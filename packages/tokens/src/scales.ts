@@ -1,5 +1,5 @@
-// Escalas que um tema pode trocar: raios, altura dos controles (densidade),
-// famílias tipográficas e elevação.
+// Scales a theme can change: radii, control height (density),
+// font families and elevation.
 
 export type RadiusPreset = "sharp" | "default" | "round";
 export type DensityPreset = "compact" | "default" | "comfortable";
@@ -10,14 +10,14 @@ export const RADIUS: Record<RadiusPreset, Record<"sm" | "md" | "lg" | "xl", stri
   round: { sm: "0.375rem", md: "0.75rem", lg: "1rem", xl: "1.75rem" },
 };
 
-/** Altura dos controles por tamanho (sm, md, lg). */
+/** Control height per size (sm, md, lg). */
 export const CONTROL_SIZE: Record<DensityPreset, Record<"sm" | "md" | "lg", string>> = {
   compact: { sm: "1.75rem", md: "2rem", lg: "2.5rem" },
   default: { sm: "2rem", md: "2.5rem", lg: "3rem" },
   comfortable: { sm: "2.25rem", md: "2.75rem", lg: "3.25rem" },
 };
 
-/** Nenhuma densidade deixa um alvo abaixo de 24px (WCAG 2.5.8). Valor em rem, base 16px. */
+/** No density makes a target smaller than 24px (WCAG 2.5.8). In rem, 16px base. */
 export const MIN_TARGET_REM = 1.5;
 
 export interface FontFamilies {
@@ -26,7 +26,7 @@ export interface FontFamilies {
   mono: string;
 }
 
-/** Famílias da LIMIA, com os fallbacks de métricas ajustadas gerados pelo pacote de fontes. */
+/** LIMIA font families, with the metric-adjusted fallbacks from @limia/fonts. */
 export const LIMIA_FONTS: FontFamilies = {
   display: '"Fraunces", "Fraunces Fallback", "Iowan Old Style", Georgia, serif',
   sans: '"Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
@@ -39,15 +39,15 @@ const GENERIC: Record<keyof FontFamilies, string> = {
   mono: "ui-monospace, \"SF Mono\", Menlo, monospace",
 };
 
-/** "Inter" → "\"Inter\", system-ui, ...". Uma pilha completa (com vírgula) passa sem mudança. */
+/** "Inter" → "\"Inter\", system-ui, ...". A full stack (with commas) is kept as is. */
 export function fontStack(kind: keyof FontFamilies, family: string): string {
   if (family.includes(",")) return family;
   return `"${family.replace(/"/g, "")}", ${GENERIC[kind]}`;
 }
 
 /**
- * Elevação: sombras no tom da marca no claro e pretas no escuro, com opacidade
- * maior. A cor vem de --lm-color-shadow-color, então cada tema ajusta o tom.
+ * Elevation: brand-tinted shadows in light mode, black with more opacity in
+ * dark mode. The color comes from --lm-color-shadow-color, so each theme sets the tint.
  */
 const shadow = (layers: [string, number][]) =>
   layers

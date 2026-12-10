@@ -1,28 +1,60 @@
 {
   "radius": {
     "$type": "dimension",
-    "none": { "$value": "0" },
-    "arch": { "$value": "999px 999px 0 0", "$description": "Só na camada expressiva: moldura em arco." },
-    "full": { "$value": "9999px" }
+    "none": {
+      "$value": "0"
+    },
+    "arch": {
+      "$value": "999px 999px 0 0",
+      "$description": "Expressive layer only: arch frame."
+    },
+    "full": {
+      "$value": "9999px"
+    }
   },
   "border-width": {
     "$type": "dimension",
-    "1": { "$value": "1px" },
-    "2": { "$value": "2px" }
+    "1": {
+      "$value": "1px"
+    },
+    "2": {
+      "$value": "2px"
+    }
   },
   "focus": {
-    "width": { "$type": "dimension", "$value": "2px" },
-    "offset": { "$type": "dimension", "$value": "2px" },
-    "halo-width": { "$type": "dimension", "$value": "6px" }
+    "width": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "halo-width": {
+      "$type": "dimension",
+      "$value": "6px"
+    }
   },
   "size": {
     "$type": "dimension",
-    "target-min": { "$value": "1.5rem", "$description": "24px: alvo mínimo (WCAG 2.5.8)." },
-    "target-touch": { "$value": "2.75rem", "$description": "44px: alvo em telas de toque." },
+    "target-min": {
+      "$value": "1.5rem",
+      "$description": "24px: minimum target (WCAG 2.5.8)."
+    },
+    "target-touch": {
+      "$value": "2.75rem",
+      "$description": "44px: target on touch screens."
+    },
     "icon": {
-      "sm": { "$value": "1rem" },
-      "md": { "$value": "1.25rem" },
-      "lg": { "$value": "1.5rem" }
+      "sm": {
+        "$value": "1rem"
+      },
+      "md": {
+        "$value": "1.25rem"
+      },
+      "lg": {
+        "$value": "1.5rem"
+      }
     }
   }
 }

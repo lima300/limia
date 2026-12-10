@@ -2,14 +2,14 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "prototipos",
+      "name": "prototypes",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
         "-m",
         "http.server",
         "4173",
         "--directory",
-        "design/prototipos"
+        "design/prototypes"
       ],
       "port": 4173
     },

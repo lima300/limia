@@ -5,12 +5,12 @@ import { describe, expect, it } from "vitest";
 const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), "utf8");
 
 describe("@limia/fonts", () => {
-  it("cabe no orçamento de 120 KB na primeira visita", () => {
+  it("fits the 120 KB first-visit budget", () => {
     const { firstVisitBytes } = JSON.parse(read("../dist/budget.json"));
     expect(firstVisitBytes).toBeLessThanOrEqual(120 * 1024);
   });
 
-  it("declara as três famílias e os fallbacks com os nomes usados nos tokens", () => {
+  it("declares the three families and fallbacks with the names used in the tokens", () => {
     const css = read("../dist/fonts.css");
     for (const family of ["Fraunces", "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Mono"]) {
       expect(css).toContain(`font-family: "${family}";`);

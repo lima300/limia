@@ -5,29 +5,29 @@ import { colorValue, limiaTheme, MODES, ROLE_NAMES, roleVar } from "../src/index
 
 const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), "utf8");
 
-describe("tema LIMIA", () => {
-  it("gera exatamente as 88 cores primitivas da fase 1", () => {
-    const fase1: Record<string, string> = JSON.parse(read("./fixtures/fase1-palette.json"));
-    const atual: Record<string, string> = {};
+describe("LIMIA theme", () => {
+  it("produces exactly the 88 primitive colors from Phase 1", () => {
+    const phase1: Record<string, string> = JSON.parse(read("./fixtures/phase1-palette.json"));
+    const current: Record<string, string> = {};
     for (const [ramp, steps] of Object.entries(limiaTheme.ramps)) {
-      for (const [step, sw] of Object.entries(steps)) atual[`${ramp}-${step}`] = sw.hex;
+      for (const [step, sw] of Object.entries(steps)) current[`${ramp}-${step}`] = sw.hex;
     }
-    const { white: _white, ...esperado } = fase1;
-    expect(atual).toEqual(esperado);
+    const { white: _white, ...expected } = phase1;
+    expect(current).toEqual(expected);
   });
 
-  it("passa em todos os pares de contraste sem nenhum ajuste", () => {
+  it("passes every contrast pair with no adjustments", () => {
     expect(limiaTheme.adjustments).toEqual([]);
     expect(limiaTheme.report.filter((r) => !r.pass)).toEqual([]);
   });
 
-  // O CSS oficial sai do Style Dictionary; o tema sai de createTheme.
-  // Os dois precisam dar as mesmas cores, papel por papel.
-  it("o CSS gerado pelo Style Dictionary bate com createTheme", () => {
+  // The official CSS comes from Style Dictionary; the theme comes from createTheme.
+  // Both must produce the same colors, role by role.
+  it("the Style Dictionary CSS matches createTheme", () => {
     const css = read("../dist/css/limia.css");
     const vars = (selector: string) => {
       const start = css.indexOf(selector + " {");
-      expect(start, `bloco ${selector}`).toBeGreaterThan(-1);
+      expect(start, `block ${selector}`).toBeGreaterThan(-1);
       const body = css.slice(start, css.indexOf("}", start));
       return Object.fromEntries([...body.matchAll(/(--lm-[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]!.trim()]));
     };
@@ -39,13 +39,13 @@ describe("tema LIMIA", () => {
     const blocks = { light: vars('[data-theme="light"]'), dark: vars('[data-theme="dark"]') };
     for (const mode of MODES) {
       for (const role of ROLE_NAMES) {
-        const got = resolve(blocks[mode][roleVar(role)] ?? "ausente");
+        const got = resolve(blocks[mode][roleVar(role)] ?? "missing");
         expect(got.toUpperCase(), `${mode} ${role}`).toBe(colorValue(limiaTheme.colors[mode][role]).toUpperCase());
       }
     }
   });
 
-  it("organiza o CSS em camadas, com a ordem declarada no topo", () => {
+  it("organizes the CSS in layers, with the order declared at the top", () => {
     const css = read("../dist/css/limia.css");
     expect(css).toContain("@layer limia.reset, limia.tokens, limia.components, limia.theme;");
     expect(css).toContain("@media (prefers-color-scheme: dark)");

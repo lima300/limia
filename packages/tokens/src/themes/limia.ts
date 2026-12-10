@@ -2,8 +2,8 @@ import { createTheme } from "../create-theme.ts";
 import { LIMIA_RAMPS } from "../ramps.ts";
 
 /**
- * O tema padrão. Definido com a mesma função que qualquer tema personalizado,
- * em modo estrito: se uma mudança quebrar o contraste, o build falha em vez de ajustar.
+ * The default theme. Built with the same function as any custom theme, in
+ * strict mode: if a change breaks contrast, the build fails instead of adjusting.
  */
 export const limiaTheme = createTheme(
   {

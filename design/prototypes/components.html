@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIMIA — Component prototypes (part 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,600,50,0&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. Primitives (from docs/generated/palette.json)
+   ========================================================= */
+:root{
+  --lm-white:#FFFFFF;
+  --lm-lime-200:#D9F397; --lm-lime-300:#CAED67; --lm-lime-400:#BDE33A; --lm-lime-600:#82A000; --lm-lime-700:#657D0A;
+  --lm-casca-500:#538066; --lm-casca-600:#3C654E; --lm-casca-700:#2A4E3A; --lm-casca-800:#1C3A29; --lm-casca-900:#0F271A; --lm-casca-950:#07180F;
+  --lm-lioz-50:#FCFAF6; --lm-lioz-100:#F6F3EE; --lm-lioz-200:#ECE7E0; --lm-lioz-300:#D8D3CC; --lm-lioz-400:#BBB7AF; --lm-lioz-500:#96928B; --lm-lioz-600:#75716B; --lm-lioz-700:#585550;
+  --lm-atlantico-300:#96B9EE; --lm-atlantico-600:#2A5FAB;
+  --lm-success-50:#E7FBF1; --lm-success-200:#9EE7C6; --lm-success-300:#65D3A7; --lm-success-700:#006245; --lm-success-800:#004933; --lm-success-950:#002115;
+  --lm-warning-50:#FFF5E8; --lm-warning-200:#FFD7A0; --lm-warning-300:#FFC166; --lm-warning-800:#654200; --lm-warning-950:#301D00;
+  --lm-danger-50:#FFF2F0; --lm-danger-200:#FFC8C1; --lm-danger-300:#FFA096; --lm-danger-600:#C51E21; --lm-danger-700:#A00F15; --lm-danger-800:#7B080C; --lm-danger-950:#370404;
+  --lm-info-50:#ECF7FF; --lm-info-200:#A9DCFD; --lm-info-300:#7AC4F3; --lm-info-700:#005982; --lm-info-800:#004262; --lm-info-950:#001D2F;
+
+  --lm-space-0-5:2px; --lm-space-1:4px; --lm-space-2:8px; --lm-space-3:12px; --lm-space-4:16px; --lm-space-5:20px; --lm-space-6:24px; --lm-space-8:32px; --lm-space-10:40px; --lm-space-12:48px; --lm-space-16:64px; --lm-space-20:80px;
+  --lm-radius-sm:4px; --lm-radius-md:8px; --lm-radius-lg:12px; --lm-radius-xl:20px; --lm-radius-arch:999px 999px 0 0; --lm-radius-full:9999px;
+  --lm-font-display:"Fraunces","Iowan Old Style",Georgia,serif;
+  --lm-font-sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --lm-font-mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --lm-ease-standard:cubic-bezier(0.2,0,0,1);
+}
+/* =========================================================
+   2. Semantics — light theme (default)
+   ========================================================= */
+[data-theme="light"]{
+  --bg-page:var(--lm-lioz-50); --surface:var(--lm-white); --surface-sunken:var(--lm-lioz-100); --surface-raised:var(--lm-white); --surface-inverse:var(--lm-casca-800);
+  --text:var(--lm-casca-950); --text-2:var(--lm-lioz-700); --text-muted:var(--lm-lioz-600); --text-disabled:var(--lm-lioz-400); --text-inverse:var(--lm-lioz-50); --text-link:var(--lm-casca-700);
+  --border-subtle:var(--lm-lioz-200); --border-control:var(--lm-lioz-500); --border-strong:var(--lm-casca-950);
+  --primary:var(--lm-casca-800); --primary-hover:var(--lm-casca-900); --on-primary:var(--lm-white);
+  --secondary:var(--lm-white); --secondary-hover:var(--lm-lioz-100); --on-secondary:var(--lm-casca-950);
+  --ghost-hover:var(--lm-lioz-100);
+  --danger:var(--lm-danger-600); --danger-hover:var(--lm-danger-700); --on-danger:var(--lm-white);
+  --accent:var(--lm-lime-400); --on-accent:var(--lm-casca-950);
+  --checked:var(--lm-casca-800); --on-checked:var(--lm-white);
+  --focus-ring:var(--lm-casca-950); --focus-halo:var(--lm-lime-300);
+  --highlight:var(--lm-lime-200); --on-highlight:var(--lm-casca-950); --underline:var(--lm-lime-600);
+  --progress-track:var(--lm-lioz-200); --progress-fill:var(--lm-casca-800); --progress-tip:var(--lm-lime-400);
+  --skeleton:var(--lm-lioz-100); --scrim:rgba(7,24,15,.5);
+  --peel:var(--lm-casca-800); --polpa:var(--lm-lime-400);
+  --success-text:var(--lm-success-700); --success-bg:var(--lm-success-50); --success-border:var(--lm-success-200);
+  --warning-text:var(--lm-warning-800); --warning-bg:var(--lm-warning-50); --warning-border:var(--lm-warning-200);
+  --danger-text:var(--lm-danger-700); --danger-bg:var(--lm-danger-50); --danger-border:var(--lm-danger-200);
+  --info-text:var(--lm-info-700); --info-bg:var(--lm-info-50); --info-border:var(--lm-info-200);
+  --code-bg:var(--lm-casca-950); --code-text:var(--lm-lioz-100); --code-muted:var(--lm-lioz-400); --code-key:var(--lm-lime-300); --code-str:var(--lm-success-300); --code-fn:var(--lm-atlantico-300);
+  --shadow-1:0 1px 2px rgba(7,24,15,.06),0 1px 3px rgba(7,24,15,.08);
+  --shadow-2:0 4px 8px -2px rgba(7,24,15,.08),0 2px 4px -2px rgba(7,24,15,.06);
+  --shadow-3:0 16px 32px -8px rgba(7,24,15,.16),0 6px 12px -4px rgba(7,24,15,.08);
+}
+/* =========================================================
+   3. Semantics — dark theme
+   ========================================================= */
+[data-theme="dark"]{
+  --bg-page:var(--lm-casca-950); --surface:var(--lm-casca-900); --surface-sunken:var(--lm-casca-950); --surface-raised:var(--lm-casca-800); --surface-inverse:var(--lm-lioz-50);
+  --text:var(--lm-lioz-50); --text-2:var(--lm-lioz-300); --text-muted:var(--lm-lioz-400); --text-disabled:var(--lm-casca-600); --text-inverse:var(--lm-casca-950); --text-link:var(--lm-lime-300);
+  --border-subtle:var(--lm-casca-800); --border-control:var(--lm-casca-500); --border-strong:var(--lm-lioz-50);
+  --primary:var(--lm-lime-400); --primary-hover:var(--lm-lime-300); --on-primary:var(--lm-casca-950);
+  --secondary:var(--lm-casca-900); --secondary-hover:var(--lm-casca-800); --on-secondary:var(--lm-lioz-50);
+  --ghost-hover:var(--lm-casca-800);
+  --danger:var(--lm-danger-600); --danger-hover:var(--lm-danger-700); --on-danger:var(--lm-white);
+  --accent:var(--lm-lime-400); --on-accent:var(--lm-casca-950);
+  --checked:var(--lm-lime-400); --on-checked:var(--lm-casca-950);
+  --focus-ring:var(--lm-lime-400); --focus-halo:var(--lm-casca-700);
+  --highlight:var(--lm-lime-400); --on-highlight:var(--lm-casca-950); --underline:var(--lm-lime-400);
+  --progress-track:var(--lm-casca-800); --progress-fill:var(--lm-lime-400); --progress-tip:var(--lm-lime-200);
+  --skeleton:var(--lm-casca-800); --scrim:rgba(0,0,0,.6);
+  --peel:var(--lm-lioz-50); --polpa:var(--lm-lime-400);
+  --success-text:var(--lm-success-300); --success-bg:var(--lm-success-950); --success-border:var(--lm-success-800);
+  --warning-text:var(--lm-warning-300); --warning-bg:var(--lm-warning-950); --warning-border:var(--lm-warning-800);
+  --danger-text:var(--lm-danger-300); --danger-bg:var(--lm-danger-950); --danger-border:var(--lm-danger-800);
+  --info-text:var(--lm-info-300); --info-bg:var(--lm-info-950); --info-border:var(--lm-info-800);
+  --code-bg:#030D08; --code-text:var(--lm-lioz-100); --code-muted:var(--lm-lioz-400); --code-key:var(--lm-lime-300); --code-str:var(--lm-success-300); --code-fn:var(--lm-atlantico-300);
+  --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 4px 10px -2px rgba(0,0,0,.5); --shadow-3:0 18px 40px -8px rgba(0,0,0,.6);
+}
+/* =========================================================
+   4. Base and prototype page frame
+   ========================================================= */
+*{box-sizing:border-box}
+body{margin:0;background:#E9E5DE;font-family:var(--lm-font-sans);color:#07180F;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lm-lime-200);color:var(--lm-casca-950)}
+.doc{max-width:1560px;margin:0 auto;padding:64px 48px 120px}
+.doc-head{display:flex;align-items:center;gap:20px;margin-bottom:12px}
+.doc-head h1{font-family:var(--lm-font-display);font-weight:600;font-size:48px;line-height:1.1;letter-spacing:-.01em;margin:0}
+.doc-lead{max-width:760px;color:#585550;font-size:18px;line-height:1.6;margin:0 0 48px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 64px;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff;color:#1C3A29;text-decoration:none;font-weight:600;font-size:14px;border:1px solid #D8D3CC}
+.group{margin-bottom:96px}
+.group>h2{font-family:var(--lm-font-display);font-weight:600;font-size:36px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.group>p{max-width:760px;color:#585550;margin:0 0 32px;line-height:1.6}
+.spec{margin:0 0 48px}
+.spec>header{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.spec>header h3{font-size:22px;margin:0;font-weight:700}
+.prio{font:600 11px/1 var(--lm-font-mono);padding:4px 6px;border-radius:4px;background:#1C3A29;color:#D9F397}
+.spec>p{max-width:820px;color:#585550;font-size:14px;line-height:1.55;margin:0 0 16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden;border:1px solid #D8D3CC}
+.pair.stack{grid-template-columns:1fr}
+.pane{background:var(--bg-page);color:var(--text);padding:32px;position:relative;min-width:0}
+.pane::before{content:attr(data-label);position:absolute;top:10px;right:14px;font:600 10px/1 var(--lm-font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.row.center{align-items:center}
+.col{display:flex;flex-direction:column;gap:16px}
+.pane a:not(.link):not(.btn),.screen a:not(.link):not(.btn){color:inherit;text-decoration:none}
+.btn{text-decoration:none}
+.screen{color:var(--text)}
+.cap{font:400 11px/1.3 var(--lm-font-mono);color:var(--text-muted);margin:0 0 8px}
+.cell{display:flex;flex-direction:column;gap:8px}
+
+/* Product typography */
+.t-display{font-family:var(--lm-font-display);font-weight:600;font-variation-settings:"SOFT" 50,"WONK" 0}
+.h-lg{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.005em;margin:0}
+.h-md{font-size:20px;line-height:1.3;font-weight:700;margin:0}
+.h-sm{font-size:18px;line-height:1.4;font-weight:700;margin:0}
+.b-md{font-size:16px;line-height:1.6}
+.b-sm{font-size:14px;line-height:1.5;letter-spacing:.005em}
+.lbl{font-size:14px;line-height:1.25;font-weight:600;letter-spacing:.01em}
+.caption{font-size:12px;line-height:1.4;letter-spacing:.02em;color:var(--text-muted)}
+.overline{font-size:12px;line-height:1.3;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.muted{color:var(--text-muted)} .t2{color:var(--text-2)}
+.ico{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* Reused states */
+.focus{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus-ring),0 0 0 6px var(--focus-halo)}
+
+/* =========================================================
+   5. Part 1 components (used in compositions)
+   ========================================================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--lm-radius-md);font:600 14px/1 var(--lm-font-sans);letter-spacing:.01em;border:1px solid transparent;white-space:nowrap;cursor:pointer}
+.btn .ico{font-size:16px}
+.btn-sm{height:32px;padding:0 12px} .btn-lg{height:48px;padding:0 20px;font-size:16px}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-secondary{background:var(--secondary);color:var(--on-secondary);border-color:var(--border-control)}
+.btn-ghost{background:transparent;color:var(--on-secondary)}
+.btn-danger{background:var(--danger);color:var(--on-danger)}
+.btn-accent{background:var(--accent);color:var(--on-accent)}
+.iconbtn{width:40px;padding:0}
+.iconbtn.btn-sm{width:32px}
+.link{color:var(--text-link);text-decoration:underline;text-decoration-color:var(--underline);text-decoration-thickness:1px;text-underline-offset:3px}
+.link:hover,.link.hover{text-decoration-thickness:2px}
+.input{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--border-control);border-radius:var(--lm-radius-md);background:var(--surface);color:var(--text-muted);font-size:16px}
+.input .ico{font-size:16px}
+.kbd{display:inline-flex;align-items:center;font:400 12px/1 var(--lm-font-mono);padding:3px 6px;border-radius:4px;border:1px solid var(--border-subtle);background:var(--surface-sunken);color:var(--text-2)}
+
+/* =========================================================
+   6. Navigation
+   ========================================================= */
+.rodela{display:block}
+.rodela .peel{fill:none;stroke:var(--peel)}
+.rodela .segment{fill:var(--polpa);stroke:var(--polpa);stroke-linejoin:round}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+.logo b{font-family:var(--lm-font-display);font-weight:600;font-size:26px;line-height:1;letter-spacing:-.01em;font-variation-settings:"SOFT" 50,"WONK" 0}
+
+.tabs{display:flex;border-bottom:1px solid var(--border-subtle);gap:0}
+.tab{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;font:600 16px/1 var(--lm-font-sans);color:var(--text-2);position:relative;border-radius:8px 8px 0 0}
+.tab.selected{color:var(--text)}
+.tab.selected::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--checked)}
+.tab.hover{background:var(--ghost-hover);color:var(--text)}
+.tab.disabled{color:var(--text-disabled)}
+.tab .count{font-size:12px;padding:2px 6px;border-radius:999px;background:var(--surface-sunken);color:var(--text-2)}
+
+.crumbs{display:flex;align-items:center;gap:6px;font-size:16px;flex-wrap:wrap}
+.crumbs .ico{color:var(--text-muted)}
+.crumbs [aria-current]{font-weight:600}
+
+.menu{width:248px;padding:4px;border-radius:var(--lm-radius-lg);background:var(--surface-raised);border:1px solid var(--border-subtle);box-shadow:var(--shadow-2)}
+.mi{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:4px;font-size:16px}
+.mi .ico{font-size:16px}
+.mi span{flex:1}
+.mi kbd{font:400 12px var(--lm-font-mono);color:var(--text-muted)}
+.mi.active{background:var(--surface-sunken)}
+.mi.disabled{color:var(--text-disabled)} .mi.disabled kbd{color:var(--text-disabled)}
+.mi.danger{color:var(--danger-text)}
+.sep{height:1px;background:var(--border-subtle);margin:4px 0}
+
+.header{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 32px;background:var(--bg-page);border-bottom:1px solid var(--border-subtle);border-radius:12px 12px 0 0}
+.header nav{display:flex;gap:32px}
+.header nav a{font:600 16px/1 var(--lm-font-sans);color:var(--text-2);text-decoration:none;padding:8px 0;position:relative}
+.header nav a[aria-current]{color:var(--text)}
+.header nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:var(--polpa)}
+.search-trigger{display:flex;align-items:center;gap:8px;width:200px;height:36px;padding:0 8px 0 12px;border:1px solid var(--border-subtle);border-radius:var(--lm-radius-md);background:var(--surface);color:var(--text-muted);font-size:14px}
+.search-trigger span{flex:1}
+.header.mobile{width:375px;padding:0 16px}
+.skip{position:absolute;left:12px;top:-34px;background:var(--surface-inverse);color:var(--text-inverse);padding:6px 10px;border-radius:6px;font-size:14px;font-weight:600}
+
+.sidenav{width:256px;height:560px;display:flex;flex-direction:column;gap:4px;padding:16px 12px;background:var(--surface);border:1px solid var(--border-subtle);border-radius:12px}
+.sidenav .overline{padding:16px 12px 6px}
+.ni{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:var(--lm-radius-md);color:var(--text-2);font-size:16px;position:relative}
+.ni .ico{font-size:20px}
+.ni[aria-current]{background:var(--surface-sunken);color:var(--text);font-weight:600}
+.ni[aria-current]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--checked)}
+
+.cmdk{width:560px;border-radius:var(--lm-radius-xl);background:var(--surface-raised);border:1px solid var(--border-subtle);box-shadow:var(--shadow-3);overflow:hidden}
+.cmdk-search{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-bottom:1px solid var(--border-subtle);font-size:18px;color:var(--text-muted)}
+.cmdk-search .ico{font-size:20px} .cmdk-search span{flex:1}
+.cmdk-list{padding:8px}
+.cmdk-list .overline{padding:8px 12px 4px}
+.opt{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:var(--lm-radius-md);font-size:16px}
+.opt .ico{font-size:18px;color:var(--text-2)} .opt span{flex:1}
+.opt.active{background:var(--surface-sunken)} .opt.active .ico{color:var(--text)}
+.opt mark{background:var(--highlight);color:var(--on-highlight);border-radius:2px;padding:0 1px}
+.cmdk-foot{display:flex;gap:16px;padding:10px 16px;background:var(--surface-sunken);border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted)}
+.cmdk-foot span{display:inline-flex;align-items:center;gap:6px}
+
+/* =========================================================
+   7. Content
+   ========================================================= */
+.card{width:300px;border-radius:var(--lm-radius-lg);background:var(--surface);border:1px solid var(--border-subtle);overflow:hidden;display:flex;flex-direction:column}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h4{font-size:20px;line-height:1.3;margin:0}
+.card p{margin:0;font-size:14px;line-height:1.5;color:var(--text-2)}
+.card .meta{display:flex;gap:12px;font-size:12px;color:var(--text-muted);margin-top:4px;align-items:center}
+.card .meta .ico{font-size:14px}
+.card.interactive.hover{box-shadow:var(--shadow-1);border-color:var(--border-control)}
+.card.interactive.hover h4{text-decoration:underline;text-decoration-color:var(--underline);text-decoration-thickness:2px;text-underline-offset:4px}
+.card.interactive.focus{box-shadow:0 0 0 2px var(--bg-page),0 0 0 4px var(--focus-ring),0 0 0 6px var(--focus-halo)}
+.media{height:150px;background:linear-gradient(135deg,var(--lm-casca-700),var(--lm-casca-950));position:relative;overflow:hidden}
+.media.ph{display:grid;place-items:center;color:var(--lm-lime-300)}
+.media.ph svg{opacity:.9}
+.card.featured{width:340px;background:var(--surface-inverse);border:0;color:var(--text-inverse)}
+[data-theme="dark"] .card.featured{background:var(--lm-casca-800);color:var(--lm-lioz-50)}
+.card.featured .card-body{padding:24px}
+.card.featured p{color:inherit;opacity:.82}
+.card.featured .overline{color:var(--lm-lime-300)}
+.arch{margin:24px 24px 0;height:200px;border-radius:var(--lm-radius-arch);background:radial-gradient(circle at 50% 120%,var(--lm-lime-400) 0 22%,transparent 23%),linear-gradient(180deg,var(--lm-casca-600),var(--lm-casca-900));position:relative;overflow:hidden}
+.card.featured h4{font-family:var(--lm-font-display);font-weight:600;font-size:28px;line-height:1.15}
+
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:var(--lm-radius-sm);font:600 12px/1 var(--lm-font-sans);letter-spacing:.01em;border:1px solid transparent}
+.badge .ico{font-size:14px}
+.badge-sm{height:20px;padding:0 6px;font-size:11px}
+.badge.neutral{background:var(--surface-sunken);color:var(--text-2);border-color:var(--border-subtle)}
+.badge.brand{background:var(--highlight);color:var(--on-highlight)}
+.badge.success{background:var(--success-bg);color:var(--success-text);border-color:var(--success-border)}
+.badge.warning{background:var(--warning-bg);color:var(--warning-text);border-color:var(--warning-border)}
+.badge.danger{background:var(--danger-bg);color:var(--danger-text);border-color:var(--danger-border)}
+.badge.info{background:var(--info-bg);color:var(--info-text);border-color:var(--info-border)}
+.badge.pill{border-radius:999px}
+
+.list{width:420px;margin:0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--border-subtle);border-radius:var(--lm-radius-lg)}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--border-subtle)}
+.list li:first-child{border-top:0}
+.list .lead{width:36px;height:36px;border-radius:var(--lm-radius-md);display:grid;place-items:center;background:var(--surface-sunken);color:var(--text);font-size:18px;flex:none}
+.list .txt{flex:1;min-width:0}
+.list .txt b{display:block;font-size:16px;font-weight:600}
+.list .txt small{display:block;font-size:14px;color:var(--text-muted)}
+.list li.hover{background:var(--surface-sunken)}
+.list li .chev{color:var(--text-muted);font-size:16px}
+
+.table-wrap{width:100%;max-width:640px;border:1px solid var(--border-subtle);border-radius:var(--lm-radius-lg);overflow:hidden;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;text-align:left;color:var(--text-2);padding:0 16px;height:40px;background:var(--surface-sunken);border-bottom:1px solid var(--border-subtle);white-space:nowrap}
+th .sort{display:inline-flex;align-items:center;gap:4px}
+th[aria-sort] {color:var(--text)}
+th .ico{font-size:14px}
+td{padding:0 16px;height:48px;border-bottom:1px solid var(--border-subtle)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hover td{background:var(--surface-sunken)}
+
+.timeline{list-style:none;margin:0;padding:0;width:420px}
+.timeline li{display:grid;grid-template-columns:20px 1fr;gap:16px;padding-bottom:24px;position:relative}
+.timeline li::before{content:"";position:absolute;left:9px;top:22px;bottom:-2px;width:2px;background:var(--border-subtle)}
+.timeline li:last-child::before{display:none}
+.timeline .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border-control);background:var(--surface);margin-top:2px}
+.timeline li.done .dot{border-color:var(--checked);background:var(--checked)}
+.timeline li.current .dot{border-color:var(--checked);box-shadow:inset 0 0 0 4px var(--surface);background:var(--polpa)}
+.timeline time{font-size:12px;color:var(--text-muted);letter-spacing:.02em}
+.timeline b{display:block;font-size:16px;margin:2px 0}
+.timeline p{margin:0;font-size:14px;color:var(--text-2);line-height:1.5}
+
+.quote{max-width:520px;margin:0;padding:8px 0 8px 24px;border-left:3px solid var(--polpa)}
+.quote p{font-family:var(--lm-font-display);font-size:28px;line-height:1.25;margin:0 0 12px;font-weight:400;font-variation-settings:"SOFT" 50,"WONK" 0}
+.quote footer{font-size:14px;color:var(--text-2)}
+.quote footer b{color:var(--text)}
+
+.code{width:560px;border-radius:var(--lm-radius-lg);background:var(--code-bg);color:var(--code-text);overflow:hidden;font-family:var(--lm-font-mono);font-size:14px;line-height:1.6}
+.code-head{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--code-muted)}
+.code-copy{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;color:var(--lm-lioz-100);font:600 12px var(--lm-font-sans);border:1px solid rgba(255,255,255,.14)}
+.code pre{margin:0;padding:16px;white-space:pre-wrap;font:inherit}
+.code .ln{color:var(--code-muted);user-select:none;display:inline-block;width:24px}
+.k{color:var(--code-key)} .s{color:var(--code-str)} .f{color:var(--code-fn)} .c{color:var(--code-muted);font-style:italic}
+
+.progress{width:360px}
+.progress .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.progress .top b{font-weight:600}
+.bar{height:8px;border-radius:999px;background:var(--progress-track);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--progress-fill);border-radius:999px;position:relative}
+.bar i::after{content:"";position:absolute;right:0;top:0;bottom:0;width:8px;border-radius:999px;background:var(--progress-tip)}
+.bar.sm{height:4px} .bar.sm i::after{width:4px}
+.bar.indet i{width:35%;margin-left:20%}
+.steps{display:flex;gap:6px;width:360px}
+.steps span{flex:1;height:6px;border-radius:999px;background:var(--progress-track)}
+.steps span.on{background:var(--progress-fill)}
+.steps span.cur{background:var(--progress-tip)}
+
+/* =========================================================
+   8. Overlays
+   ========================================================= */
+.tip-demo{display:flex;flex-direction:column;align-items:center;gap:10px}
+.tooltip{position:relative;display:inline-block;max-width:240px;padding:6px 10px;border-radius:var(--lm-radius-sm);background:var(--surface-inverse);color:var(--text-inverse);font-size:14px;line-height:1.4}
+.tooltip::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.tooltip.bottom::after{bottom:auto;top:-5px}
+.popover{width:300px;padding:16px;border-radius:var(--lm-radius-lg);background:var(--surface-raised);border:1px solid var(--border-subtle);box-shadow:var(--shadow-2);display:flex;flex-direction:column;gap:10px}
+.popover header{display:flex;justify-content:space-between;align-items:center}
+.popover p{margin:0;font-size:14px;color:var(--text-2);line-height:1.5}
+.stage{position:relative;border-radius:12px;overflow:hidden;background:var(--bg-page);border:1px solid var(--border-subtle)}
+.stage .fake{padding:24px;display:flex;flex-direction:column;gap:12px;opacity:1}
+.fake i{display:block;height:12px;border-radius:6px;background:var(--surface-sunken)}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.dialog{position:relative;width:440px;margin:56px auto;padding:24px;border-radius:var(--lm-radius-xl);background:var(--surface-raised);box-shadow:var(--shadow-3);display:flex;flex-direction:column;gap:12px;border:1px solid var(--border-subtle)}
+.dialog .x{position:absolute;top:14px;right:14px;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--text-2)}
+.dialog p{margin:0;color:var(--text-2);line-height:1.6}
+.dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.dialog .warn-ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--danger-bg);color:var(--danger-text);font-size:20px}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:360px;background:var(--surface-raised);box-shadow:var(--shadow-3);border-radius:var(--lm-radius-xl) 0 0 var(--lm-radius-xl);display:flex;flex-direction:column}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 12px}
+.drawer .body{padding:0 20px;display:flex;flex-direction:column;gap:16px;flex:1}
+.drawer footer{display:flex;gap:8px;justify-content:flex-end;padding:16px 20px;border-top:1px solid var(--border-subtle)}
+.toast{width:380px;display:flex;gap:12px;align-items:flex-start;padding:14px 14px 14px 16px;border-radius:var(--lm-radius-lg);background:var(--surface-raised);border:1px solid var(--border-subtle);box-shadow:var(--shadow-2)}
+.toast .ti{font-size:20px;margin-top:1px}
+.toast .tb{flex:1;font-size:14px;line-height:1.45}
+.toast .tb b{display:block;font-size:16px;margin-bottom:2px}
+.toast .tb a{font-weight:600}
+.toast .tx{color:var(--text-muted);font-size:16px}
+.toast.success .ti{color:var(--success-text)} .toast.danger .ti{color:var(--danger-text)} .toast.info .ti{color:var(--info-text)}
+.toast-stack{display:flex;flex-direction:column;gap:8px}
+
+/* =========================================================
+   9. Feedback and states
+   ========================================================= */
+.alert{width:560px;display:flex;gap:12px;padding:16px;border-radius:var(--lm-radius-lg);border:1px solid}
+.alert .ai{font-size:20px;flex:none;margin-top:1px}
+.alert b{display:block;font-size:16px;margin-bottom:2px}
+.alert p{margin:0;font-size:14px;line-height:1.5}
+.alert .aact{margin-top:10px;display:flex;gap:16px;font-size:14px;font-weight:600}
+.alert.info{background:var(--info-bg);border-color:var(--info-border);color:var(--info-text)}
+.alert.success{background:var(--success-bg);border-color:var(--success-border);color:var(--success-text)}
+.alert.warning{background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text)}
+.alert.danger{background:var(--danger-bg);border-color:var(--danger-border);color:var(--danger-text)}
+.alert a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+.empty{width:440px;padding:40px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;border:1px dashed var(--border-control);border-radius:var(--lm-radius-lg);background:var(--surface)}
+.empty .art{width:96px;height:96px;margin-bottom:8px}
+.empty h4{font-family:var(--lm-font-display);font-weight:600;font-size:24px;line-height:1.2;margin:0}
+.empty p{margin:0;color:var(--text-2);max-width:320px;line-height:1.55}
+.empty .btn{margin-top:8px}
+.error-state .badge{margin-bottom:4px}
+
+.sk{background:var(--skeleton);border-radius:6px}
+.sk-card{width:300px;border:1px solid var(--border-subtle);border-radius:var(--lm-radius-lg);overflow:hidden;background:var(--surface)}
+.sk-card .sk-media{height:150px;border-radius:0}
+.sk-card .b{padding:20px;display:flex;flex-direction:column;gap:10px}
+.sk-row{display:flex;gap:12px;align-items:center}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid color-mix(in srgb,currentColor 22%,transparent);border-top-color:currentColor;border-right-color:currentColor;flex:none}
+.spin.sm{width:16px;height:16px;border-width:2px}
+
+/* =========================================================
+   10. Foundations
+   ========================================================= */
+.swatches{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.sw{height:56px;border-radius:8px;display:flex;align-items:flex-end;padding:6px;font:400 10px/1 var(--lm-font-mono)}
+.ramp-name{font:600 12px var(--lm-font-mono);margin:16px 0 6px;color:var(--text-2)}
+.type-row{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:baseline;padding:12px 0;border-top:1px solid var(--border-subtle)}
+.type-row code{font:400 12px var(--lm-font-mono);color:var(--text-muted)}
+.space-row{display:flex;align-items:center;gap:16px;font:400 12px var(--lm-font-mono);color:var(--text-2);height:28px}
+.space-row i{display:block;height:12px;background:var(--checked);border-radius:2px}
+.radius-box{width:96px;height:72px;background:var(--surface);border:1.5px solid var(--border-control)}
+.elev-box{width:160px;height:96px;border-radius:12px;background:var(--surface);display:grid;place-items:center;font:600 12px var(--lm-font-mono);color:var(--text-2)}
+.layout-demo{display:flex;flex-direction:column;gap:20px;width:100%}
+.lbox{border:1px dashed var(--border-control);border-radius:8px;padding:12px;position:relative;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.lbox>.tag{position:absolute;top:-9px;left:10px;background:var(--bg-page);padding:0 6px;font:600 11px var(--lm-font-mono);color:var(--text-muted)}
+.blk{background:color-mix(in srgb,var(--checked) 14%,transparent);border:1px solid color-mix(in srgb,var(--checked) 35%,transparent);border-radius:6px;height:40px;display:grid;place-items:center;font:400 11px var(--lm-font-mono);color:var(--text-2)}
+.gap-tag{font:400 11px var(--lm-font-mono);color:var(--text-muted)}
+
+/* =========================================================
+   11. Review screen
+   ========================================================= */
+.screen{border-radius:16px;overflow:hidden;border:1px solid var(--border-subtle);background:var(--bg-page)}
+.screen .header{border-radius:0}
+.lesson{display:grid;grid-template-columns:256px 1fr 280px;gap:32px;padding:32px}
+.lesson .sidenav{height:auto;min-height:620px}
+.lesson main{min-width:0;display:flex;flex-direction:column;gap:20px}
+.lesson h1{font-family:var(--lm-font-display);font-weight:600;font-size:44px;line-height:1.08;letter-spacing:-.01em;margin:4px 0 0;font-variation-settings:"SOFT" 50,"WONK" 0}
+.lesson .lead{font-size:18px;line-height:1.65;color:var(--text-2);margin:0;max-width:640px}
+.lesson aside{display:flex;flex-direction:column;gap:16px}
+.box{padding:20px;border-radius:var(--lm-radius-lg);background:var(--surface);border:1px solid var(--border-subtle)}
+.hl{background:var(--highlight);color:var(--on-highlight);padding:0 3px;border-radius:3px}
+</style>
+</head>
+<body>
+<!-- Lucide icon sprite (expanded to inline SVG by the script, so it imports cleanly into Figma) -->
+<div class="doc">
+  <div class="doc-head">
+    <svg class="rodela" width="56" height="56" viewBox="0 0 120 120" data-theme="light" aria-hidden="true" data-rodela></svg>
+    <h1>LIMIA — component prototypes</h1>
+  </div>
+  <p class="doc-lead">Continuation of the Figma file (part 1: actions and forms). Here are navigation, content, overlays, feedback, states, foundations and a review screen. Each component appears in the light and dark themes, with the same <code>--lm-*</code> tokens as the Figma variables.</p>
+  <ul class="toc">
+    <li><a href="#navigation">Navigation</a></li><li><a href="#content">Content</a></li><li><a href="#overlays">Overlays</a></li><li><a href="#feedback">Feedback</a></li><li><a href="#states">States</a></li><li><a href="#foundations">Foundations</a></li><li><a href="#review">Review screen</a></li>
+  </ul>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <section class="group" id="navigation">
+    <h2>Navigation</h2>
+    <p>The current item is marked by shape (indicator, bar, weight) and by <code>aria-current</code>, never by color alone.</p>
+
+    <article class="spec">
+      <header><h3>Brand</h3><span class="prio">BASE</span></header>
+      <p>Rodela lapidada and lockup as components. The casca uses <code>--peel</code> (casca-800 in light, lioz-50 in dark) and the segments use polpa. Minimum 24px. The wordmark is provisional: the dots of the "i" as segments are still to be drawn.</p>
+      <div class="pair" data-pair><template>
+        <div class="row center" style="gap:40px">
+          <svg class="rodela" width="96" height="96" viewBox="0 0 120 120" data-rodela aria-label="LIMIA"></svg>
+          <svg class="rodela" width="48" height="48" viewBox="0 0 120 120" data-rodela aria-hidden="true"></svg>
+          <svg class="rodela" width="24" height="24" viewBox="0 0 120 120" data-rodela aria-hidden="true"></svg>
+          <a class="logo" href="#"><svg class="rodela" width="28" height="28" viewBox="0 0 120 120" data-rodela aria-hidden="true"></svg><b>limia</b></a>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Tabs</h3><span class="prio">P0</span></header>
+      <p>React Aria. 2px indicator in casca-800 (polpa in dark), sliding over 220ms. Arrow keys move between tabs, Home and End jump to the ends. Tabs that do not fit scroll horizontally.</p>
+      <div class="pair" data-pair><template>
+        <div class="col" style="gap:28px">
+          <div role="tablist" class="tabs">
+            <span class="tab selected" role="tab" aria-selected="true">Overview</span>
+            <span class="tab" role="tab">Lessons <span class="count">12</span></span>
+            <span class="tab" role="tab">Projects</span>
+            <span class="tab" role="tab">Certificates</span>
+          </div>
+          <div class="row center" style="gap:16px">
+            <div class="cell"><span class="cap">default</span><span class="tab">Lessons</span></div>
+            <div class="cell"><span class="cap">hover</span><span class="tab hover">Lessons</span></div>
+            <div class="cell"><span class="cap">selected</span><span class="tab selected">Lessons</span></div>
+            <div class="cell"><span class="cap">focus</span><span class="tab focus">Lessons</span></div>
+            <div class="cell"><span class="cap">disabled</span><span class="tab disabled">Lessons</span></div>
+          </div>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Breadcrumbs</h3><span class="prio">P1</span></header>
+      <p>A <code>&lt;nav aria-label="Breadcrumb"&gt;</code> with an <code>&lt;ol&gt;</code>. Decorative separators. The current page has no link and carries <code>aria-current="page"</code>. On mobile, it collapses to the previous level.</p>
+      <div class="pair" data-pair><template>
+        <div class="col">
+          <nav class="crumbs" aria-label="Breadcrumb"><a class="link" href="#">Home</a><i data-i="chevron-right"></i><a class="link" href="#">Lessons</a><i data-i="chevron-right"></i><span aria-current="page">Accessible forms</span></nav>
+          <span class="cap" style="margin-top:12px">mobile</span>
+          <nav class="crumbs" aria-label="Breadcrumb"><i data-i="chevron-left"></i><a class="link" href="#">Lessons</a></nav>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Menu</h3><span class="prio">P1</span></header>
+      <p>React Aria in a popover (elevation-2). Active item has a sunken background; the destructive action goes last, in danger and with an icon. Esc closes it and returns focus to the button.</p>
+      <div class="pair" data-pair><template>
+        <div class="row" style="gap:32px">
+          <div class="col" style="gap:8px">
+            <button class="btn btn-secondary" aria-haspopup="menu" aria-expanded="true">Actions <i data-i="chevron-down"></i></button>
+            <div class="menu" role="menu">
+              <div class="mi active"><i data-i="pencil"></i><span>Edit</span><kbd>⌘E</kbd></div>
+              <div class="mi"><i data-i="copy"></i><span>Duplicate</span><kbd>⌘D</kbd></div>
+              <div class="sep"></div>
+              <div class="mi"><i data-i="external-link"></i><span>Open in new tab</span></div>
+              <div class="mi disabled"><i data-i="file-text"></i><span>Export PDF</span><kbd>⌘P</kbd></div>
+              <div class="sep"></div>
+              <div class="mi danger"><i data-i="trash-2"></i><span>Delete</span></div>
+            </div>
+          </div>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Header</h3><span class="prio">P1</span></header>
+      <p>The polpa stroke under the current item echoes the Link signature. The first focus on the page is the "Skip to content" link. On mobile, a 44px button opens the navigation in a Drawer.</p>
+      <div class="pair stack" data-pair><template>
+        <div class="col" style="gap:24px">
+          <div class="header">
+            <a class="logo" href="#"><svg class="rodela" width="28" height="28" viewBox="0 0 120 120" data-rodela aria-hidden="true"></svg><b>limia</b></a>
+            <nav aria-label="Main"><a href="#" aria-current="page">Projects</a><a href="#">Lessons</a><a href="#">About</a><a href="#">Contact</a></nav>
+            <div class="row center" style="gap:8px"><span class="search-trigger"><i data-i="search"></i><span>Search</span><span class="kbd">⌘K</span></span><a class="btn btn-primary btn-sm" href="#">Get in touch</a></div>
+          </div>
+          <div class="header mobile">
+            <a class="logo" href="#"><svg class="rodela" width="28" height="28" viewBox="0 0 120 120" data-rodela aria-hidden="true"></svg><b>limia</b></a>
+            <button class="btn btn-ghost iconbtn" aria-label="Open menu" aria-expanded="false" style="width:44px;height:44px"><i data-i="menu" style="font-size:24px"></i></button>
+          </div>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Side navigation and Command palette</h3><span class="prio">P1 · P2</span></header>
+      <p>SideNav: the current item has a sunken background, a 3px bar, semibold weight and <code>aria-current</code>; below 1024px it becomes a Drawer. Command palette (⌘K): Dialog with a Combobox, grouped results, search term highlighted in polpa.</p>
+      <div class="pair stack" data-pair><template>
+        <div class="row" style="gap:48px">
+          <nav class="sidenav" aria-label="Product">
+            <a class="logo" href="#" style="padding:0 12px 8px"><svg class="rodela" width="28" height="28" viewBox="0 0 120 120" data-rodela aria-hidden="true"></svg><b>limia</b></a>
+            <span class="overline">Learn</span>
+            <a class="ni" href="#"><i data-i="house"></i>Home</a>
+            <a class="ni" href="#" aria-current="page"><i data-i="book-open"></i>Lessons</a>
+            <a class="ni" href="#"><i data-i="file-text"></i>Projects</a>
+            <span class="overline">Account</span>
+            <a class="ni" href="#"><i data-i="user"></i>Profile</a>
+            <span style="flex:1"></span>
+            <a class="ni" href="#"><i data-i="log-out"></i>Sign out</a>
+          </nav>
+          <div class="cmdk" role="dialog" aria-label="Search">
+            <div class="cmdk-search"><i data-i="search"></i><span style="color:var(--text)">les</span><span class="kbd">Esc</span></div>
+            <div class="cmdk-list">
+              <div class="overline">Navigate</div>
+              <div class="opt active"><i data-i="book-open"></i><span><mark>Les</mark>sons</span><i data-i="arrow-right" style="font-size:16px;color:var(--text-muted)"></i></div>
+              <div class="opt"><i data-i="file-text"></i><span><mark>Les</mark>son 4: accessible forms</span></div>
+              <div class="opt"><i data-i="user"></i><span>Profile</span><span class="kbd">G U</span></div>
+              <div class="overline">Actions</div>
+              <div class="opt"><i data-i="calendar"></i><span>Book mentoring</span></div>
+              <div class="opt"><i data-i="copy"></i><span>Copy page link</span><span class="kbd">⌘⇧C</span></div>
+            </div>
+            <div class="cmdk-foot"><span><span class="kbd">↑↓</span>navigate</span><span><span class="kbd">Enter</span>open</span><span><span class="kbd">Esc</span>close</span></div>
+          </div>
+        </div>
+      </template></div>
+    </article>
+  </section>
+
+  <!-- ===================== CONTENT ===================== -->
+  <section class="group" id="content">
+    <h2>Content</h2>
+    <p>Welcoming surfaces (radius-lg), hierarchy through typography and space, and polpa only where there is intent.</p>
+
+    <article class="spec">
+      <header><h3>Card</h3><span class="prio">P0</span></header>
+      <p><b>static</b> has a border only. <b>interactive</b> is a fully clickable card: the title is the link and a pseudo-element covers the card, with no nested interactive elements; on hover it gains elevation-1 and the title gets underlined. <b>featured</b> belongs to the expressive layer, with an image in an arch mask.</p>
+      <div class="pair stack" data-pair><template>
+        <div class="row" style="gap:32px">
+          <div class="cell"><span class="cap">static</span>
+            <div class="card"><div class="card-body"><span class="overline">Lesson 4</span><h4>Accessible forms</h4><p>From the label to the error message, without relying on color.</p><div class="meta"><span><i data-i="calendar"></i> 18 min</span><span>Beginner</span></div></div></div></div>
+          <div class="cell"><span class="cap">interactive · hover</span>
+            <div class="card interactive hover"><div class="media ph"><svg class="rodela" width="64" height="64" viewBox="0 0 120 120" data-rodela data-theme="dark"></svg></div><div class="card-body"><span class="overline">Case study</span><h4>Design system with AI</h4><p>Tokens, validation and an MCP server that generates UI within the rules.</p><div class="meta"><span class="badge neutral badge-sm">React</span><span class="badge neutral badge-sm">MCP</span></div></div></div></div>
+          <div class="cell"><span class="cap">interactive · focus</span>
+            <div class="card interactive focus"><div class="card-body"><span class="overline">Article</span><h4>Why Atkinson Hyperlegible</h4><p>A typeface designed for low vision as the base of the interface.</p><div class="meta"><span>6 min read</span></div></div></div></div>
+          <div class="cell"><span class="cap">featured</span>
+            <div class="card featured"><div class="arch"></div><div class="card-body"><span class="overline">Featured</span><h4>Well made, for everyone</h4><p>The portfolio and the lessons in the same system.</p><div style="margin-top:8px"><a class="btn btn-accent" href="#">View project <i data-i="arrow-right"></i></a></div></div></div></div>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Badge</h3><span class="prio">P0</span></header>
+      <p>Status always with icon and text. Polpa never signals success: the <b>brand</b> badge is for new items and editorial highlights. Sizes md 24px and sm 20px.</p>
+      <div class="pair" data-pair><template>
+        <div class="col">
+          <div class="row center" style="gap:10px">
+            <span class="badge neutral">Draft</span>
+            <span class="badge brand">New</span>
+            <span class="badge success"><i data-i="circle-check"></i>Completed</span>
+            <span class="badge warning"><i data-i="triangle-alert"></i>Pending</span>
+            <span class="badge danger"><i data-i="circle-x"></i>Failed</span>
+            <span class="badge info"><i data-i="info"></i>In review</span>
+          </div>
+          <div class="row center" style="gap:10px">
+            <span class="badge neutral badge-sm">sm</span><span class="badge brand badge-sm">New</span><span class="badge success badge-sm"><i data-i="circle-check"></i>Ok</span><span class="badge neutral pill">12 lessons</span>
+          </div>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>List</h3><span class="prio">P1</span></header>
+      <p>Rows with a leading element, primary and supporting text, and metadata or an action on the right. Dividers in border-subtle. The whole row is clickable only when there is a single action.</p>
+      <div class="pair" data-pair><template>
+        <ul class="list">
+          <li><span class="lead"><i data-i="book-open"></i></span><span class="txt"><b>Semantics before ARIA</b><small>Lesson 1 · 12 min</small></span><span class="badge success badge-sm"><i data-i="circle-check"></i>Done</span></li>
+          <li class="hover"><span class="lead"><i data-i="book-open"></i></span><span class="txt"><b>Focus and keyboard</b><small>Lesson 2 · 15 min</small></span><i data-i="chevron-right" class="chev"></i></li>
+          <li><span class="lead"><i data-i="book-open"></i></span><span class="txt"><b>Contrast and color</b><small>Lesson 3 · 10 min</small></span><i data-i="chevron-right" class="chev"></i></li>
+        </ul>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Table</h3><span class="prio">P1</span></header>
+      <p>React Aria. The sorted column shows an arrow and <code>aria-sort</code>. Numbers right-aligned, with tabular figures. Header in sunken; hovered row too.</p>
+      <div class="pair stack" data-pair><template>
+        <div class="table-wrap"><table>
+          <thead><tr><th aria-sort="ascending"><span class="sort">Lesson <i data-i="chevron-up"></i></span></th><th><span class="sort">Status <i data-i="arrow-up-down"></i></span></th><th class="num"><span class="sort">Duration <i data-i="arrow-up-down"></i></span></th><th class="num">Score</th></tr></thead>
+          <tbody>
+            <tr><td>Contrast and color</td><td><span class="badge success badge-sm"><i data-i="circle-check"></i>Completed</span></td><td class="num">10 min</td><td class="num">9.5</td></tr>
+            <tr class="hover"><td>Focus and keyboard</td><td><span class="badge info badge-sm"><i data-i="info"></i>In progress</span></td><td class="num">15 min</td><td class="num">—</td></tr>
+            <tr><td>Semantics before ARIA</td><td><span class="badge neutral badge-sm">Not started</span></td><td class="num">12 min</td><td class="num">—</td></tr>
+          </tbody>
+        </table></div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Timeline e Quote</h3><span class="prio">P1</span></header>
+      <p>Timeline: the current step gets a polpa center (the expressive moment), completed ones are filled in casca. Quote: Fraunces, with a polpa rule on the left.</p>
+      <div class="pair" data-pair><template>
+        <div class="col" style="gap:32px">
+          <ol class="timeline">
+            <li class="done"><span class="dot"></span><div><time>Jan 2026</time><b>Strategy and matrix</b><p>Essence, principles and territory.</p></div></li>
+            <li class="current"><span class="dot"></span><div><time>Dec 2026</time><b>Components</b><p>Prototypes validated in Figma.</p></div></li>
+            <li><span class="dot"></span><div><time>Next</time><b>AI layer</b><p>Validator, playground and MCP server.</p></div></li>
+          </ol>
+          <blockquote class="quote"><p>Care well, grow together.</p><footer><b>LIMIA essence</b></footer></blockquote>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>CodeBlock</h3><span class="prio">P1</span></header>
+      <p>Atkinson Hyperlegible Mono, surface always dark in both themes. The Copy button confirms with "Copied" in a live region. Line numbers stay out of the selection.</p>
+      <div class="pair" data-pair><template>
+        <div class="code">
+          <div class="code-head"><span>Button.tsx</span><span class="code-copy"><i data-i="copy"></i>Copy</span></div>
+<pre><span class="ln">1</span><span class="k">import</span> { Button } <span class="k">from</span> <span class="s">"@limia/react"</span>;
+<span class="ln">2</span>
+<span class="ln">3</span><span class="c">// One primary per context</span>
+<span class="ln">4</span><span class="k">export function</span> <span class="f">Save</span>() {
+<span class="ln">5</span>  <span class="k">return</span> &lt;Button variant=<span class="s">"primary"</span>&gt;Save changes&lt;/Button&gt;;
+<span class="ln">6</span>}</pre>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Progress</h3><span class="prio">P1</span></header>
+      <p><code>&lt;progress&gt;</code> or <code>role="progressbar"</code> with a visible value and label. The polpa tip marks where the person is: growth, not status.</p>
+      <div class="pair" data-pair><template>
+        <div class="col" style="gap:28px">
+          <div class="progress"><div class="top"><b>Accessibility track</b><span class="muted">60%</span></div><div class="bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><i style="width:60%"></i></div></div>
+          <div class="progress"><div class="top"><b>Uploading file</b><span class="muted">Calculating…</span></div><div class="bar sm indet"><i></i></div></div>
+          <div><div class="cap">steps · 3 of 5</div><div class="steps"><span class="on"></span><span class="on"></span><span class="cur"></span><span></span><span></span></div></div>
+        </div>
+      </template></div>
+    </article>
+  </section>
+
+  <!-- ===================== OVERLAYS ===================== -->
+  <section class="group" id="overlays">
+    <h2>Overlays</h2>
+    <p>Dialogs and drawers with radius-xl and elevation-3; scrim in casca-950 at 50%. Focus is trapped inside and returns to the opener.</p>
+
+    <article class="spec">
+      <header><h3>Tooltip and Popover</h3><span class="prio">P0 · P1</span></header>
+      <p>Tooltip: short, supplementary text; opens on hover after 500ms and on focus immediately; closes with Esc; the pointer can reach it without it disappearing (WCAG 1.4.13). Popover: light interactive content, anchored to a button.</p>
+      <div class="pair" data-pair><template>
+        <div class="row" style="gap:48px;align-items:center">
+          <div class="tip-demo"><span class="tooltip" role="tooltip">Edit lesson</span><button class="btn btn-secondary iconbtn focus" aria-label="Edit lesson"><i data-i="pencil"></i></button></div>
+          <div class="tip-demo"><button class="btn btn-ghost iconbtn" aria-label="Copy link"><i data-i="copy"></i></button><span class="tooltip bottom" role="tooltip">Copy link</span></div>
+          <div class="popover"><header><b class="h-sm">Share lesson</b><i data-i="x" style="color:var(--text-muted)"></i></header><p>Anyone with the link can see the lesson, but not your exercises.</p><div class="input" style="font-size:14px;color:var(--text)"><span style="flex:1">limia.dev/a/forms</span><i data-i="copy"></i></div></div>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Dialog</h3><span class="prio">P0</span></header>
+      <p><code>&lt;dialog&gt;</code> with <code>showModal()</code>: top layer, trapped focus, Esc closes. Primary on the right on desktop. In destructive dialogs, initial focus goes to "Cancel".</p>
+      <div class="pair" data-pair><template>
+        <div class="col" style="gap:24px">
+          <div class="stage" style="height:330px"><div class="fake"><i style="width:60%"></i><i style="width:80%"></i><i style="width:40%"></i></div><div class="scrim"></div>
+            <div class="dialog" role="dialog" aria-labelledby="d1" style="position:absolute;left:50%;top:0;transform:translateX(-50%);width:400px;margin-top:40px">
+              <span class="x"><i data-i="x"></i></span>
+              <h3 class="h-md" id="d1">Save as draft?</h3>
+              <p>You can keep editing later. The lesson only becomes visible when you publish it.</p>
+              <div class="actions"><button class="btn btn-ghost">Discard</button><button class="btn btn-primary">Save draft</button></div>
+            </div></div>
+          <div class="stage" style="height:330px"><div class="fake"><i style="width:60%"></i><i style="width:80%"></i></div><div class="scrim"></div>
+            <div class="dialog" role="alertdialog" style="position:absolute;left:50%;top:0;transform:translateX(-50%);width:400px;margin-top:30px">
+              <span class="warn-ico"><i data-i="trash-2"></i></span>
+              <h3 class="h-md">Delete "Focus and keyboard"?</h3>
+              <p>The lesson and its 14 comments will be removed. This cannot be undone.</p>
+              <div class="actions"><button class="btn btn-secondary focus">Cancel</button><button class="btn btn-danger">Delete lesson</button></div>
+            </div></div>
+        </div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Drawer</h3><span class="prio">P1</span></header>
+      <p>Same behavior as Dialog. Slides in from the side on desktop and from the bottom on mobile (220ms, enter easing).</p>
+      <div class="pair" data-pair><template>
+        <div class="stage" style="height:440px"><div class="fake"><i style="width:50%"></i><i style="width:70%"></i><i style="width:30%"></i></div><div class="scrim"></div>
+          <div class="drawer" role="dialog" aria-label="Filters" style="width:320px">
+            <header><b class="h-md">Filters</b><span class="btn btn-ghost iconbtn btn-sm" aria-label="Close"><i data-i="x"></i></span></header>
+            <div class="body">
+              <div class="col" style="gap:6px"><span class="lbl">Level</span><div class="input" style="color:var(--text)"><span style="flex:1">Beginner</span><i data-i="chevron-down"></i></div></div>
+              <div class="col" style="gap:10px"><span class="lbl">Status</span>
+                <label class="row center" style="gap:8px"><span style="width:20px;height:20px;border-radius:4px;background:var(--checked);display:grid;place-items:center;color:var(--on-checked)"><i data-i="check" style="font-size:16px;stroke-width:2"></i></span>Not started</label>
+                <label class="row center" style="gap:8px"><span style="width:20px;height:20px;border-radius:4px;border:1.5px solid var(--border-control);background:var(--surface)"></span>Completed</label></div>
+            </div>
+            <footer><button class="btn btn-ghost">Clear</button><button class="btn btn-primary">Show 8 lessons</button></footer>
+          </div></div>
+      </template></div>
+    </article>
+
+    <article class="spec">
+      <header><h3>Toast</h3><span class="prio">P1</span></header>
+      <p>Confirms actions ("Saved"). Stays for at least 6 seconds and pauses on hover and focus. Never the only path to an important action. <code>aria-live="polite"</code> region; stacks at most 3.</p>
+      <div class="pair" data-pair><template>
+        <div class="toast-stack" aria-live="polite">
+          <div class="toast success"><i data-i="circle-check" class="ti"></i><div class="tb"><b>Draft saved</b>Your changes are stored.</div><i data-i="x" class="tx"></i></div>
+          <div class="toast info"><i data-i="info" class="ti"></i><div class="tb"><b>Link copied</b><a class="link" href="#">Open the lesson</a></div><i data-i="x" class="tx"></i></div>
+          <div class="toast danger"><i data-i="circle-x" class="ti"></i><div class="tb"><b>Could not publish</b>Check your connection and try again. <a class="link" href="#">Try again</a></div><i data-i="x" class="tx"></i></div>
+        </div>
+      </template></div>
+    </article>
+  </section>
+
+  <!-- ===================== FEEDBACK ===================== -->
+  <section class="group" id="feedback">
+    <h2>Feedback</h2>
+    <p>Brand and feedback are kept apart: success uses the status green (h165) with an icon, never polpa. <code>role="status"</code> for information; <code>role="alert"</code> only for errors that need immediate attention.</p>
+    <article class="spec">
+      <header><h3>Alert (inline)</h3><span class="prio">P0</span></header>
+      <p>Icon, title, text and optional action. Background *-50 and text *-700/800 in light; in dark, background *-950 and text *-300.</p>
+      <div class="pair" data-pair><template>
+        <div class="col">
+          <div class="alert info" role="status"><i data-i="info" class="ai"></i><div><b>New lesson available</b><p>"Screen readers in practice" is now in your track.</p></div></div>
+          <div class="alert success" role="status"><i data-i="circle-check" class="ai"></i><div><b>Track completed</b><p>You finished all 12 accessibility lessons.</p><div class="aact"><a href="#">View certificate</a></div></div></div>
+          <div class="alert warning" role="status"><i data-i="triangle-alert" class="ai"></i><div><b>Your access ends in 3 days</b><p>Renew to keep going with the exercises.</p></div></div>
+          <div class="alert danger" role="alert"><i data-i="circle-x" class="ai"></i><div><b>Fix 2 fields to continue</b><p><a href="#">Email</a> and <a href="#">Password</a> need attention.</p></div></div>
+        </div>
+      </template></div>
+    </article>
+  </section>
+
+  <!-- ===================== STATES ===================== -->
+  <section class="group" id="states">
+    <h2>States</h2>
+    <p>Hotel hospitality: tell people where they are and what they can do. Never show a raw technical message.</p>
+    <article class="spec">
+      <header><h3>EmptyState and ErrorState</h3><span class="prio">P0 · P1</span></header>
+      <p>EmptyState: an illustration in the "corte" style, an inviting title, one sentence and one action. ErrorState: what happened, what to do and a try-again button.</p>
+      <div class="pair stack" data-pair><template>
+        <div class="row" style="gap:32px">
+          <div class="empty">
+            <svg class="art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--border-control)" stroke-width="3" stroke-dasharray="6 7"/><path d="M60 60 L60 14 A46 46 0 0 1 99.8 37 Z" fill="var(--polpa)"/><circle cx="60" cy="60" r="4" fill="var(--peel)"/></svg>
+            <h4>Your track starts here</h4>
+            <p>Pick a short lesson to get started. You can switch tracks whenever you like.</p>
+            <a class="btn btn-primary" href="#">Explore lessons</a>
+          </div>
+          <div class="empty error-state">
+            <span class="badge danger"><i data-i="circle-x"></i>Failed to load</span>
+            <h4>We could not open your lessons</h4>
+            <p>It may be the connection. Your progress is saved.</p>
+            <button class="btn btn-secondary"><i data-i="rotate-cw"></i>Try again</button>
+          </div>
+        </div>
+      </template></div>
+    </article>
+    <article class="spec">
+      <header><h3>Skeleton and Spinner</h3><span class="prio">P0</span></header>
+      <p>Skeleton: blocks in lioz-100 (casca-800 in dark) with an opacity pulse; appears only after a 300ms wait and respects reduced motion. Spinner: for short actions, with status text for screen readers.</p>
+      <div class="pair" data-pair><template>
+        <div class="row" style="gap:32px">
+          <div class="sk-card" aria-busy="true"><div class="sk sk-media"></div><div class="b"><div class="sk" style="height:10px;width:30%"></div><div class="sk" style="height:18px;width:80%"></div><div class="sk" style="height:12px;width:95%"></div><div class="sk" style="height:12px;width:60%"></div></div></div>
+          <div class="col" style="gap:14px">
+            <div class="sk-row"><div class="sk" style="width:36px;height:36px;border-radius:8px"></div><div class="col" style="gap:6px"><div class="sk" style="height:12px;width:160px"></div><div class="sk" style="height:10px;width:100px"></div></div></div>
+            <div class="sk-row"><div class="sk" style="width:36px;height:36px;border-radius:8px"></div><div class="col" style="gap:6px"><div class="sk" style="height:12px;width:140px"></div><div class="sk" style="height:10px;width:90px"></div></div></div>
+            <button class="btn btn-primary" aria-busy="true"><span class="spin sm"></span>Saving</button>
+            <span class="row center b-sm t2" role="status" style="gap:8px"><span class="spin"></span>Loading lessons…</span>
+          </div>
+        </div>
+      </template></div>
+    </article>
+  </section>
+
+  <!-- ===================== FOUNDATIONS ===================== -->
+  <section class="group" id="foundations">
+    <h2>Foundations</h2>
+    <p>Samples for checking the Figma variables: palette, typography, spacing, radii, elevation and the layout primitives (Stack, Grid, Box, Container).</p>
+    <article class="spec">
+      <header><h3>Primitive colors</h3></header>
+      <p>OKLCH palette, from 50 to 950. Contrast verified by <code>scripts/palette.mjs</code> (0 failures across the 35 allowed pairs).</p>
+      <div class="pair stack"><div class="pane" data-theme="light" data-label="palette" id="swatches"></div></div>
+    </article>
+    <article class="spec">
+      <header><h3>Typography</h3></header>
+      <div class="pair" data-pair><template>
+        <div>
+          <div class="type-row"><code>display-lg · Fraunces</code><span class="t-display" style="font-size:56px;line-height:1.05;font-weight:400">Well made</span></div>
+          <div class="type-row"><code>display-md</code><span class="t-display" style="font-size:40px;line-height:1.1">For everyone</span></div>
+          <div class="type-row"><code>heading-xl · 32</code><span style="font-size:32px;font-weight:700;line-height:1.2">Accessible forms</span></div>
+          <div class="type-row"><code>heading-lg · 24</code><span class="h-lg">Labels and messages</span></div>
+          <div class="type-row"><code>body-md · 16</code><span class="b-md">Atkinson Hyperlegible tells apart 0/O and 1/l/I. Clear, legible, kind.</span></div>
+          <div class="type-row"><code>label-md · 14</code><span class="lbl">Save changes</span></div>
+          <div class="type-row"><code>overline · 12</code><span class="overline" style="color:var(--text)">Emphasis · Action · Heart</span></div>
+          <div class="type-row"><code>code · Mono</code><span style="font-family:var(--lm-font-mono);font-size:14px">--lm-color-text-primary</span></div>
+        </div>
+      </template></div>
+    </article>
+    <article class="spec">
+      <header><h3>Spacing, radii and elevation</h3></header>
+      <div class="pair" data-pair><template>
+        <div class="row" style="gap:48px">
+          <div class="col" style="gap:2px">
+            <div class="space-row"><i style="width:4px"></i>space-1 · 4</div><div class="space-row"><i style="width:8px"></i>space-2 · 8</div><div class="space-row"><i style="width:12px"></i>space-3 · 12</div><div class="space-row"><i style="width:16px"></i>space-4 · 16</div><div class="space-row"><i style="width:24px"></i>space-6 · 24</div><div class="space-row"><i style="width:32px"></i>space-8 · 32</div><div class="space-row"><i style="width:48px"></i>space-12 · 48</div><div class="space-row"><i style="width:64px"></i>space-16 · 64</div>
+          </div>
+          <div class="col">
+            <div class="row" style="gap:12px">
+              <div class="cell"><div class="radius-box" style="border-radius:4px"></div><span class="cap">sm 4</span></div>
+              <div class="cell"><div class="radius-box" style="border-radius:8px"></div><span class="cap">md 8</span></div>
+              <div class="cell"><div class="radius-box" style="border-radius:12px"></div><span class="cap">lg 12</span></div>
+              <div class="cell"><div class="radius-box" style="border-radius:20px"></div><span class="cap">xl 20</span></div>
+              <div class="cell"><div class="radius-box" style="border-radius:999px 999px 0 0"></div><span class="cap">arch</span></div>
+            </div>
+            <div class="row" style="gap:20px;margin-top:12px">
+              <div class="elev-box" style="border:1px solid var(--border-subtle)">elevation-0</div>
+              <div class="elev-box" style="box-shadow:var(--shadow-1)">elevation-1</div>
+              <div class="elev-box" style="box-shadow:var(--shadow-2)">elevation-2</div>
+              <div class="elev-box" style="box-shadow:var(--shadow-3)">elevation-3</div>
+            </div>
+          </div>
+        </div>
+      </template></div>
+    </article>
+    <article class="spec">
+      <header><h3>Layout primitives</h3><span class="prio">P0</span></header>
+      <p>Stack (a stack with a token gap), Grid (4/8/12 columns, breakpoints 640/768/1024/1280/1536), Box (padding, surface, radius) and Container (max width 1200px, fluid margins). They have no look of their own: they apply spacing tokens.</p>
+      <div class="pair stack" data-pair><template>
+        <div class="layout-demo">
+          <div class="row" style="gap:24px;align-items:stretch">
+            <div class="lbox" style="width:220px"><span class="tag">Stack gap=3</span><div class="col" style="gap:12px"><div class="blk">item</div><div class="blk">item</div><div class="blk">item</div></div></div>
+            <div class="lbox" style="width:320px"><span class="tag">Stack direction=row gap=2</span><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="blk" style="flex:1">a</div><div class="blk" style="flex:1">b</div><div class="blk" style="flex:1">c</div></div></div>
+            <div class="lbox" style="flex:1"><span class="tag">Box p=6 surface radius=lg</span><div style="padding:24px;background:var(--surface);border-radius:12px;border:1px solid var(--border-subtle)" class="b-sm t2">Content with 24px padding.</div></div>
+          </div>
+          <div class="lbox"><span class="tag">Container max=1200 · Grid cols=12 gap=6</span><div style="display:grid;grid-template-columns:repeat(12,1fr);gap:24px">
+            <div class="blk">1</div><div class="blk">2</div><div class="blk">3</div><div class="blk">4</div><div class="blk">5</div><div class="blk">6</div><div class="blk">7</div><div class="blk">8</div><div class="blk">9</div><div class="blk">10</div><div class="blk">11</div><div class="blk">12</div>
+            <div class="blk" style="grid-column:span 8">span 8</div><div class="blk" style="grid-column:span 4">span 4</div></div></div>
+        </div>
+      </template></div>
+    </article>
+  </section>
+
+  <!-- ===================== REVIEW ===================== -->
+  <section class="group" id="review">
+    <h2>Review screen</h2>
+    <p>A lesson page built only from system components, to validate the set in both themes. One expressive moment per screen (the polpa highlight) and polpa below 10% of the area.</p>
+    <div class="col" style="gap:32px">
+      <div data-screen="light"></div>
+      <div data-screen="dark"></div>
+    </div>
+    <template id="screen-tpl">
+      <div class="screen">
+        <div class="header">
+          <a class="logo" href="#"><svg class="rodela" width="28" height="28" viewBox="0 0 120 120" data-rodela aria-hidden="true"></svg><b>limia</b></a>
+          <nav aria-label="Main"><a href="#">Projects</a><a href="#" aria-current="page">Lessons</a><a href="#">About</a><a href="#">Contact</a></nav>
+          <div class="row center" style="gap:8px"><span class="search-trigger"><i data-i="search"></i><span>Search</span><span class="kbd">⌘K</span></span></div>
+        </div>
+        <div class="lesson">
+          <nav class="sidenav" aria-label="Breadcrumb">
+            <span class="overline" style="padding-top:4px">Accessibility</span>
+            <a class="ni" href="#"><i data-i="circle-check"></i>Semantics</a>
+            <a class="ni" href="#"><i data-i="circle-check"></i>Focus and keyboard</a>
+            <a class="ni" href="#" aria-current="page"><i data-i="book-open"></i>Forms</a>
+            <a class="ni" href="#"><i data-i="file-text"></i>Contrast and color</a>
+            <a class="ni" href="#"><i data-i="file-text"></i>Screen readers</a>
+            <span style="flex:1"></span>
+            <div class="progress" style="width:auto;padding:12px"><div class="top"><b class="b-sm">Progress</b><span class="muted b-sm">2 of 5</span></div><div class="bar sm"><i style="width:40%"></i></div></div>
+          </nav>
+          <main>
+            <nav class="crumbs b-sm" aria-label="Breadcrumb"><a class="link" href="#">Lessons</a><i data-i="chevron-right"></i><a class="link" href="#">Accessibility</a><i data-i="chevron-right"></i><span aria-current="page">Forms</span></nav>
+            <div class="row center" style="gap:8px"><span class="badge brand">New</span><span class="badge neutral">Lesson 3 · 18 min</span></div>
+            <h1>Forms that <span class="hl">everyone</span> can fill in</h1>
+            <p class="lead">The label is always visible, help and error text are tied to the field, and the message says how to fix it. Let us build a sign-up form from scratch.</p>
+            <div role="tablist" class="tabs"><span class="tab selected">Lesson</span><span class="tab">Exercise <span class="count">3</span></span><span class="tab">Discussion</span></div>
+            <div class="alert info" style="width:auto" role="status"><i data-i="info" class="ai"></i><div><b>Before you start</b><p>This lesson uses the LIMIA TextField and Alert components.</p></div></div>
+            <div class="box col" style="gap:14px;max-width:520px">
+              <b class="h-sm">Create your account</b>
+              <div class="col" style="gap:6px"><span class="lbl">Name</span><div class="input" style="color:var(--text)">Ana Souza</div></div>
+              <div class="col" style="gap:6px"><span class="lbl">Email</span><div class="input" style="color:var(--text);border-color:var(--danger);border-width:1.5px">ana@example</div><span class="row b-sm" style="gap:6px;color:var(--danger-text)"><i data-i="circle-x" style="margin-top:2px"></i>Enter a valid email, like name@example.com.</span></div>
+              <div class="row" style="gap:8px;margin-top:4px"><button class="btn btn-primary">Create account</button><button class="btn btn-ghost">Cancel</button></div>
+            </div>
+            <div class="code" style="width:auto;max-width:640px"><div class="code-head"><span>Field.tsx</span><span class="code-copy"><i data-i="copy"></i>Copy</span></div><pre><span class="ln">1</span>&lt;TextField label=<span class="s">"Email"</span> type=<span class="s">"email"</span> autoComplete=<span class="s">"email"</span>
+<span class="ln">2</span>  error=<span class="s">"Enter a valid email, like name@example.com."</span> /&gt;</pre></div>
+          </main>
+          <aside>
+            <div class="box col" style="gap:10px"><span class="overline">In this lesson</span><a class="link b-sm" href="#">Always-visible label</a><a class="link b-sm" href="#">Linked help and error</a><a class="link b-sm" href="#">Focus on the first error</a></div>
+            <div class="card" style="width:auto"><div class="card-body"><span class="overline">Next lesson</span><h4>Contrast and color</h4><p>Why polpa never signals success.</p><div style="margin-top:8px"><a class="btn btn-secondary btn-sm" href="#">Continue <i data-i="arrow-right"></i></a></div></div></div>
+            <div class="toast success" style="width:auto"><i data-i="circle-check" class="ti"></i><div class="tb"><b>Progress saved</b>You can come back whenever you like.</div></div>
+          </aside>
+        </div>
+      </div>
+    </template>
+  </section>
+</div>
+
+<script>
+/* Lucide icons (1.5px stroke) */
+const ICONS={
+check:'<path d="M20 6 9 17l-5-5"/>','chevron-down':'<path d="m6 9 6 6 6-6"/>','chevron-up':'<path d="m18 15-6-6-6 6"/>','chevron-right':'<path d="m9 18 6-6-6-6"/>','chevron-left':'<path d="m15 18-6-6 6-6"/>',
+x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>','circle-check':'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+'triangle-alert':'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>','circle-x':'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>','arrow-up-down':'<path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/>',
+menu:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',copy:'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+'external-link':'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+house:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+'book-open':'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+calendar:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+'rotate-cw':'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+'file-text':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+'log-out':'<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>',
+'trash-2':'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>'
+};
+/* Rodela lapidada (same geometry as scripts/symbol.py) */
+const SEGMENTS=["M64.86 48.27 Q62.97 31.72 64.86 15.17 A45.09 45.09 0 0 1 88.26 24.87 Q77.90 37.90 64.86 48.27 Z","M71.73 55.14 Q82.10 42.10 95.13 31.74 A45.09 45.09 0 0 1 104.83 55.14 Q88.28 57.03 71.73 55.14 Z","M71.73 64.86 Q88.28 62.97 104.83 64.86 A45.09 45.09 0 0 1 95.13 88.26 Q82.10 77.90 71.73 64.86 Z","M64.86 71.73 Q77.90 82.10 88.26 95.13 A45.09 45.09 0 0 1 64.86 104.83 Q62.97 88.28 64.86 71.73 Z","M55.14 71.73 Q57.03 88.28 55.14 104.83 A45.09 45.09 0 0 1 31.74 95.13 Q42.10 82.10 55.14 71.73 Z","M48.27 64.86 Q37.90 77.90 24.87 88.26 A45.09 45.09 0 0 1 15.17 64.86 Q31.72 62.97 48.27 64.86 Z","M48.27 55.14 Q31.72 57.03 15.17 55.14 A45.09 45.09 0 0 1 24.87 31.74 Q37.90 42.10 48.27 55.14 Z","M55.14 48.27 Q42.10 37.90 31.74 24.87 A45.09 45.09 0 0 1 55.14 15.17 Q57.03 31.72 55.14 48.27 Z"];
+const RODELA='<circle class="peel" cx="60" cy="60" r="52.38" stroke-width="3.24"/>'+SEGMENTS.map(d=>`<path class="segment" d="${d}" stroke-width="4.86"/>`).join('');
+
+/* Duplicate each example into a light and a dark pane */
+document.querySelectorAll('[data-pair]').forEach(pair=>{
+  const tpl=pair.querySelector('template');
+  ['light','dark'].forEach(t=>{const pane=document.createElement('div');pane.className='pane';pane.dataset.theme=t;pane.dataset.label=t==='light'?'light':'dark';pane.appendChild(tpl.content.cloneNode(true));pair.appendChild(pane);});
+  tpl.remove();
+});
+document.querySelectorAll('[data-screen]').forEach(el=>{el.dataset.theme=el.dataset.screen;el.appendChild(document.getElementById('screen-tpl').content.cloneNode(true));});
+/* Palette */
+const P={lime:['#F2FCDE','#E8F8C4','#D9F397','#CAED67','#BDE33A','#A4C915','#82A000','#657D0A','#495B03','#313E03','#1F2802'],casca:['#EFF8F2','#DCEDE2','#C2DCCC','#9DC2AB','#76A187','#538066','#3C654E','#2A4E3A','#1C3A29','#0F271A','#07180F'],lioz:['#FCFAF6','#F6F3EE','#ECE7E0','#D8D3CC','#BBB7AF','#96928B','#75716B','#585550','#3F3D38','#282623','#171613'],atlantico:['#EFF6FF','#DCE9FC','#BED6F9','#96B9EE','#6D9ADC','#467AC6','#2A5FAB','#1B488A','#12366A','#0A254D','#051833'],success:['#E7FBF1','#CAF3E0','#9EE7C6','#65D3A7','#22B988','#009B70','#007C59','#006245','#004933','#003524','#002115'],warning:['#FFF5E8','#FFE9CC','#FFD7A0','#FFC166','#F5A91F','#D38F00','#AC7300','#865900','#654200','#472D00','#301D00'],danger:['#FFF2F0','#FFE2DE','#FFC8C1','#FFA096','#F66D62','#E2403A','#C51E21','#A00F15','#7B080C','#560708','#370404'],info:['#ECF7FF','#D1ECFF','#A9DCFD','#7AC4F3','#4BA8E0','#158DC7','#0071A3','#005982','#004262','#002F47','#001D2F']};
+const steps=[50,100,200,300,400,500,600,700,800,900,950];
+const sw=document.getElementById('swatches');
+for(const [name,hexes] of Object.entries(P)){const n=document.createElement('div');n.className='ramp-name';n.textContent=name;sw.appendChild(n);const g=document.createElement('div');g.className='swatches';hexes.forEach((h,i)=>{const d=document.createElement('div');d.className='sw';d.style.background=h;d.style.color=i<5?'#07180F':'#FCFAF6';d.innerHTML=`${steps[i]}<br>${h}`;g.appendChild(d);});sw.appendChild(g);}
+/* Expand icons and rodelas into inline SVG (imports better into Figma) */
+document.querySelectorAll('i[data-i]').forEach(i=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ico '+(i.className||''));s.setAttribute('aria-hidden','true');if(i.getAttribute('style'))s.setAttribute('style',i.getAttribute('style'));s.innerHTML=ICONS[i.dataset.i]||'';i.replaceWith(s);});
+document.querySelectorAll('[data-rodela]').forEach(s=>s.innerHTML=RODELA);
+</script>
+</body>
+</html>

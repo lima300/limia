@@ -1,12 +1,12 @@
-// Temas de teste: provam que os componentes não dependem das cores da LIMIA.
-// Cada um força um eixo diferente (matiz frio, cantos, contraste máximo).
+// Test themes: prove that components don't depend on LIMIA's colors.
+// Each one pushes a different axis (cool hue, corners, maximum contrast).
 
 import { createTheme, type ThemeSeeds } from "../create-theme.ts";
 
 export const SAMPLE_SEEDS = {
-  /** Matiz frio, neutros frios, cantos arredondados. */
-  oceano: {
-    name: "oceano",
+  /** Cool hue, cool neutrals, round corners. */
+  ocean: {
+    name: "ocean",
     brand: "#2A5FAB",
     accent: "#F5A91F",
     neutral: "cool",
@@ -14,17 +14,17 @@ export const SAMPLE_SEEDS = {
     density: "comfortable",
     fonts: { display: "Playfair Display", sans: "Inter" },
   },
-  /** Cantos retos, densidade compacta, neutros puros, sem accent. */
-  grafite: {
-    name: "grafite",
+  /** Square corners, compact density, pure neutrals, no accent. */
+  graphite: {
+    name: "graphite",
     brand: "#3D3D45",
     neutral: "pure",
     radius: "sharp",
     density: "compact",
   },
-  /** Contraste máximo: preto e amarelo, sem tons intermediários. */
-  contraste: {
-    name: "contraste",
+  /** Maximum contrast: black and yellow, no in-between tones. */
+  contrast: {
+    name: "contrast",
     brand: "oklch(20% 0 0)",
     accent: "#FFE500",
     neutral: "pure",

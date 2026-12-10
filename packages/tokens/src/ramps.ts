@@ -1,12 +1,12 @@
-// Rampas de cor: 11 degraus em OKLCH, de 50 (mais claro) a 950 (mais escuro).
-// As rampas da LIMIA vêm de scripts/palette.mjs (fase 1) e continuam valendo.
+// Color ramps: 11 OKLCH steps, from 50 (lightest) to 950 (darkest).
+// The LIMIA ramps come from Phase 1 (scripts/palette.mjs) unchanged.
 
 import { formatOklch, oklchToHex, parseColor } from "./color.ts";
 
 export const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 export type Step = (typeof STEPS)[number];
 
-/** Uma rampa descrita por matiz e pelas curvas de luminosidade e croma. */
+/** A ramp described by its hue and its lightness and chroma curves. */
 export interface RampSpec {
   h: number;
   L: readonly number[];
@@ -63,7 +63,7 @@ export const LIMIA_RAMPS = {
   },
 } as const satisfies Record<string, RampSpec>;
 
-/** Rampas de status: iguais em todos os temas (a marca nunca comunica status). */
+/** Status ramps: the same in every theme (the brand never signals status). */
 export const FEEDBACK_RAMPS = {
   success: LIMIA_RAMPS.success,
   warning: LIMIA_RAMPS.warning,
@@ -81,17 +81,16 @@ export function buildRamp(spec: RampSpec): Ramp {
   return out;
 }
 
-/** Formato do croma de uma rampa de referência, normalizado pelo pico. */
+/** Chroma shape of a reference ramp, normalized to its peak. */
 const shape = (C: readonly number[]) => {
   const peak = Math.max(...C);
   return C.map((c) => c / peak);
 };
 
 /**
- * Gera uma rampa a partir de uma cor-semente.
- * A semente define o matiz e a intensidade (croma); a luminosidade de cada
- * degrau vem da curva da rampa de referência, para que todo tema tenha o mesmo
- * ritmo visual da LIMIA.
+ * Builds a ramp from a seed color.
+ * The seed sets hue and intensity (chroma); each step's lightness comes from
+ * the reference ramp's curve, so every theme keeps LIMIA's visual rhythm.
  */
 export function rampFromSeed(seed: string, reference: RampSpec): RampSpec {
   const { c, h } = parseColor(seed);
@@ -99,7 +98,7 @@ export function rampFromSeed(seed: string, reference: RampSpec): RampSpec {
   return { h, L: reference.L, C: s.map((k) => k * c) };
 }
 
-/** Neutros: quentes (pedra), frios ou puros (cinza sem matiz). */
+/** Neutrals: warm (stone), cool, or pure (hueless gray). */
 export const NEUTRALS = {
   warm: LIMIA_RAMPS.lioz,
   cool: { h: 255, L: LIMIA_RAMPS.lioz.L, C: [0.005, 0.008, 0.011, 0.013, 0.014, 0.014, 0.013, 0.012, 0.011, 0.01, 0.009] },

@@ -1,4 +1,4 @@
-// Configuração de stylelint para o CSS dos componentes da LIMIA.
+// Stylelint config for LIMIA component CSS.
 import { fileURLToPath } from "node:url";
 
 export default {
@@ -6,7 +6,7 @@ export default {
   rules: {
     "limia/use-tokens": true,
     "limia/no-primitive-colors": true,
-    // Com @layer, !important não é necessário para vencer a especificidade.
+    // With @layer, !important is never needed to win specificity.
     "declaration-no-important": true,
   },
 };

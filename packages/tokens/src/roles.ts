@@ -1,12 +1,12 @@
-// Papéis semânticos de cor: a receita que liga cada papel a um degrau de rampa,
-// nos temas claro e escuro. É a mesma receita para a LIMIA e para qualquer tema
-// criado com createTheme; só as rampas mudam.
+// Semantic color roles: the recipe that maps each role to a ramp step in light
+// and dark mode. LIMIA and every theme made with createTheme share this recipe;
+// only the ramps change.
 
 export type RampKey = "brand" | "accent" | "neutral" | "success" | "warning" | "danger" | "info";
 
 /**
- * Referência a uma cor: "brand.800", "white", "black".
- * Um sufixo "/0.5" aplica transparência ("brand.950/0.5").
+ * A color reference: "brand.800", "white", "black".
+ * A "/0.5" suffix applies transparency ("brand.950/0.5").
  */
 export type ColorRef = string;
 
@@ -15,7 +15,7 @@ export interface RoleRecipe {
   dark: ColorRef;
 }
 
-// Nomes iguais aos das variáveis do Figma (com "/" no lugar de ".").
+// Same names as the Figma variables (with "/" instead of ".").
 export const ROLES = {
   "bg.page": { light: "neutral.50", dark: "brand.950" },
   "surface.default": { light: "white", dark: "brand.900" },
@@ -93,7 +93,7 @@ export const ROLES = {
 export type Role = keyof typeof ROLES;
 export const ROLE_NAMES = Object.keys(ROLES) as Role[];
 
-/** Papéis que nenhum tema pode mudar: status e o anel de foco. */
+/** Roles no theme can change: status colors and the destructive action. */
 export const LOCKED_ROLES: readonly Role[] = ROLE_NAMES.filter(
   (r) => r.startsWith("feedback.") || r.startsWith("action.danger."),
 );
@@ -105,7 +105,7 @@ export interface ContrastPair {
   bg: Role;
   min: number;
   kind: PairKind;
-  /** O que o par representa, para o relatório. */
+  /** What the pair represents, for the report. */
   label: string;
 }
 
@@ -114,37 +114,37 @@ const pair = (fg: Role, bg: Role, kind: PairKind, label: string): ContrastPair =
 });
 
 /**
- * Pares que todo tema precisa passar, nos dois modos (WCAG 1.4.3 e 1.4.11).
- * A ordem importa: quando um par é corrigido, os seguintes já veem a cor nova.
+ * Pairs every theme must pass, in both modes (WCAG 1.4.3 and 1.4.11).
+ * Order matters: once a pair is fixed, the following pairs see the new color.
  */
 export const CONTRAST_PAIRS: readonly ContrastPair[] = [
-  pair("text.primary", "bg.page", "text", "Texto principal sobre a página"),
-  pair("text.primary", "surface.default", "text", "Texto principal sobre superfície"),
-  pair("text.secondary", "bg.page", "text", "Texto secundário sobre a página"),
-  pair("text.secondary", "surface.default", "text", "Texto secundário sobre superfície"),
-  pair("text.muted", "bg.page", "text", "Texto discreto sobre a página"),
-  pair("text.muted", "surface.default", "text", "Texto discreto sobre superfície"),
-  pair("text.link", "surface.default", "text", "Link sobre superfície"),
-  pair("text.inverse", "surface.inverse", "text", "Texto sobre superfície invertida"),
-  pair("border.control", "surface.default", "non-text", "Borda de campo sobre superfície"),
-  pair("action.primary.bg", "bg.page", "non-text", "Botão primário contra a página"),
-  pair("action.primary.fg", "action.primary.bg", "text", "Texto do botão primário"),
-  pair("action.primary.fg", "action.primary.bg-hover", "text", "Texto do botão primário em hover"),
-  pair("action.secondary.fg", "action.secondary.bg", "text", "Texto do botão secundário"),
-  pair("action.accent.fg", "action.accent.bg", "text", "Texto sobre destaque"),
-  pair("action.danger.fg", "action.danger.bg", "text", "Texto do botão destrutivo"),
-  pair("control.checked", "surface.default", "non-text", "Controle marcado sobre superfície"),
-  pair("control.check-fg", "control.checked", "non-text", "Marca do checkbox"),
-  pair("selection.fg", "selection.bg", "text", "Texto selecionado"),
-  pair("highlight.fg", "highlight.bg", "text", "Texto destacado"),
-  pair("focus.ring", "surface.default", "non-text", "Anel de foco sobre superfície"),
-  pair("focus.ring", "bg.page", "non-text", "Anel de foco sobre a página"),
-  pair("feedback.success.text", "feedback.success.bg", "text", "Sucesso: texto sobre fundo"),
-  pair("feedback.warning.text", "feedback.warning.bg", "text", "Atenção: texto sobre fundo"),
-  pair("feedback.danger.text", "feedback.danger.bg", "text", "Erro: texto sobre fundo"),
-  pair("feedback.info.text", "feedback.info.bg", "text", "Informação: texto sobre fundo"),
-  pair("feedback.success.text", "surface.default", "text", "Sucesso: texto sobre superfície"),
-  pair("feedback.warning.text", "surface.default", "text", "Atenção: texto sobre superfície"),
-  pair("feedback.danger.text", "surface.default", "text", "Erro: texto sobre superfície"),
-  pair("feedback.info.text", "surface.default", "text", "Informação: texto sobre superfície"),
+  pair("text.primary", "bg.page", "text", "Primary text on page"),
+  pair("text.primary", "surface.default", "text", "Primary text on surface"),
+  pair("text.secondary", "bg.page", "text", "Secondary text on page"),
+  pair("text.secondary", "surface.default", "text", "Secondary text on surface"),
+  pair("text.muted", "bg.page", "text", "Muted text on page"),
+  pair("text.muted", "surface.default", "text", "Muted text on surface"),
+  pair("text.link", "surface.default", "text", "Link on surface"),
+  pair("text.inverse", "surface.inverse", "text", "Text on inverse surface"),
+  pair("border.control", "surface.default", "non-text", "Field border on surface"),
+  pair("action.primary.bg", "bg.page", "non-text", "Primary button against page"),
+  pair("action.primary.fg", "action.primary.bg", "text", "Primary button text"),
+  pair("action.primary.fg", "action.primary.bg-hover", "text", "Primary button text on hover"),
+  pair("action.secondary.fg", "action.secondary.bg", "text", "Secondary button text"),
+  pair("action.accent.fg", "action.accent.bg", "text", "Text on accent"),
+  pair("action.danger.fg", "action.danger.bg", "text", "Destructive button text"),
+  pair("control.checked", "surface.default", "non-text", "Checked control on surface"),
+  pair("control.check-fg", "control.checked", "non-text", "Checkbox check mark"),
+  pair("selection.fg", "selection.bg", "text", "Selected text"),
+  pair("highlight.fg", "highlight.bg", "text", "Highlighted text"),
+  pair("focus.ring", "surface.default", "non-text", "Focus ring on surface"),
+  pair("focus.ring", "bg.page", "non-text", "Focus ring on page"),
+  pair("feedback.success.text", "feedback.success.bg", "text", "Success: text on background"),
+  pair("feedback.warning.text", "feedback.warning.bg", "text", "Warning: text on background"),
+  pair("feedback.danger.text", "feedback.danger.bg", "text", "Error: text on background"),
+  pair("feedback.info.text", "feedback.info.bg", "text", "Info: text on background"),
+  pair("feedback.success.text", "surface.default", "text", "Success: text on surface"),
+  pair("feedback.warning.text", "surface.default", "text", "Warning: text on surface"),
+  pair("feedback.danger.text", "surface.default", "text", "Error: text on surface"),
+  pair("feedback.info.text", "surface.default", "text", "Info: text on surface"),
 ];

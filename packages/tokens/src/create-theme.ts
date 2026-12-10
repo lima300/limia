@@ -1,6 +1,6 @@
-// createTheme: de poucas sementes a um tema completo, claro e escuro,
-// com o contraste conferido. Roda no build (CSS estático) e no navegador
-// (construtor de temas do Playground). Sem dependências.
+// createTheme: from a few seeds to a complete light and dark theme, with
+// contrast checked. Runs at build time (static CSS) and in the browser
+// (the Playground theme builder). No dependencies.
 
 import { contrast, luminance, oklchToHex, parseColor } from "./color.ts";
 import {
@@ -20,34 +20,34 @@ export type Mode = "light" | "dark";
 export const MODES: readonly Mode[] = ["light", "dark"];
 
 export interface ThemeSeeds {
-  /** Nome do tema: vira [data-theme="nome"] e [data-theme="nome-dark"]. */
+  /** Theme name: becomes [data-theme="name"] and [data-theme="name-dark"]. */
   name: string;
-  /** Cor principal (HEX ou oklch()) ou uma rampa completa. */
+  /** Main color (HEX or oklch()) or a full ramp. */
   brand: string | RampSpec;
-  /** Cor do momento expressivo. Sem ela, deriva da brand. */
+  /** Color of the expressive moment. Derived from brand when omitted. */
   accent?: string | RampSpec;
   neutral?: keyof typeof NEUTRALS | RampSpec;
   radius?: RadiusPreset;
   density?: DensityPreset;
   fonts?: Partial<FontFamilies>;
-  /** Nível 2: sobrescreve papéis ("action.primary.bg": "#123456" ou "accent.500"). */
+  /** Level 2: override roles ("action.primary.bg": "#123456" or "accent.500"). */
   overrides?: Partial<Record<Mode, Partial<Record<Role, string>>>>;
-  /** Nomes das rampas nas variáveis primitivas (a LIMIA usa casca, lime, lioz). */
+  /** Ramp names in the primitive variables (LIMIA uses casca, lime, lioz). */
   rampNames?: Partial<Record<"brand" | "accent" | "neutral", string>>;
-  /** Rampas extras só como primitivas, sem papel semântico. */
+  /** Extra ramps, as primitives only, with no semantic role. */
   extraRamps?: Record<string, RampSpec>;
 }
 
 export interface CreateThemeOptions {
-  /** Falha em vez de ajustar cores que não passam no contraste. */
+  /** Fail instead of adjusting colors that don't pass contrast. */
   strict?: boolean;
 }
 
 export interface ResolvedColor {
   hex: string;
-  /** Opacidade de 0 a 1 (1 = opaca). */
+  /** Opacity from 0 to 1 (1 = opaque). */
   alpha: number;
-  /** Primitiva de origem ("casca-800"), ou null quando a cor foi ajustada ou é literal. */
+  /** Source primitive ("casca-800"), or null when the color was adjusted or is a literal. */
   primitive: string | null;
 }
 
@@ -69,18 +69,18 @@ export interface PairResult extends ContrastPair {
 
 export interface Theme {
   name: string;
-  /** Rampas primitivas pelo nome de variável (casca, lime, ... ou brand, accent, ...). */
+  /** Primitive ramps by variable name (casca, lime, ... or brand, accent, ...). */
   ramps: Record<string, Ramp>;
   colors: Record<Mode, Record<Role, ResolvedColor>>;
   radius: Record<"sm" | "md" | "lg" | "xl", string>;
   controlSize: Record<"sm" | "md" | "lg", string>;
   fonts: FontFamilies;
-  /** Cores mudadas para passar no contraste. Vazio quando as sementes já passam. */
+  /** Colors changed to pass contrast. Empty when the seeds already pass. */
   adjustments: Adjustment[];
   report: PairResult[];
-  /** Seletores CSS de cada modo. */
+  /** CSS selector for each mode. */
   selectors: Record<Mode, string>;
-  /** CSS do tema, dentro de @layer limia.theme. */
+  /** The theme's CSS, inside @layer limia.theme. */
   toCSS(): string;
 }
 
@@ -88,9 +88,9 @@ export class ThemeContrastError extends Error {
   readonly failures: PairResult[];
   constructor(name: string, failures: PairResult[]) {
     const lines = failures.map(
-      (f) => `  ${f.mode}: ${f.label} (${f.fg} sobre ${f.bg}) = ${f.ratio.toFixed(2)}:1, mínimo ${f.min}:1`,
+      (f) => `  ${f.mode}: ${f.label} (${f.fg} on ${f.bg}) = ${f.ratio.toFixed(2)}:1, minimum ${f.min}:1`,
     );
-    super(`O tema "${name}" não passa no contraste:\n${lines.join("\n")}`);
+    super(`Theme "${name}" fails contrast:\n${lines.join("\n")}`);
     this.name = "ThemeContrastError";
     this.failures = failures;
   }
@@ -103,7 +103,7 @@ function toSpec(value: string | RampSpec, reference: RampSpec): RampSpec {
   return typeof value === "string" ? rampFromSeed(value, reference) : value;
 }
 
-/** Move a luminosidade de uma cor, longe de `against`, até atingir `min`. */
+/** Moves a color's lightness away from `against` until it reaches `min`. */
 function push(hex: string, against: string, min: number): string | null {
   const start = parseColor(hex);
   const lighter = luminance(hex) >= luminance(against);
@@ -117,13 +117,13 @@ function push(hex: string, against: string, min: number): string | null {
 export function createTheme(seeds: ThemeSeeds, options: CreateThemeOptions = {}): Theme {
   const { name } = seeds;
   if (!NAME_RE.test(name)) {
-    throw new Error(`Nome de tema inválido: "${name}". Use letras minúsculas, números e hífens.`);
+    throw new Error(`Invalid theme name: "${name}". Use lowercase letters, numbers and hyphens.`);
   }
   if (name === "light" || name === "dark") {
-    throw new Error(`"${name}" é reservado para o tema LIMIA.`);
+    throw new Error(`"${name}" is reserved for the LIMIA theme.`);
   }
 
-  // 1. Rampas
+  // 1. Ramps
   const brandSpec = toSpec(seeds.brand, LIMIA_RAMPS.casca);
   const accentSpec = seeds.accent
     ? toSpec(seeds.accent, LIMIA_RAMPS.lime)
@@ -145,7 +145,7 @@ export function createTheme(seeds: ThemeSeeds, options: CreateThemeOptions = {})
   for (const key of Object.keys(byKey) as RampKey[]) ramps[rampName(key)] = byKey[key];
   for (const [extra, spec] of Object.entries(seeds.extraRamps ?? {})) ramps[extra] = buildRamp(spec);
 
-  // 2. Papéis
+  // 2. Roles
   const resolve = (ref: string): ResolvedColor => {
     const [base = "", alphaPart] = ref.split("/");
     const alpha = alphaPart === undefined ? 1 : Number(alphaPart);
@@ -155,7 +155,7 @@ export function createTheme(seeds: ThemeSeeds, options: CreateThemeOptions = {})
     if (m) {
       const key = m[1] as RampKey;
       const step = Number(m[2]) as Step;
-      if (!STEPS.includes(step)) throw new Error(`Degrau inexistente: "${ref}".`);
+      if (!STEPS.includes(step)) throw new Error(`Unknown step: "${ref}".`);
       return { hex: byKey[key][step].hex, alpha, primitive: `${rampName(key)}-${step}` };
     }
     const { hex } = oklchToHex(parseColor(base));
@@ -167,13 +167,13 @@ export function createTheme(seeds: ThemeSeeds, options: CreateThemeOptions = {})
     for (const role of ROLE_NAMES) {
       const override = seeds.overrides?.[mode]?.[role];
       if (override !== undefined && LOCKED_ROLES.includes(role)) {
-        throw new Error(`O papel "${role}" é travado: cores de status não mudam com o tema.`);
+        throw new Error(`Role "${role}" is locked: status colors don't change with the theme.`);
       }
       colors[mode][role] = resolve(override ?? ROLES[role][mode]);
     }
   }
 
-  // 3. Contraste: confere e, fora do modo estrito, ajusta a luminosidade.
+  // 3. Contrast: check, and outside strict mode, adjust lightness.
   const adjustments: Adjustment[] = [];
   const check = (): PairResult[] =>
     MODES.flatMap((mode) =>
@@ -191,7 +191,7 @@ export function createTheme(seeds: ThemeSeeds, options: CreateThemeOptions = {})
         const fg = colors[mode][p.fg];
         const bg = colors[mode][p.bg];
         if (contrast(fg.hex, bg.hex) >= p.min) continue;
-        // Ajusta a frente; se ela for travada ou não tiver para onde ir, ajusta o fundo.
+        // Adjust the foreground; if it is locked or has nowhere to go, adjust the background.
         const tryRole = (role: Role, against: string): boolean => {
           if (LOCKED_ROLES.includes(role)) return false;
           const current = colors[mode][role];
@@ -199,7 +199,7 @@ export function createTheme(seeds: ThemeSeeds, options: CreateThemeOptions = {})
           if (!next) return false;
           adjustments.push({
             mode, role, from: current.hex, to: next,
-            reason: `${p.label}: ${contrast(current.hex, against).toFixed(2)}:1 → ${contrast(next, against).toFixed(2)}:1 (mínimo ${p.min}:1)`,
+            reason: `${p.label}: ${contrast(current.hex, against).toFixed(2)}:1 → ${contrast(next, against).toFixed(2)}:1 (minimum ${p.min}:1)`,
           });
           colors[mode][role] = { hex: next, alpha: current.alpha, primitive: null };
           return true;
@@ -213,12 +213,12 @@ export function createTheme(seeds: ThemeSeeds, options: CreateThemeOptions = {})
   const failures = report.filter((r) => !r.pass);
   if (failures.length) throw new ThemeContrastError(name, failures);
 
-  // 4. Escalas
+  // 4. Scales
   const radius = RADIUS[seeds.radius ?? "default"];
   const controlSize = CONTROL_SIZE[seeds.density ?? "default"];
   for (const [size, value] of Object.entries(controlSize)) {
     if (parseFloat(value) < MIN_TARGET_REM) {
-      throw new Error(`Controle ${size} com ${value}: o mínimo é ${MIN_TARGET_REM}rem (24px).`);
+      throw new Error(`Control ${size} is ${value}: the minimum is ${MIN_TARGET_REM}rem (24px).`);
     }
   }
   const fonts: FontFamilies = {
@@ -249,7 +249,7 @@ export function colorValue(c: ResolvedColor): string {
   return `rgb(${r} ${g} ${b} / ${c.alpha})`;
 }
 
-/** Declarações de um modo do tema (sem seletor), usadas no CSS e no construtor de temas. */
+/** Declarations for one theme mode (no selector), used in the CSS and in the theme builder. */
 export function themeDeclarations(theme: Theme, mode: Mode): Record<string, string> {
   const out: Record<string, string> = {};
   for (const role of ROLE_NAMES) out[roleVar(role)] = colorValue(theme.colors[mode][role]);
@@ -270,8 +270,8 @@ function themeToCSS(theme: Theme): string {
     return `  ${theme.selectors[mode]} {\n    color-scheme: ${mode};\n${decl}\n  }`;
   };
   const notes = theme.adjustments.length
-    ? `\n * Ajustes de contraste:\n${theme.adjustments.map((a) => ` *   ${a.mode} ${a.role}: ${a.from} → ${a.to}`).join("\n")}`
+    ? `\n * Contrast adjustments:\n${theme.adjustments.map((a) => ` *   ${a.mode} ${a.role}: ${a.from} → ${a.to}`).join("\n")}`
     : "";
-  return `/* Tema "${theme.name}", gerado por createTheme (@limia/tokens).${notes}\n */\n@layer limia.theme {\n${block("light")}\n\n${block("dark")}\n}\n`;
+  return `/* Theme "${theme.name}", generated by createTheme (@limia/tokens).${notes}\n */\n@layer limia.theme {\n${block("light")}\n\n${block("dark")}\n}\n`;
 }
 

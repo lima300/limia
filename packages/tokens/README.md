@@ -1,17 +1,17 @@
 # @limia/tokens
 
-Tokens da LIMIA em CSS, JS e JSON, e `createTheme` para criar temas próprios.
+LIMIA tokens in CSS, JS and JSON, plus `createTheme` for building your own themes.
 
-## Usar o tema padrão
+## Use the default theme
 
 ```css
 @import "@limia/fonts";
 @import "@limia/tokens/css";
 ```
 
-Sem nenhum atributo, a página segue o sistema (claro ou escuro). Para fixar: `<html data-theme="light">` ou `data-theme="dark"`. O atributo vale para qualquer trecho da página.
+With no attribute, the page follows the system (light or dark). To pin it: `<html data-theme="light">` or `data-theme="dark"`. The attribute works on any part of the page.
 
-## Criar um tema
+## Create a theme
 
 ```ts
 import { createTheme } from "@limia/tokens";
@@ -19,25 +19,25 @@ import { createTheme } from "@limia/tokens";
 const acme = createTheme({
   name: "acme",
   brand: "#2A5FAB",
-  accent: "#F5A91F",   // opcional
+  accent: "#F5A91F",   // optional
   neutral: "cool",      // warm | cool | pure
   radius: "round",      // sharp | default | round
   density: "default",   // compact | default | comfortable
   fonts: { sans: "Inter" },
 });
 
-acme.toCSS();        // CSS com [data-theme="acme"] e [data-theme="acme-dark"]
-acme.adjustments;    // cores que mudaram para passar no contraste
-acme.report;         // todos os pares conferidos
+acme.toCSS();        // CSS with [data-theme="acme"] and [data-theme="acme-dark"]
+acme.adjustments;    // colors that changed to pass contrast
+acme.report;         // every pair checked
 ```
 
-Com `{ strict: true }`, `createTheme` lança `ThemeContrastError` em vez de ajustar. Cores de status não podem ser sobrescritas. Detalhes em [docs/06-tokens.md, seção 6.8](../../docs/06-tokens.md#68-temas-personalizados).
+With `{ strict: true }`, `createTheme` throws `ThemeContrastError` instead of adjusting. Status colors can't be overridden. Details in [docs/06-tokens.md, section 6.8](../../docs/06-tokens.md#68-custom-themes).
 
-## Desenvolvimento
+## Development
 
 ```bash
-pnpm build   # dist/: CSS, JS, JSON e tipos
+pnpm build   # dist/: CSS, JS, JSON and types
 pnpm test
 ```
 
-Demonstração: `python3 -m http.server 4174 --directory packages` e abra `http://localhost:4174/tokens/demo/`.
+Demo: `python3 -m http.server 4174 --directory packages`, then open `http://localhost:4174/tokens/demo/`.

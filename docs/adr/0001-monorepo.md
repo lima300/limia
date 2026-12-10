@@ -1,24 +1,24 @@
-# 0001. Monorepo com pnpm, Turborepo e Changesets
+# 0001. Monorepo with pnpm, Turborepo and Changesets
 
-**Status:** aceito · **Data:** 2026-12-10
+**Status:** accepted · **Date:** 2026-12-10
 
-## Contexto
+## Context
 
-A LIMIA tem pacotes que dependem uns dos outros (tokens → componentes → aplicações) e precisa publicar versões com histórico claro.
+LIMIA has packages that depend on each other (tokens → components → applications) and needs to publish versions with a clear history.
 
-## Decisão
+## Decision
 
-- **pnpm workspaces** para os pacotes (`packages/*`) e aplicações (`apps/*`). O pnpm é estrito: um pacote que usa algo que não declarou falha na hora.
-- **Turborepo** para rodar build, testes e typecheck na ordem certa, com cache.
-- **Changesets** para versões e changelog.
-- **Node 22.18 ou mais novo:** os scripts de build são TypeScript executado direto pelo Node (remoção de tipos), sem etapa de compilação. Por isso o `tsconfig` usa `erasableSyntaxOnly` (sem `enum` nem `namespace`).
+- **pnpm workspaces** for packages (`packages/*`) and applications (`apps/*`). pnpm is strict: a package that uses something it has not declared fails right away.
+- **Turborepo** to run build, tests and typecheck in the right order, with caching.
+- **Changesets** for versions and the changelog.
+- **Node 22.18 or newer:** the build scripts are TypeScript run directly by Node (type stripping), with no compile step. That is why `tsconfig` uses `erasableSyntaxOnly` (no `enum` or `namespace`).
 
-## Alternativas
+## Alternatives
 
-- **Nx:** mais recursos, mais configuração. Sobra para o tamanho do projeto.
-- **npm ou Yarn workspaces:** funcionam, mas não acusam dependências não declaradas.
-- **Repositórios separados:** cada mudança nos tokens viraria uma publicação antes de chegar aos componentes.
+- **Nx:** more features, more configuration. More than the project's size needs.
+- **npm or Yarn workspaces:** they work, but they do not flag undeclared dependencies.
+- **Separate repositories:** every token change would become a release before reaching the components.
 
-## Consequências
+## Consequences
 
-Quem contribui precisa do pnpm (`corepack enable`). Um changeset por mudança publicada.
+Contributors need pnpm (`corepack enable`). One changeset per published change.

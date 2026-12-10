@@ -1,46 +1,46 @@
-# 6. Arquitetura de tokens
+# 6. Token architecture
 
-Tokens são a *mise en place* do sistema: tudo separado, nomeado e no lugar antes de cozinhar. Esta seção serve para quem implementa e para quem está aprendendo: cada bloco começa pelo conceito e termina no código.
+Tokens are the system's *mise en place*: everything separated, named and in place before cooking. This section is for people who implement and for people who are learning: each block starts with the concept and ends with the code.
 
-## 6.1 Os três níveis
+## 6.1 The three levels
 
 ```
-Primitivos            Semânticos                    De componente
-(o que existe)        (para que serve)              (onde é usado)
+Primitives            Semantic                      Component
+(what exists)         (what it is for)              (where it is used)
 
 lime-400  ─────────►  color.action.primary.bg  ───► button.primary.bg
-  #BDE33A             (tema escuro)                  (tema escuro)
+  #BDE33A             (dark theme)                   (dark theme)
 
 casca-800 ─────────►  color.action.primary.bg  ───► button.primary.bg
-  #1C3A29             (tema claro)                   (tema claro)
+  #1C3A29             (light theme)                  (light theme)
 ```
 
-| Nível | Pergunta que responde | Exemplo | Quem pode usar |
+| Level | Question it answers | Example | Who can use it |
 |---|---|---|---|
-| **1. Primitivos** | Quais valores existem? | `color.lime.400`, `space.4`, `duration.base` | Só os tokens semânticos |
-| **2. Semânticos** | Para que serve este valor? | `color.text.primary`, `color.border.control`, `color.feedback.danger.text` | Componentes e páginas |
-| **3. De componente** | Qual decisão é específica deste componente? | `button.primary.bg`, `input.border.invalid` | Só o próprio componente |
+| **1. Primitives** | Which values exist? | `color.lime.400`, `space.4`, `duration.base` | Only semantic tokens |
+| **2. Semantic** | What is this value for? | `color.text.primary`, `color.border.control`, `color.feedback.danger.text` | Components and pages |
+| **3. Component** | Which decision is specific to this component? | `button.primary.bg`, `input.border.invalid` | Only the component itself |
 
-**Regras:**
-1. Componentes **nunca** leem primitivos. Isso é o que permite trocar o tema (ou a marca inteira) sem tocar em componentes.
-2. Token de componente só existe quando a decisão é realmente específica. Se `card.bg` é sempre `color.surface.default`, o componente usa o semântico direto.
-3. Os temas mudam **apenas** a camada semântica.
+**Rules:**
+1. Components **never** read primitives. This is what lets you swap the theme (or the whole brand) without touching components.
+2. A component token exists only when the decision is truly specific. If `card.bg` is always `color.surface.default`, the component uses the semantic token directly.
+3. Themes change **only** the semantic layer.
 
-## 6.2 Convenção de nomes
+## 6.2 Naming convention
 
-- **Código e tokens em inglês** (colaboração internacional); documentação em português primeiro.
-- **Nomes próprios da marca** ficam nos primitivos (`casca`, `lioz`, `atlantico`), porque contam a história. Nos semânticos, só nomes de função.
-- **Prefixo CSS:** `--lm-`.
+- **Code, tokens and documentation in English** (international collaboration). Only the README also has a Portuguese version (`README.md` in Portuguese, `README.en.md` in English).
+- **Brand proper nouns** stay in the primitives (`casca`, `lioz`, `atlantico`), because they tell the story. In the semantic tokens, only function names.
+- **CSS prefix:** `--lm-`.
 
-| Nível | Padrão | Exemplos |
+| Level | Pattern | Examples |
 |---|---|---|
-| Primitivo | `{categoria}.{família}.{degrau}` | `color.casca.800`, `space.6`, `radius.md`, `font.family.display` |
-| Semântico | `{categoria}.{papel}.{variante}.{estado}` | `color.text.secondary`, `color.action.primary.bg-hover`, `color.feedback.success.text` |
-| Componente | `{componente}.{parte}.{propriedade}.{estado}` | `button.primary.bg`, `input.border.focus`, `tabs.indicator.color` |
+| Primitive | `{category}.{family}.{step}` | `color.casca.800`, `space.6`, `radius.md`, `font.family.display` |
+| Semantic | `{category}.{role}.{variant}.{state}` | `color.text.secondary`, `color.action.primary.bg-hover`, `color.feedback.success.text` |
+| Component | `{component}.{part}.{property}.{state}` | `button.primary.bg`, `input.border.focus`, `tabs.indicator.color` |
 
-No CSS, pontos viram hífens: `color.action.primary.bg-hover` → `--lm-color-action-primary-bg-hover`.
+In CSS, dots become hyphens: `color.action.primary.bg-hover` → `--lm-color-action-primary-bg-hover`.
 
-## 6.3 Exemplo em JSON (formato W3C Design Tokens)
+## 6.3 Example in JSON (W3C Design Tokens format)
 
 `tokens/primitives/color.json`
 ```json
@@ -49,11 +49,11 @@ No CSS, pontos viram hífens: `color.action.primary.bg-hover` → `--lm-color-ac
     "$type": "color",
     "lime": {
       "200": { "$value": "#D9F397", "$extensions": { "limia.oklch": "oklch(92.5% 0.12 122)" } },
-      "400": { "$value": "#BDE33A", "$description": "Polpa: cor-assinatura de energia", "$extensions": { "limia.oklch": "oklch(86% 0.19 122)" } }
+      "400": { "$value": "#BDE33A", "$description": "Polpa: signature energy color", "$extensions": { "limia.oklch": "oklch(86% 0.19 122)" } }
     },
     "casca": {
       "700": { "$value": "#2A4E3A" },
-      "800": { "$value": "#1C3A29", "$description": "Casca: cor estrutural" },
+      "800": { "$value": "#1C3A29", "$description": "Casca: structural color" },
       "900": { "$value": "#0F271A" },
       "950": { "$value": "#07180F" }
     },
@@ -77,7 +77,7 @@ No CSS, pontos viram hífens: `color.action.primary.bg-hover` → `--lm-color-ac
       "primary":   { "$value": "{color.casca.950}" },
       "secondary": { "$value": "{color.lioz.700}" }
     },
-    "border":  { "control": { "$value": "{color.lioz.500}", "$description": "3,10:1 sobre branco (calculado)" } },
+    "border":  { "control": { "$value": "{color.lioz.500}", "$description": "3.10:1 on white (computed)" } },
     "action": {
       "primary": {
         "bg":       { "$value": "{color.casca.800}" },
@@ -93,7 +93,7 @@ No CSS, pontos viram hífens: `color.action.primary.bg-hover` → `--lm-color-ac
 }
 ```
 
-`tokens/semantic/dark.json` usa as mesmas chaves, com outros valores:
+`tokens/semantic/dark.json` uses the same keys, with different values:
 ```json
 {
   "color": {
@@ -107,10 +107,10 @@ No CSS, pontos viram hífens: `color.action.primary.bg-hover` → `--lm-color-ac
 }
 ```
 
-## 6.4 Exemplo em CSS Custom Properties (saída gerada)
+## 6.4 Example in CSS Custom Properties (generated output)
 
 ```css
-/* primitives.css — gerado; não editar */
+/* primitives.css — generated; do not edit */
 :root {
   --lm-color-lime-400: #BDE33A;
   --lm-color-casca-800: #1C3A29;
@@ -122,7 +122,7 @@ No CSS, pontos viram hífens: `color.action.primary.bg-hover` → `--lm-color-ac
   --lm-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 
-/* semantic.css — temas */
+/* semantic.css — themes */
 :root,
 [data-theme="light"] {
   color-scheme: light;
@@ -142,12 +142,12 @@ No CSS, pontos viram hífens: `color.action.primary.bg-hover` → `--lm-color-ac
   --lm-color-focus-ring: var(--lm-color-lime-400);
 }
 
-/* Segue o sistema quando a pessoa não escolheu um tema */
+/* Follows the system when the person has not chosen a theme */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) { /* mesmos valores de [data-theme="dark"] */ }
+  :root:not([data-theme]) { /* same values as [data-theme="dark"] */ }
 }
 
-/* button.css — tokens de componente apontam para semânticos */
+/* button.css — component tokens point to semantic tokens */
 .lm-button {
   --lm-button-primary-bg: var(--lm-color-action-primary-bg);
   --lm-button-primary-fg: var(--lm-color-action-primary-fg);
@@ -155,52 +155,52 @@ No CSS, pontos viram hífens: `color.action.primary.bg-hover` → `--lm-color-ac
 }
 ```
 
-**Alto contraste do sistema:** em `@media (forced-colors: active)`, os componentes usam as cores do sistema (`CanvasText`, `ButtonText`, `Highlight`) e bordas transparentes viram visíveis (`border: 1px solid transparent` aparece no modo forçado).
+**System high contrast:** in `@media (forced-colors: active)`, components use the system colors (`CanvasText`, `ButtonText`, `Highlight`) and transparent borders become visible (`border: 1px solid transparent` shows up in forced mode).
 
-## 6.5 Organização de arquivos e build
+## 6.5 File organization and build
 
-Implementado em `packages/tokens` (Fase 2). As cores são **calculadas** em TypeScript e o resto é **declarado** em JSON W3C; o motivo está no [ADR 0002](adr/0002-tokens-calculados.md).
+Implemented in `packages/tokens` (Phase 2). Colors are **computed** in TypeScript and the rest is **declared** in W3C JSON; the reason is in [ADR 0002](adr/0002-computed-tokens.md).
 
 ```
 packages/tokens/
   src/
-    ramps.ts          rampas OKLCH (as da LIMIA e as geradas por sementes)
-    roles.ts          papéis semânticos (claro e escuro) e pares de contraste
-    scales.ts         raios, altura dos controles, famílias, elevação
-    create-theme.ts   createTheme: sementes → tema completo, com contraste conferido
-    themes/limia.ts   o tema padrão, criado com createTheme em modo estrito
-    themes/samples.ts três temas de teste (oceano, grafite, contraste)
-  tokens/base/        JSON W3C escrito à mão: space, shape, typography, motion, layout
-  scripts/build.ts    gera o JSON W3C das cores e roda o Style Dictionary
-  dist/ (gerado)
-    css/limia.css            tokens em @layer limia.tokens (claro, escuro, sistema, densidade compacta)
-    css/sample-themes.css    temas de teste, fora do CSS padrão
-    tokens.js, tokens.d.ts   nomes dos tokens (TokenName = "color.text.primary" | ...)
-    json/tokens.flat.json    valores resolvidos (manifesto da IA)
-    json/limia.dtcg.json     tudo em JSON W3C (importação no Figma)
-packages/fonts/       fontes hospedadas e fallbacks com métricas ajustadas
-packages/stylelint-config/  regras limia/use-tokens e limia/no-primitive-colors
+    ramps.ts          OKLCH ramps (LIMIA's and the ones generated from seeds)
+    roles.ts          semantic roles (light and dark) and contrast pairs
+    scales.ts         radii, control height, families, elevation
+    create-theme.ts   createTheme: seeds → full theme, with contrast checked
+    themes/limia.ts   the default theme, created with createTheme in strict mode
+    themes/samples.ts three test themes (oceano, grafite, contraste)
+  tokens/base/        hand-written W3C JSON: space, shape, typography, motion, layout
+  scripts/build.ts    generates the W3C JSON for colors and runs Style Dictionary
+  dist/ (generated)
+    css/limia.css            tokens in @layer limia.tokens (light, dark, system, compact density)
+    css/sample-themes.css    test themes, outside the default CSS
+    tokens.js, tokens.d.ts   token names (TokenName = "color.text.primary" | ...)
+    json/tokens.flat.json    resolved values (AI manifest)
+    json/limia.dtcg.json     everything in W3C JSON (Figma import)
+packages/fonts/       self-hosted fonts and fallbacks with adjusted metrics
+packages/stylelint-config/  rules limia/use-tokens and limia/no-primitive-colors
 ```
 
-- **Build:** Style Dictionary v5 junta o JSON escrito à mão e o gerado, e produz CSS, JS e JSON. `pnpm build` na raiz.
-- **CI:** o tema LIMIA roda em modo estrito, então um par abaixo do mínimo derruba o build. Um teste confere, papel por papel, que o CSS do Style Dictionary e o `createTheme` dão as mesmas cores. `node scripts/palette.mjs --check` falha se [a documentação de cores](generated/cores-e-contraste.md) estiver desatualizada.
-- **Lint:** `@limia/stylelint-config` recusa HEX, `rgb()`, `px`, `rem`, durações e pesos soltos nos componentes (`limia/use-tokens`) e qualquer cor primitiva (`limia/no-primitive-colors`). Tokens de componente (`--lm-button-gap: 6px`) podem ter valor próprio.
-- **Camadas:** `@layer limia.reset, limia.tokens, limia.components, limia.theme`. O CSS da aplicação fica fora de camadas e vence sem `!important` ([ADR 0003](adr/0003-camadas-css.md)).
+- **Build:** Style Dictionary v5 merges the hand-written and the generated JSON, and produces CSS, JS and JSON. `pnpm build` at the root.
+- **CI:** the LIMIA theme runs in strict mode, so a pair below the minimum breaks the build. A test checks, role by role, that the Style Dictionary CSS and `createTheme` produce the same colors. `node scripts/palette.mjs --check` fails if [the color documentation](generated/colors-and-contrast.md) is out of date.
+- **Lint:** `@limia/stylelint-config` rejects raw HEX, `rgb()`, `px`, `rem`, durations and weights in components (`limia/use-tokens`) and any primitive color (`limia/no-primitive-colors`). Component tokens (`--lm-button-gap: 6px`) may have their own value.
+- **Layers:** `@layer limia.reset, limia.tokens, limia.components, limia.theme`. The application's CSS stays outside layers and wins without `!important` ([ADR 0003](adr/0003-css-layers.md)).
 
-## 6.6 Correspondência entre Figma e código
+## 6.6 Mapping between Figma and code
 
-| Figma | Código |
+| Figma | Code |
 |---|---|
-| Coleção de variáveis **Primitives** (um modo) | `primitives` em `dist/json/limia.dtcg.json` |
-| Coleção **Semantic** com modos **Light** e **Dark** | `light` e `dark` em `dist/json/limia.dtcg.json` |
-| Coleção **Component** (só onde há decisão específica) | tokens de componente, a partir da Fase 3 |
-| Nome da variável `color/text/primary` | Token `color.text.primary` → `--lm-color-text-primary` |
-| Estilos de texto `display/xl`, `body/md` | Tokens compostos `typography.display-xl` |
-| Estilos de efeito `elevation/2` | `--lm-elevation-2` |
+| **Primitives** variable collection (one mode) | `primitives` in `dist/json/limia.dtcg.json` |
+| **Semantic** collection with **Light** and **Dark** modes | `light` and `dark` in `dist/json/limia.dtcg.json` |
+| **Component** collection (only where there is a specific decision) | component tokens, from Phase 3 on |
+| Variable name `color/text/primary` | Token `color.text.primary` → `--lm-color-text-primary` |
+| Text styles `display/xl`, `body/md` | Composite tokens `typography.display-xl` |
+| Effect styles `elevation/2` | `--lm-elevation-2` |
 
-**Fonte da verdade:** o pacote `@limia/tokens` no repositório. O Figma sincroniza a partir de `dist/json/limia.dtcg.json` (plugin de importação de variáveis ou script pela API REST de variáveis). Mudança de token entra por pull request, com changeset e nota no changelog.
+**Source of truth:** the `@limia/tokens` package in the repository. Figma syncs from `dist/json/limia.dtcg.json` (a variable import plugin or a script using the Variables REST API). A token change comes in through a pull request, with a changeset and a changelog note.
 
-## 6.7 Tokens compostos de tipografia
+## 6.7 Composite typography tokens
 
 ```json
 {
@@ -232,32 +232,32 @@ packages/stylelint-config/  regras limia/use-tokens e limia/no-primitive-colors
 }
 ```
 
-O formato W3C espera dimensões fixas, então o tamanho fluido fica em `$extensions.limia.fluid` (só `min` e `max`). O build monta um `clamp()` que vai do mínimo em 400px ao máximo em 1280px de largura, e usa o valor mínimo nas plataformas sem suporte a valores fluidos.
+The W3C format expects fixed dimensions, so the fluid size lives in `$extensions.limia.fluid` (only `min` and `max`). The build assembles a `clamp()` that goes from the minimum at 400px to the maximum at 1280px wide, and uses the minimum value on platforms without support for fluid values.
 
-No CSS, cada token de tipografia vira variáveis separadas (`--lm-typography-body-md-font-size`, `-line-height`, `-font-weight`, `-letter-spacing` e, nos títulos em Fraunces, `-font-variation-settings`). A família **não** entra nessas variáveis: componentes usam `--lm-font-family-sans` ou `-display` direto. Uma variável que aponta para outra é resolvida no `:root`, e um tema que troca a família num trecho da página não chegaria até ela.
+In CSS, each typography token becomes separate variables (`--lm-typography-body-md-font-size`, `-line-height`, `-font-weight`, `-letter-spacing` and, in Fraunces headings, `-font-variation-settings`). The family does **not** go into these variables: components use `--lm-font-family-sans` or `-display` directly. A variable that points to another one is resolved at `:root`, and a theme that changes the family in one part of the page would not reach it.
 
-## 6.8 Temas personalizados
+## 6.8 Custom themes
 
-Quem usa o sistema pode criar o próprio tema, e todos os componentes se adaptam. **O padrão continua sendo o tema LIMIA**, claro e escuro: sem nenhum tema configurado, tudo aparece exatamente como foi desenhado.
+People who use the system can create their own theme, and every component adapts. **The default is still the LIMIA theme**, light and dark: with no theme configured, everything looks exactly as designed.
 
-### Por que os componentes se adaptam sozinhos
+### Why components adapt on their own
 
-- Os componentes leem só tokens semânticos (`action/primary/bg`) e de componente (`button-radius`), nunca primitivos (`lime-400`). O stylelint garante isso.
-- Um tema é só outro conjunto de valores para os mesmos papéis. Trocar `data-theme` em qualquer elemento troca o tema de tudo o que está dentro: dá para aplicar a uma seção ou mostrar vários temas lado a lado na mesma página.
-- Não há ThemeProvider obrigatório, nem novo render, nem JavaScript. Um `<ThemeProvider>` em React pode existir como conveniência opcional.
-- O próprio LIMIA é definido com a mesma estrutura (`limiaTheme`). O tema padrão não tem acesso especial, o que mantém o sistema honesto.
+- Components read only semantic tokens (`action/primary/bg`) and component tokens (`button-radius`), never primitives (`lime-400`). Stylelint enforces this.
+- A theme is just another set of values for the same roles. Changing `data-theme` on any element changes the theme of everything inside it: you can apply it to a section or show several themes side by side on the same page.
+- There is no required ThemeProvider, no re-render and no JavaScript. A React `<ThemeProvider>` may exist as an optional convenience.
+- LIMIA itself is defined with the same structure (`limiaTheme`). The default theme has no special access, which keeps the system honest.
 
-### Nível 1: sementes (o caminho para a maioria)
+### Level 1: seeds (the path for most people)
 
-Cerca de oito valores geram um tema completo:
+About eight values generate a full theme:
 
 ```ts
 import { createTheme } from "@limia/tokens";
 
 export const acme = createTheme({
   name: "acme",
-  brand: "#2A5FAB",          // cor principal: botões, foco, seleção
-  accent: "#F5A91F",         // opcional: o momento expressivo
+  brand: "#2A5FAB",          // main color: buttons, focus, selection
+  accent: "#F5A91F",         // optional: the expressive moment
   neutral: "warm",           // warm | cool | pure
   radius: "round",           // sharp | default | round
   density: "comfortable",    // compact | default | comfortable
@@ -265,39 +265,39 @@ export const acme = createTheme({
 });
 ```
 
-O que `createTheme` faz:
+What `createTheme` does:
 
-1. **Gera escalas completas** a partir de cada semente, com a mesma curva de luminosidade da paleta LIMIA (reaproveitando a lógica de `scripts/palette.mjs`). O tema novo herda o ritmo visual do sistema.
-2. **Mapeia as escalas para os mesmos papéis** do LIMIA, nos temas claro e escuro, automaticamente.
-3. **Confere o contraste** de todos os pares permitidos. Se um par falha, ajusta a luminosidade até passar e informa o que mudou. No modo estrito, falha em vez de ajustar.
-4. **Gera um bloco CSS** com escopo em `[data-theme="acme"]` e `[data-theme="acme-dark"]`, dentro da camada `theme`.
+1. **Generates full scales** from each seed, with the same lightness curve as the LIMIA palette (reusing the logic from `scripts/palette.mjs`). The new theme inherits the system's visual rhythm.
+2. **Maps the scales to the same roles** as LIMIA, in the light and dark themes, automatically.
+3. **Checks the contrast** of every allowed pair. If a pair fails, it adjusts the lightness until it passes and reports what changed. In strict mode, it fails instead of adjusting.
+4. **Generates a CSS block** scoped to `[data-theme="acme"]` and `[data-theme="acme-dark"]`, inside the `theme` layer.
 
-### Nível 2: sobrescrever papéis (avançado)
+### Level 2: overriding roles (advanced)
 
-Qualquer token semântico ou de componente pode ser sobrescrito, como `button-radius` ou `surface/default`. A mesma checagem de contraste se aplica.
+Any semantic or component token can be overridden, such as `button-radius` or `surface/default`. The same contrast check applies.
 
-### Nível 3: o que fica travado
+### Level 3: what stays locked
 
-| Regra | Por quê |
+| Rule | Why |
 |---|---|
-| **Cores de status** (sucesso, aviso, perigo, informação) não derivam da marca | A regra "a marca nunca comunica status" vale para qualquer tema: uma marca verde ainda tem um sucesso distinto. |
-| **O anel de foco** sempre atinge 3:1 com o fundo | WCAG 2.4.7 e 1.4.11, em qualquer tema. |
-| **Alvos de toque** nunca ficam abaixo de 24px (44px em toque) | A densidade muda o espaçamento, não o alvo mínimo (WCAG 2.5.8). |
+| **Status colors** (success, warning, danger, info) do not derive from the brand | The rule "the brand never communicates status" holds for any theme: a green brand still has a distinct success color. |
+| **The focus ring** always reaches 3:1 against the background | WCAG 2.4.7 and 1.4.11, in any theme. |
+| **Touch targets** never go below 24px (44px on touch) | Density changes spacing, not the minimum target (WCAG 2.5.8). |
 
-### O que é da marca LIMIA e o que é do sistema
+### What belongs to the LIMIA brand and what belongs to the system
 
-A Rodela, a máscara em arco e o sublinhado de polpa são da marca. Um tema personalizado troca as cores, mas os lugares da assinatura continuam existindo (o momento expressivo, o sublinhado dos links) e são preenchidos pela semente `accent`, ou pela `brand` quando não houver `accent`.
+The Rodela, the arch mask and the polpa underline belong to the brand. A custom theme changes the colors, but the signature spots still exist (the expressive moment, the link underline) and are filled by the `accent` seed, or by `brand` when there is no `accent`.
 
-### Como está implementado
+### How it is implemented
 
-- **Receita única:** `src/roles.ts` liga cada um dos 61 papéis a um degrau de rampa (`brand`, `accent`, `neutral` ou de status) nos modos claro e escuro. A LIMIA é a mesma receita com as rampas `casca`, `lime` e `lioz`.
-- **A semente define matiz e intensidade; a luminosidade vem da curva da LIMIA.** Por isso uma marca amarela viva não quebra o contraste: o degrau 800 continua escuro.
-- **Ajuste automático:** quando um par falha, `createTheme` move a luminosidade da frente; se ela não tiver para onde ir (texto branco), move o fundo. Cada ajuste aparece em `theme.adjustments` e num comentário no CSS gerado.
-- **Travas:** sobrescrever `feedback.*` ou `action.danger.*` lança erro; nenhuma densidade gera controle abaixo de 1,5rem (24px); o anel de foco está entre os pares conferidos.
-- **Temas de teste:** `oceano` (azul e laranja, neutros frios, cantos redondos), `grafite` (neutros puros, cantos retos, compacto) e `contraste` (preto e amarelo). Os três passam sem nenhum ajuste.
+- **Single recipe:** `src/roles.ts` links each of the 61 roles to a ramp step (`brand`, `accent`, `neutral` or status) in light and dark modes. LIMIA is the same recipe with the `casca`, `lime` and `lioz` ramps.
+- **The seed sets hue and chroma; lightness comes from the LIMIA curve.** That is why a bright yellow brand does not break contrast: step 800 stays dark.
+- **Automatic adjustment:** when a pair fails, `createTheme` moves the foreground's lightness; if it has nowhere to go (white text), it moves the background. Each adjustment shows up in `theme.adjustments` and in a comment in the generated CSS.
+- **Locks:** overriding `feedback.*` or `action.danger.*` throws an error; no density produces a control below 1.5rem (24px); the focus ring is among the checked pairs.
+- **Test themes:** `oceano` (blue and orange, cool neutrals, round corners), `grafite` (pure neutrals, square corners, compact) and `contraste` (black and yellow). All three pass without any adjustment.
 
-### Distribuição
+### Distribution
 
-- `@limia/tokens/css` entrega só o tema LIMIA (claro e escuro).
-- `createTheme` roda no build (gera CSS estático) ou em tempo de execução (para o construtor de temas do Playground).
-- No Figma, cada tema personalizado vira mais um modo da coleção de cor. Isso exige o plano Professional; no Starter, seria mais uma coleção por tema.
+- `@limia/tokens/css` ships only the LIMIA theme (light and dark).
+- `createTheme` runs at build time (generates static CSS) or at runtime (for the Playground theme builder).
+- In Figma, each custom theme becomes another mode of the color collection. This requires the Professional plan; on Starter, it would be one more collection per theme.
