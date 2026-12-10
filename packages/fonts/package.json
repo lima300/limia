@@ -1,0 +1,31 @@
+{
+  "name": "@limia/fonts",
+  "version": "0.1.0",
+  "description": "Fontes da LIMIA hospedadas no próprio site, com fallbacks de métricas ajustadas.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/fonts.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./files/*": "./dist/files/*"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@capsizecss/metrics": "4.5.0",
+    "@fontsource-variable/atkinson-hyperlegible-mono": "5.3.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.1",
+    "@types/node": "22.20.8",
+    "vitest": "5.1.2"
+  }
+}

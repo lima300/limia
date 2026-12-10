@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIMIA · tokens e temas</title>
+<link rel="stylesheet" href="../../fonts/dist/fonts.css">
+<link rel="stylesheet" href="../dist/css/limia.css">
+<link rel="stylesheet" href="../dist/css/sample-themes.css">
+<style>
+  /* A demo usa só tokens semânticos, como um componente faria. */
+  @layer limia.components {
+    body { margin: 0; background: var(--lm-color-bg-page); color: var(--lm-color-text-primary); font-family: var(--lm-font-family-sans); font-size: var(--lm-typography-body-md-font-size); line-height: var(--lm-typography-body-md-line-height); }
+    main { max-width: var(--lm-container-wide); margin: 0 auto; padding: var(--lm-space-8) var(--lm-space-6); display: grid; gap: var(--lm-space-8); }
+    header { display: flex; flex-wrap: wrap; gap: var(--lm-space-4); align-items: end; justify-content: space-between; }
+    h1 { font-family: var(--lm-font-family-display); font-size: var(--lm-typography-display-md-font-size); line-height: var(--lm-typography-display-md-line-height); font-weight: var(--lm-typography-display-md-font-weight); font-variation-settings: var(--lm-typography-display-md-font-variation-settings); margin: 0; }
+    h2 { font-size: var(--lm-typography-heading-md-font-size); line-height: var(--lm-typography-heading-md-line-height); margin: 0 0 var(--lm-space-3); }
+    p { margin: 0; color: var(--lm-color-text-secondary); }
+    label { display: grid; gap: var(--lm-space-1); font-size: var(--lm-typography-label-md-font-size); font-weight: var(--lm-typography-label-md-font-weight); }
+    select, input[type="text"] { min-height: var(--lm-size-control-md); padding: 0 var(--lm-space-3); border: var(--lm-border-width-1) solid var(--lm-color-border-control); border-radius: var(--lm-radius-md); background: var(--lm-color-surface-default); color: var(--lm-color-text-primary); font: inherit; }
+    :is(select, input, button, a):focus-visible { outline: var(--lm-focus-width) solid var(--lm-color-focus-ring); outline-offset: var(--lm-focus-offset); box-shadow: 0 0 0 var(--lm-focus-halo-width) var(--lm-color-focus-halo); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--lm-space-6); }
+    .card { background: var(--lm-color-surface-default); border: var(--lm-border-width-1) solid var(--lm-color-border-subtle); border-radius: var(--lm-radius-lg); padding: var(--lm-space-6); display: grid; gap: var(--lm-space-4); align-content: start; box-shadow: var(--lm-elevation-1); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--lm-space-2); align-items: center; }
+    .btn { min-height: var(--lm-size-control-md); padding: 0 var(--lm-space-4); border-radius: var(--lm-radius-md); border: var(--lm-border-width-1) solid transparent; font: inherit; font-size: var(--lm-typography-label-md-font-size); font-weight: var(--lm-typography-label-md-font-weight); cursor: pointer; transition: background-color var(--lm-duration-instant) var(--lm-ease-standard); }
+    .primary { background: var(--lm-color-action-primary-bg); color: var(--lm-color-action-primary-fg); }
+    .primary:hover { background: var(--lm-color-action-primary-bg-hover); }
+    .secondary { background: var(--lm-color-action-secondary-bg); color: var(--lm-color-action-secondary-fg); border-color: var(--lm-color-border-control); }
+    .secondary:hover { background: var(--lm-color-action-secondary-bg-hover); }
+    .accent { background: var(--lm-color-action-accent-bg); color: var(--lm-color-action-accent-fg); }
+    .danger { background: var(--lm-color-action-danger-bg); color: var(--lm-color-action-danger-fg); }
+    .check { display: flex; gap: var(--lm-space-2); align-items: center; font-weight: var(--lm-font-weight-regular); }
+    .check input { accent-color: var(--lm-color-control-checked); inline-size: var(--lm-size-icon-md); block-size: var(--lm-size-icon-md); }
+    a { color: var(--lm-color-text-link); text-decoration-color: var(--lm-color-link-underline); text-decoration-thickness: var(--lm-border-width-2); text-underline-offset: var(--lm-space-1); }
+    mark { background: var(--lm-color-highlight-bg); color: var(--lm-color-highlight-fg); padding: 0 var(--lm-space-0-5); }
+    ::selection { background: var(--lm-color-selection-bg); color: var(--lm-color-selection-fg); }
+    .alert { border: var(--lm-border-width-1) solid; border-radius: var(--lm-radius-md); padding: var(--lm-space-3) var(--lm-space-4); font-size: var(--lm-typography-body-sm-font-size); }
+    .alert.success { color: var(--lm-color-feedback-success-text); background: var(--lm-color-feedback-success-bg); border-color: var(--lm-color-feedback-success-border); }
+    .alert.danger { color: var(--lm-color-feedback-danger-text); background: var(--lm-color-feedback-danger-bg); border-color: var(--lm-color-feedback-danger-border); }
+    .progress { block-size: var(--lm-space-2); background: var(--lm-color-progress-track); border-radius: var(--lm-radius-full); overflow: hidden; }
+    .progress span { display: block; block-size: 100%; inline-size: 62%; background: var(--lm-color-progress-fill); border-inline-end: var(--lm-space-2) solid var(--lm-color-progress-tip); }
+    .side { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--lm-space-4); }
+    .side > div { background: var(--lm-color-bg-page); color: var(--lm-color-text-primary); padding: var(--lm-space-4); border-radius: var(--lm-radius-lg); display: grid; gap: var(--lm-space-3); border: var(--lm-border-width-1) solid var(--lm-color-border-subtle); }
+    code { font-family: var(--lm-font-family-mono); font-size: var(--lm-typography-code-md-font-size); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Tokens e temas</h1>
+      <p>Tudo aqui usa só tokens semânticos. Troque o tema: nada recarrega.</p>
+    </div>
+    <label>Tema da página
+      <select id="theme">
+        <option value="">LIMIA (segue o sistema)</option>
+        <option value="light">LIMIA claro</option>
+        <option value="dark">LIMIA escuro</option>
+        <option value="oceano">Oceano</option>
+        <option value="oceano-dark">Oceano escuro</option>
+        <option value="grafite">Grafite</option>
+        <option value="grafite-dark">Grafite escuro</option>
+        <option value="contraste">Contraste</option>
+        <option value="contraste-dark">Contraste escuro</option>
+      </select>
+    </label>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="t-acoes">
+      <h2 id="t-acoes">Ações</h2>
+      <div class="row">
+        <button class="btn primary">Salvar aula</button>
+        <button class="btn secondary">Cancelar</button>
+        <button class="btn accent">Gerar</button>
+        <button class="btn danger">Excluir</button>
+      </div>
+      <p>Um <a href="#">link no texto</a> e um trecho <mark>destacado</mark>.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-form">
+      <h2 id="t-form">Formulário</h2>
+      <label>Nome do projeto <input type="text" value="Clínica Bem-Estar"></label>
+      <label class="check"><input type="checkbox" checked> Enviar resumo por e-mail</label>
+      <div class="progress" role="progressbar" aria-label="Progresso da trilha" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+    </section>
+
+    <section class="card" aria-labelledby="t-status">
+      <h2 id="t-status">Status (igual em todos os temas)</h2>
+      <div class="alert success">Aula salva. Ela aparece na sua trilha.</div>
+      <div class="alert danger">Não foi possível enviar. Confira a conexão e tente de novo.</div>
+      <p><code>data-theme="oceano"</code></p>
+    </section>
+  </div>
+
+  <section aria-labelledby="t-lado">
+    <h2 id="t-lado">Lado a lado: o tema vale para um trecho da página</h2>
+    <div class="side">
+      <div data-theme="light"><strong>LIMIA</strong><button class="btn primary">Salvar</button></div>
+      <div data-theme="dark"><strong>LIMIA escuro</strong><button class="btn primary">Salvar</button></div>
+      <div data-theme="oceano"><strong>Oceano</strong><button class="btn primary">Salvar</button></div>
+      <div data-theme="grafite-dark"><strong>Grafite escuro</strong><button class="btn primary">Salvar</button></div>
+      <div data-theme="contraste"><strong>Contraste</strong><button class="btn primary">Salvar</button></div>
+    </div>
+  </section>
+</main>
+<script>
+  const select = document.getElementById("theme");
+  select.addEventListener("change", () => {
+    if (select.value) document.documentElement.dataset.theme = select.value;
+    else delete document.documentElement.dataset.theme;
+  });
+</script>
+</body>
+</html>

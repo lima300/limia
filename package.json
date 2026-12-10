@@ -1,0 +1,21 @@
+{
+  "name": "limia",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "check": "turbo run build typecheck test lint",
+    "palette": "node scripts/palette.mjs",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.1.0",
+    "turbo": "2.11.14",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "duration": {
+    "$type": "duration",
+    "instant": {
+      "$value": "80ms",
+      "$description": "Cor em hover, pressão"
+    },
+    "fast": {
+      "$value": "140ms",
+      "$description": "Checkbox, switch, tooltip"
+    },
+    "base": {
+      "$value": "220ms",
+      "$description": "Popover, menu, acordeão, indicador de aba"
+    },
+    "slow": {
+      "$value": "320ms",
+      "$description": "Diálogo, drawer, toast"
+    },
+    "expressive": {
+      "$value": "600ms",
+      "$description": "Símbolo, heróis, celebração"
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "standard": {
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$description": "Precisão: mudanças de estado"
+    },
+    "enter": {
+      "$value": [
+        0.05,
+        0.7,
+        0.1,
+        1
+      ],
+      "$description": "Pouso: elementos entrando"
+    },
+    "exit": {
+      "$value": [
+        0.3,
+        0,
+        0.8,
+        0.15
+      ],
+      "$description": "Decolagem: elementos saindo"
+    },
+    "emphasis": {
+      "$value": [
+        0.34,
+        1.4,
+        0.64,
+        1
+      ],
+      "$description": "Arrancada: só em conquistas"
+    }
+  },
+  "motion": {
+    "distance": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Deslocamento de entrada (toast, popover). Vira 0 com movimento reduzido."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+# limia
+
+Identidade visual e design system da **LIMIA**, a marca autoral de Otávio Lima, desenvolvedor frontend brasileiro.
+
+> **Status:** Fase 2 (tokens) implementada; componentes na Fase 3. Identidade ainda **proposta a validar**. Nada aqui foi testado com pessoas ainda. Contrastes de cor foram calculados por script, o que não é uma declaração de conformidade.
+
+**Essência:** cuidar bem, crescer junto. **Promessa:** bem-feito, para todo mundo.
+
+![Rodela lapidada](assets/simbolo/rodela/final/limia-rodela.svg)
+
+## Documentos
+
+| # | Documento | Conteúdo |
+|---|---|---|
+| 1 | [Síntese estratégica](docs/01-estrategia.md) | Essência, propósito, posicionamento, valores, três camadas, princípios, tom de voz |
+| 2 | [Matriz de tradução](docs/02-matriz-de-traducao.md) | Cada requisito pessoal → decisão de design; tensões resolvidas |
+| 3 | [Territórios criativos](docs/03-territorios.md) | Corte, Lioz e Pista; recomendação: **Corte** |
+| 4 | [Símbolo e identidade](docs/04-simbolo-e-identidade.md) | Rodela lapidada, wordmark, versões, favicon, usos inadequados |
+| 5 | [Fundamentos visuais](docs/05-fundamentos.md) | Cores, tipografia, layout, densidade, formas, iconografia, movimento |
+| 6 | [Arquitetura de tokens](docs/06-tokens.md) | Três níveis, nomes, JSON W3C, CSS, temas personalizados, Figma |
+| 7 | [Componentes](docs/07-componentes.md) | Inventário priorizado e especificações essenciais |
+| 8 | [Aplicações demonstrativas](docs/08-aplicacoes.md) | Portfólio, playground de IA, experiência educacional |
+| 9 | [Plano de implementação](docs/09-plano-de-implementacao.md) | Fases, dependências, critérios de conclusão |
+| 10 | [Checklist de validação](docs/10-checklist.md) | Visual, funcional e acessibilidade |
+| 11 | [Auditoria de aderência](docs/11-auditoria.md) | Cada requisito da história, onde foi atendido, lacunas |
+| 12 | [Stack técnica e decisões](docs/12-stack-tecnica.md) | Cada tecnologia escolhida e por quê; decisões abertas |
+| — | [Decisões técnicas (ADRs)](docs/adr/README.md) | Monorepo, tokens calculados, camadas CSS e decisões propostas |
+| — | [Cores e contraste (gerado)](docs/generated/cores-e-contraste.md) | Todos os degraus em HEX e OKLCH; pares verificados nos temas LIMIA e de teste |
+
+## Desenvolvimento
+
+Requer Node 22.18 ou mais novo e pnpm (`corepack enable`).
+
+```bash
+pnpm install
+pnpm check
+```
+
+`pnpm check` constrói, confere os tipos e roda os testes de todos os pacotes:
+
+| Pacote | O que tem |
+|---|---|
+| [`@limia/tokens`](packages/tokens) | Tokens em CSS, JS e JSON; `createTheme` para temas próprios; relatório de contraste |
+| [`@limia/fonts`](packages/fonts) | Fraunces e Atkinson Hyperlegible hospedadas, com fallbacks de métricas ajustadas |
+| [`@limia/stylelint-config`](packages/stylelint-config) | Regras que obrigam os componentes a usar só tokens semânticos |
+
+Demonstração dos temas: rode `python3 -m http.server 4174 --directory packages` e abra `http://localhost:4174/tokens/demo/`.
+
+## Paleta e contraste
+
+A paleta é gerada a partir de OKLCH em `packages/tokens`, e os pares semânticos são verificados pela fórmula de contraste do WCAG 2.x:
+
+```bash
+node scripts/palette.mjs
+```
+
+Gera `docs/generated/cores-e-contraste.md` e `docs/generated/palette.json`. Com `--check`, falha se estiverem desatualizados.
+
+## Símbolo
+
+O símbolo é a **Rodela lapidada**. As versões de referência são geradas a partir da geometria:
+
+```bash
+python3 scripts/simbolo.py
+```
+
+Gera `assets/simbolo/rodela/final/` e `assets/simbolo/rodela/preview.html`. Os conceitos anteriores ficam em `assets/simbolo/arquivo/`. A versão final será redesenhada no Figma (Fase 1).
+
+## Contexto
+
+A LIMIA começou como o projeto de portfólio "design system com IA": um sistema completo e acessível em que a IA só monta telas com os componentes e tokens dele, com validação automática e evals no CI. Esse plano técnico continua valendo; a marca dá a ele uma identidade autoral. A camada de IA corresponde à Fase 5 do [plano de implementação](docs/09-plano-de-implementacao.md).

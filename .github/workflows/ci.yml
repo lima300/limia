@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Build, typecheck e testes de todos os pacotes. Inclui:
+      # - contraste de todos os pares, no tema LIMIA (modo estrito) e nos temas de teste;
+      # - CSS do Style Dictionary idêntico ao createTheme, papel por papel;
+      # - orçamento de fontes (120 KB na primeira visita);
+      # - regras de stylelint que bloqueiam valores soltos e cores primitivas.
+      - run: pnpm check
+      - name: Documentação de cores em dia
+        run: node scripts/palette.mjs --check

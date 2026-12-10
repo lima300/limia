@@ -1,0 +1,38 @@
+{
+  "name": "@limia/tokens",
+  "version": "0.1.0",
+  "description": "Design tokens da LIMIA: CSS, JS e JSON, e createTheme para temas próprios.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "tokens"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./css": "./dist/css/limia.css",
+    "./names": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./json": "./dist/json/tokens.flat.json",
+    "./dtcg": "./dist/json/limia.dtcg.json",
+    "./css/sample-themes": "./dist/css/sample-themes.css"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "style-dictionary": "5.8.0",
+    "vitest": "5.1.2"
+  }
+}
