@@ -1,0 +1,87 @@
+/* Storybook only: the stage and cards every story is shown in. Not shipped. */
+@layer limia.components {
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: var(--lm-space-6);
+    background: var(--lm-color-bg-page);
+  }
+
+  /* On the canvas the stage fills the screen, so the card sits in its middle.
+     In docs it only wraps the card. */
+  .stage[data-view="story"] {
+    min-block-size: 100vh;
+    padding: var(--lm-space-8) var(--lm-space-4);
+  }
+
+  /* Cards share one width and wrap; a short last row stays centered. */
+  .grid {
+    --specimen-min: 17rem;
+    --specimen-max: 60rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lm-space-5);
+    justify-content: center;
+    inline-size: min(100%, var(--specimen-max));
+  }
+
+  .card {
+    --specimen-width: 24rem;
+
+    display: flex;
+    flex-direction: column;
+    inline-size: min(100%, var(--specimen-width));
+    min-block-size: 10rem;
+    margin: 0;
+    border: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
+    border-radius: var(--lm-radius-lg);
+    background: var(--lm-color-surface-default);
+    color: var(--lm-color-text-primary);
+  }
+
+  .grid > .card {
+    flex: 0 1 var(--specimen-min);
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+
+  .caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-1);
+    padding: var(--lm-space-3) var(--lm-space-4);
+    border-block-end: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
+  }
+
+  .title {
+    font-size: var(--lm-typography-label-md-font-size);
+    font-weight: var(--lm-typography-label-md-font-weight);
+    line-height: var(--lm-typography-label-md-line-height);
+    letter-spacing: var(--lm-typography-label-md-letter-spacing);
+  }
+
+  .description {
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-caption-font-size);
+    line-height: var(--lm-typography-caption-line-height);
+    letter-spacing: var(--lm-typography-caption-letter-spacing);
+  }
+
+  /* The component sits in the middle of the card, on both axes. */
+  .content {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: var(--lm-space-6);
+  }
+
+  /* Fields, alerts and other full-width components fill the card instead. */
+  .content[data-fill] {
+    justify-items: stretch;
+  }
+
+  .content > * {
+    max-inline-size: 100%;
+  }
+}

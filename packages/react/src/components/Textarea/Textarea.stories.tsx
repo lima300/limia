@@ -4,8 +4,16 @@ import { Textarea } from "./Textarea";
 const meta = {
   title: "Forms/Textarea",
   component: Textarea,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "A multi-line text field for free answers: messages, notes, descriptions. Label, help, error and an optional character counter are built in.",
+      },
+    },
+    specimen: { width: "30rem", fill: true },
+  },
   args: { label: "Message", description: "Tell me about your project." },
-  decorators: [(Story) => <div style={{ maxInlineSize: "28rem" }}><Story /></div>],
 } satisfies Meta<typeof Textarea>;
 
 export default meta;

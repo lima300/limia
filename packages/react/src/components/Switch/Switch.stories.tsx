@@ -4,8 +4,16 @@ import { Switch } from "./Switch";
 const meta = {
   title: "Forms/Switch",
   component: Switch,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Turns a setting on or off, and the change applies at once, with no save button. For choices that are submitted with a form, use Checkbox.",
+      },
+    },
+    specimen: { width: "26rem", fill: true },
+  },
   args: { children: "Email notifications" },
-  decorators: [(Story) => <div style={{ maxInlineSize: "24rem" }}><Story /></div>],
 } satisfies Meta<typeof Switch>;
 
 export default meta;

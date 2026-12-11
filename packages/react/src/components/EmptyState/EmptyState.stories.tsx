@@ -5,6 +5,15 @@ import { EmptyState } from "./EmptyState";
 const meta = {
   title: "States/EmptyState",
   component: EmptyState,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Fills a space that has no content yet (no lessons, no results) and points to the next step. Say what will show up here and offer one clear action.",
+      },
+    },
+    specimen: { width: "32rem" },
+  },
   args: {
     title: "Your track starts here",
     description: "Pick a short lesson to begin. You can switch tracks any time.",

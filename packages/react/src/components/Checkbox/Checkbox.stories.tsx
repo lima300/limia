@@ -5,6 +5,15 @@ import { Checkbox } from "./Checkbox";
 const meta = {
   title: "Forms/Checkbox",
   component: Checkbox,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "An on/off choice that stands on its own (\"Send me new lessons\") or one of several in a Fieldset where any number can be picked. For one choice among many, use RadioGroup; for a setting that applies at once, use Switch.",
+      },
+    },
+    specimen: { width: "26rem" },
+  },
   args: { children: "Send me new lessons" },
 } satisfies Meta<typeof Checkbox>;
 

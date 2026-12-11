@@ -39,7 +39,7 @@ export function SignUp() {
 | Feedback and states | `Alert`, `EmptyState`, `Skeleton`, `Spinner` |
 | Utilities | `LimiaProvider`, `VisuallyHidden` |
 
-Keyboard and screen reader behavior for each one: [ACCESSIBILITY.md](ACCESSIBILITY.md).
+Keyboard and screen reader behavior for each one: [ACCESSIBILITY.md](ACCESSIBILITY.md). Story format (description, centered cards, one card per variant): [docs/13](../../docs/13-storybook-stories.md).
 
 ## Develop
 

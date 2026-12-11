@@ -6,7 +6,14 @@ import { Dialog } from "./Dialog";
 const meta = {
   title: "Overlays/Dialog",
   component: Dialog,
-  parameters: { layout: "centered" },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "A modal window that asks for one decision before the person goes on. It traps focus and returns it to the trigger on close. Use role=\"alertdialog\" for destructive confirmations.",
+      },
+    },
+  },
   args: { open: true, onOpenChange: () => {}, title: "Save as draft?" },
 } satisfies Meta<typeof Dialog>;
 

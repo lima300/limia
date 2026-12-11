@@ -56,7 +56,7 @@ F0 Validation ─► F1 Identity ─► F2 Tokens ─► F3 P0 components ─►
 
 | Criterion | Status |
 |---|---|
-| Zero axe violations, also in a test theme | Done: 72 stories × 5 themes (LIMIA light and dark, ocean, graphite dark, contrast), 0 violations |
+| Zero axe violations, also in a test theme | Done: 73 stories × 5 themes (LIMIA light and dark, ocean, graphite dark, contrast), 0 violations |
 | Visual regression on a second theme; no primitive colors | Done: 144 baselines (LIMIA light and ocean). A runtime scan also checks that no element in ocean or graphite dark shows a LIMIA ramp color, and fails when one is planted |
 | All states documented | Done: one story per variant and state, in Storybook |
 | Manual test with VoiceOver and NVDA per component | **Pending:** needs a person with the screen readers. Log in [packages/react/ACCESSIBILITY.md](../packages/react/ACCESSIBILITY.md#manual-test-log) |

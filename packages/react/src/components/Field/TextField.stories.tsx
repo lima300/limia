@@ -1,14 +1,22 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Mail, Search } from "lucide-react";
-import { Stack } from "../Layout/Layout";
+import { Specimen, Specimens } from "../../storybook/Specimen";
 import { TextField } from "../TextField/TextField";
 
 const meta = {
   title: "Forms/TextField",
   component: TextField,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "A single-line text input with its label, help text and error message wired up for screen readers. Use the right `type` and `autoComplete` so browsers and password managers can help.",
+      },
+    },
+    specimen: { width: "26rem", fill: true },
+  },
   args: { label: "Email", type: "email", autoComplete: "email" },
   argTypes: { iconStart: { control: false } },
-  decorators: [(Story) => <div style={{ maxInlineSize: "24rem" }}><Story /></div>],
 } satisfies Meta<typeof TextField>;
 
 export default meta;
@@ -31,20 +39,32 @@ export const WithIcon: Story = { args: { label: "Search lessons", type: "search"
 export const Counter: Story = { args: { label: "Headline", type: "text", maxLength: 60, showCount: true, defaultValue: "Accessible forms" } };
 
 export const Sizes: Story = {
+  parameters: { specimen: false },
   render: () => (
-    <Stack gap={4}>
-      <TextField label="Small" size="sm" iconStart={<Mail />} />
-      <TextField label="Medium" size="md" iconStart={<Mail />} />
-      <TextField label="Large" size="lg" iconStart={<Mail />} />
-    </Stack>
+    <Specimens>
+      <Specimen fill title="Small (sm)" description="32px. Dense forms and filters.">
+        <TextField label="Small" size="sm" iconStart={<Mail />} />
+      </Specimen>
+      <Specimen fill title="Medium (md)" description="40px. The default.">
+        <TextField label="Medium" size="md" iconStart={<Mail />} />
+      </Specimen>
+      <Specimen fill title="Large (lg)" description="48px. Short, touch-first forms.">
+        <TextField label="Large" size="lg" iconStart={<Mail />} />
+      </Specimen>
+    </Specimens>
   ),
 };
 
 export const DisabledAndReadOnly: Story = {
+  parameters: { specimen: false },
   render: () => (
-    <Stack gap={4}>
-      <TextField label="Disabled" disabled defaultValue="Not editable now" />
-      <TextField label="Read only" readOnly defaultValue="ana@example.com" />
-    </Stack>
+    <Specimens>
+      <Specimen fill title="Disabled" description="Can't be edited or focused, and isn't submitted.">
+        <TextField label="Disabled" disabled defaultValue="Not editable now" />
+      </Specimen>
+      <Specimen fill title="Read only" description="Can be focused, read and copied, and is submitted.">
+        <TextField label="Read only" readOnly defaultValue="ana@example.com" />
+      </Specimen>
+    </Specimens>
   ),
 };

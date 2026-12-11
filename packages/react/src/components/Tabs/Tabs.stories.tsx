@@ -5,6 +5,15 @@ import { TabItem, Tabs } from "./Tabs";
 const meta = {
   title: "Navigation/Tabs",
   component: Tabs,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Switches between related panels of content in the same place without leaving the page. Arrow keys move between tabs; when tabs don't fit, the list scrolls.",
+      },
+    },
+    specimen: { width: "36rem", fill: true },
+  },
   args: {
     "aria-label": "Course",
     children: [
@@ -23,14 +32,13 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Overflowing: Story = {
+  parameters: { specimen: { width: "22rem" } },
   render: ({ children: _items, ...args }) => (
-    <div style={{ maxInlineSize: "20rem" }}>
-      <Tabs {...args}>
-        {["Overview", "Lessons", "Projects", "Certificates", "Discussion", "Resources"].map((name) => (
-          <TabItem key={name} title={name}>{name} panel.</TabItem>
-        ))}
-      </Tabs>
-    </div>
+    <Tabs {...args}>
+      {["Overview", "Lessons", "Projects", "Certificates", "Discussion", "Resources"].map((name) => (
+        <TabItem key={name} title={name}>{name} panel.</TabItem>
+      ))}
+    </Tabs>
   ),
 };
 

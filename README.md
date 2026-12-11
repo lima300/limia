@@ -28,6 +28,7 @@ A documentação, o código e os comentários estão em inglês; só este README
 | 10 | [Checklist de validação](docs/10-checklist.md) | Visual, funcional e acessibilidade |
 | 11 | [Auditoria de aderência](docs/11-audit.md) | Cada requisito da história, onde foi atendido, lacunas |
 | 12 | [Stack técnica e decisões](docs/12-tech-stack.md) | Cada tecnologia escolhida e por quê; decisões abertas |
+| 13 | [Stories do Storybook](docs/13-storybook-stories.md) | Como toda story é montada: descrição, cards centralizados, um card com título por variante |
 | — | [Decisões técnicas (ADRs)](docs/adr/README.md) | Monorepo, tokens calculados, camadas CSS e decisões propostas |
 | — | [Cores e contraste (gerado)](docs/generated/colors-and-contrast.md) | Todos os degraus em HEX e OKLCH; pares verificados nos temas LIMIA e de teste |
 

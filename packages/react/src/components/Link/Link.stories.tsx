@@ -4,6 +4,14 @@ import { Link } from "./Link";
 const meta = {
   title: "Actions/Link",
   component: Link,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Takes the person to another page or place. Always underlined, so it never depends on color; `external` marks links that leave the site. To act on the current page, use Button.",
+      },
+    },
+  },
   args: { href: "#", children: "Read the case study" },
 } satisfies Meta<typeof Link>;
 

@@ -2,7 +2,7 @@
 
 ## 7.1 Prioritized inventory
 
-**Status:** the P0 components are built in [`packages/react`](../packages/react) (Phase 3). Keyboard and screen reader behavior: [ACCESSIBILITY.md](../packages/react/ACCESSIBILITY.md).
+**Status:** the P0 components are built in [`packages/react`](../packages/react) (Phase 3). Keyboard and screen reader behavior: [ACCESSIBILITY.md](../packages/react/ACCESSIBILITY.md). How their stories are written: [13. Storybook stories](13-storybook-stories.md).
 
 **P0** = needed for the first application (portfolio) and for the AI layer. **P1** = product and education. **P2** = when there is real demand.
 

@@ -5,7 +5,15 @@ import { Tooltip } from "./Tooltip";
 const meta = {
   title: "Overlays/Tooltip",
   component: Tooltip,
-  parameters: { layout: "centered" },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "A short hint that names or explains a control on hover and keyboard focus. It holds plain text only, never links or anything the person must read to finish a task.",
+      },
+    },
+    specimen: { width: "26rem" },
+  },
   args: { content: "Saved drafts stay for 30 days", children: <Button>Save draft</Button> },
   argTypes: { children: { control: false } },
 } satisfies Meta<typeof Tooltip>;

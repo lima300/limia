@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Specimen } from "../../storybook/Specimen";
 import { Badge } from "../Badge/Badge";
 import { Button } from "../Button/Button";
 import { Grid } from "../Layout/Layout";
@@ -7,6 +8,15 @@ import { Card } from "./Card";
 const meta = {
   title: "Content/Card",
   component: Card,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Groups the summary of one item (a lesson, a project, an article) so it can be scanned in a list or grid. `interactive` makes the whole card one link; `featured` is the expressive version for highlights.",
+      },
+    },
+    specimen: { width: "26rem", fill: true },
+  },
   args: {
     eyebrow: "Lesson 4",
     title: "Accessible forms",
@@ -14,7 +24,6 @@ const meta = {
     meta: <><Badge tone="success">Completed</Badge><span>12 min</span></>,
   },
   argTypes: { meta: { control: false }, media: { control: false }, actions: { control: false } },
-  decorators: [(Story, { parameters }) => <div style={{ maxInlineSize: parameters["wide"] ? "64rem" : "22rem" }}><Story /></div>],
 } satisfies Meta<typeof Card>;
 
 export default meta;
@@ -40,14 +49,16 @@ export const Featured: Story = {
 };
 
 export const InAGrid: Story = {
-  parameters: { wide: true },
+  parameters: { specimen: false },
   render: (args) => (
-    <Grid as="ul" columns={{ base: 1, md: 3 }} gap={5}>
-      {["Semantics before ARIA", "Focus and keyboard", "Contrast and color"].map((title, index) => (
-        <li key={title}>
-          <Card {...args} variant="interactive" href={`#lesson-${index + 1}`} eyebrow={`Lesson ${index + 1}`} title={title} />
-        </li>
-      ))}
-    </Grid>
+    <Specimen width="64rem" fill title="Cards in a grid" description="One column on mobile, three from md. Each card is a list item.">
+      <Grid as="ul" columns={{ base: 1, md: 3 }} gap={5}>
+        {["Semantics before ARIA", "Focus and keyboard", "Contrast and color"].map((title, index) => (
+          <li key={title}>
+            <Card {...args} variant="interactive" href={`#lesson-${index + 1}`} eyebrow={`Lesson ${index + 1}`} title={title} />
+          </li>
+        ))}
+      </Grid>
+    </Specimen>
   ),
 };

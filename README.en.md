@@ -28,6 +28,7 @@ Documentation, code and comments are in English; only the README also has a Port
 | 10 | [Validation checklist](docs/10-checklist.md) | Visual, functional and accessibility |
 | 11 | [Adherence audit](docs/11-audit.md) | Each requirement from the brief, where it is met, gaps |
 | 12 | [Tech stack and decisions](docs/12-tech-stack.md) | Each technology chosen and why; open decisions |
+| 13 | [Storybook stories](docs/13-storybook-stories.md) | How every story is laid out: description, centered cards, one titled card per variant |
 | — | [Architecture decision records](docs/adr/README.md) | Monorepo, computed tokens, CSS layers and proposed decisions |
 | — | [Colors and contrast (generated)](docs/generated/colors-and-contrast.md) | Every step in HEX and OKLCH; pairs checked in the LIMIA and test themes |
 

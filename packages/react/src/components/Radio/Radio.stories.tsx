@@ -4,6 +4,15 @@ import { Radio, RadioGroup } from "./Radio";
 const meta = {
   title: "Forms/RadioGroup",
   component: RadioGroup,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "One choice among a few options that are all visible at once, grouped under a label. Arrow keys move between options. For many options, use Select.",
+      },
+    },
+    specimen: { width: "26rem" },
+  },
   args: {
     label: "Plan",
     defaultValue: "monthly",
