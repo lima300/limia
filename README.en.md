@@ -49,7 +49,7 @@ pnpm check
 | [`@limia/stylelint-config`](packages/stylelint-config) | Rules that make components use semantic tokens only |
 | [`@limia/react`](packages/react) | P0 React components, with Storybook, tests in Chrome and axe in every theme |
 
-Storybook: `pnpm --filter @limia/react storybook` (port 6006). End-to-end checks (axe, visual, reflow, 30% longer text): `pnpm --filter @limia/react test:e2e`. Tests use the installed Google Chrome.
+Storybook: `pnpm dev` (or `pnpm storybook`), on port 6006. End-to-end checks (axe, visual, reflow, 30% longer text): `pnpm test:e2e`. Tests use the installed Google Chrome.
 
 Theme demo: run `python3 -m http.server 4174 --directory packages` and open `http://localhost:4174/tokens/demo/`.
 

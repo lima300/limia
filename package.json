@@ -3,13 +3,18 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.21.0",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "build": "turbo run build",
     "test": "turbo run test",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "check": "turbo run build typecheck test lint",
+    "dev": "pnpm storybook",
+    "storybook": "turbo run build --filter=@limia/react^... && pnpm --filter @limia/react storybook",
+    "test:e2e": "turbo run build --filter=@limia/react^... && pnpm --filter @limia/react test:e2e",
     "palette": "node scripts/palette.mjs",
     "changeset": "changeset"
   },

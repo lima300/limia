@@ -49,7 +49,7 @@ pnpm check
 | [`@limia/stylelint-config`](packages/stylelint-config) | Regras que obrigam os componentes a usar só tokens semânticos |
 | [`@limia/react`](packages/react) | Componentes P0 em React, com Storybook, testes no Chrome e axe em todos os temas |
 
-Storybook: `pnpm --filter @limia/react storybook` (porta 6006). Testes de ponta a ponta (axe, visual, reflow, texto 30% maior): `pnpm --filter @limia/react test:e2e`. Os testes usam o Google Chrome instalado.
+Storybook: `pnpm dev` (ou `pnpm storybook`), na porta 6006. Testes de ponta a ponta (axe, visual, reflow, texto 30% maior): `pnpm test:e2e`. Os testes usam o Google Chrome instalado.
 
 Demonstração dos temas: rode `python3 -m http.server 4174 --directory packages` e abra `http://localhost:4174/tokens/demo/`.
 
