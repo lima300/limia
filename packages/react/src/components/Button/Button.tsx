@@ -44,7 +44,8 @@ export function Button({
     }
     onClick?.(event);
   };
-  const spinner = <Spinner decorative size={size === "lg" ? "md" : "sm"} />;
+  const hasLabel = children !== undefined && children !== null && children !== false && children !== "";
+  const spinner =<Spinner decorative size={size === "lg" ? "md" : "sm"} />;
 
   return (
     <button
@@ -66,7 +67,8 @@ export function Button({
       onClick={handleClick}
     >
       {loading && iconStart ? spinner : iconStart && <span className={styles.icon}>{iconStart}</span>}
-      <span className={styles.label}>{children}</span>
+      {/* No empty label: its gap would push an icon-only button's icon off center. */}
+      {hasLabel && <span className={styles.label}>{children}</span>}
       {iconEnd && <span className={styles.icon}>{iconEnd}</span>}
       {loading && !iconStart && <span className={styles.overlay}>{spinner}</span>}
     </button>
