@@ -33,6 +33,8 @@ const RENAME: Record<string, { name: string; slug: string }> = {
 
 /** Section headings in docs/07-components.md. */
 const SPEC: Record<string, string> = {
+  Heading: "Heading and Text",
+  Text: "Heading and Text",
   Button: "Button",
   ButtonLink: "Button",
   Link: "Link",
@@ -54,6 +56,8 @@ const SPEC: Record<string, string> = {
 
 /** Section headings in packages/react/ACCESSIBILITY.md. */
 const A11Y: Record<string, string> = {
+  Heading: "Heading and Text",
+  Text: "Heading and Text",
   Button: "Button",
   ButtonLink: "ButtonLink",
   IconButton: "IconButton",
@@ -81,7 +85,7 @@ const INTERACTIVE = new Set(["Dialog", "Tabs", "Tooltip", "IconButton", "TextFie
 /** Stories left out of the site: they open a modal on load, which would cover the page. */
 const SKIP: Record<string, string[]> = { Dialog: ["Default", "Destructive"] };
 
-const GROUP_ORDER = ["Layout", "Actions", "Forms", "Navigation", "Content", "Indicators", "Overlays", "Feedback", "States"];
+const GROUP_ORDER = ["Layout", "Typography", "Actions", "Forms", "Navigation", "Content", "Indicators", "Overlays", "Feedback", "States"];
 
 function sentenceCase(exportName: string): string {
   const words = exportName.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();

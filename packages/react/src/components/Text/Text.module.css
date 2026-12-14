@@ -1,0 +1,40 @@
+@layer limia.components {
+  .root {
+    margin: 0;
+    color: var(--lm-color-text-primary);
+    font-family: var(--lm-font-family-sans);
+    overflow-wrap: break-word;
+  }
+
+  .root[data-tone="secondary"] {
+    color: var(--lm-color-text-secondary);
+  }
+
+  .root[data-measure] {
+    max-inline-size: 66ch;
+  }
+
+  .root[data-size="lg"] {
+    font-size: var(--lm-typography-body-lg-font-size);
+    line-height: var(--lm-typography-body-lg-line-height);
+    letter-spacing: var(--lm-typography-body-lg-letter-spacing);
+  }
+
+  .root[data-size="md"] {
+    font-size: var(--lm-typography-body-md-font-size);
+    line-height: var(--lm-typography-body-md-line-height);
+    letter-spacing: var(--lm-typography-body-md-letter-spacing);
+  }
+
+  .root[data-size="sm"] {
+    font-size: var(--lm-typography-body-sm-font-size);
+    line-height: var(--lm-typography-body-sm-line-height);
+    letter-spacing: var(--lm-typography-body-sm-letter-spacing);
+  }
+
+  .root[data-size="caption"] {
+    font-size: var(--lm-typography-caption-font-size);
+    line-height: var(--lm-typography-caption-line-height);
+    letter-spacing: var(--lm-typography-caption-letter-spacing);
+  }
+}

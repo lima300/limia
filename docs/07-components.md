@@ -9,6 +9,7 @@
 | Group | Component | Priority | Behavior base | Depends on |
 |---|---|---|---|---|
 | Layout | Stack, Grid, Box, Container | P0 | Own | Space tokens |
+| Typography | Heading, Text | P0 | Own (`<h1>`–`<h6>`, `<p>`) | Type scale tokens |
 | Actions | Button | P0 | Own (`<button>`) | Tokens, icons |
 | | ButtonLink | P0 | Own (`<a>`) | Button styles |
 | | Link | P0 | Own (`<a>`) | — |
@@ -57,6 +58,12 @@
 - **Responsive:** on screens narrower than 640px, main form CTAs take the full width.
 - **Accessibility:** native `<button>`; explicit `type`; disabled with `aria-disabled` when it must stay focusable to explain why; label with a verb ("Salvar alterações" / "Save changes", not "OK").
 - **ButtonLink:** the same look on a native `<a href>`, for calls to action that navigate (another page, a section, a file). A Button acts on the current page; a ButtonLink goes somewhere. It has the variants, sizes, icons and `fullWidth`, but no loading or disabled state: a link is either there or not.
+
+### Heading and Text
+
+- **Heading:** `level` (1 to 6) places it in the page outline; `size` sets how it looks (`sm`, `md`, `lg`, `xl`, and `display-md` to `display-xl` in Fraunces). By default the size follows the level: `xl` for 1, `lg` for 2, `md` for 3, `sm` below. Separating the two avoids the classic mistake of skipping a level to get a smaller heading.
+- **Text:** `size` `lg` (long reading), `md` (default), `sm` (supporting text), `caption` (metadata, the 12px minimum); `tone` `primary` or `secondary`; `measure` limits lines to about 66 characters; renders `p`, `span` or `div`.
+- **Rules:** Fraunces only in display sizes (32px and up) and at most once per screen; one `h1` per page; text sizes in `rem`, so they follow browser zoom.
 
 ### Link
 

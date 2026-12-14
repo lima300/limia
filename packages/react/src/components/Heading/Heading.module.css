@@ -1,0 +1,64 @@
+@layer limia.components {
+  .root {
+    margin: 0;
+    color: var(--lm-color-text-primary);
+    font-family: var(--lm-font-family-sans);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .root[data-size="sm"] {
+    font-size: var(--lm-typography-heading-sm-font-size);
+    font-weight: var(--lm-typography-heading-sm-font-weight);
+    line-height: var(--lm-typography-heading-sm-line-height);
+    letter-spacing: var(--lm-typography-heading-sm-letter-spacing);
+  }
+
+  .root[data-size="md"] {
+    font-size: var(--lm-typography-heading-md-font-size);
+    font-weight: var(--lm-typography-heading-md-font-weight);
+    line-height: var(--lm-typography-heading-md-line-height);
+    letter-spacing: var(--lm-typography-heading-md-letter-spacing);
+  }
+
+  .root[data-size="lg"] {
+    font-size: var(--lm-typography-heading-lg-font-size);
+    font-weight: var(--lm-typography-heading-lg-font-weight);
+    line-height: var(--lm-typography-heading-lg-line-height);
+    letter-spacing: var(--lm-typography-heading-lg-letter-spacing);
+  }
+
+  .root[data-size="xl"] {
+    font-size: var(--lm-typography-heading-xl-font-size);
+    font-weight: var(--lm-typography-heading-xl-font-weight);
+    line-height: var(--lm-typography-heading-xl-line-height);
+    letter-spacing: var(--lm-typography-heading-xl-letter-spacing);
+  }
+
+  .root[data-size="display-md"] {
+    font-family: var(--lm-font-family-display);
+    font-size: var(--lm-typography-display-md-font-size);
+    font-weight: var(--lm-typography-display-md-font-weight);
+    line-height: var(--lm-typography-display-md-line-height);
+    letter-spacing: var(--lm-typography-display-md-letter-spacing);
+    font-variation-settings: var(--lm-typography-display-md-font-variation-settings);
+  }
+
+  .root[data-size="display-lg"] {
+    font-family: var(--lm-font-family-display);
+    font-size: var(--lm-typography-display-lg-font-size);
+    font-weight: var(--lm-typography-display-lg-font-weight);
+    line-height: var(--lm-typography-display-lg-line-height);
+    letter-spacing: var(--lm-typography-display-lg-letter-spacing);
+    font-variation-settings: var(--lm-typography-display-lg-font-variation-settings);
+  }
+
+  .root[data-size="display-xl"] {
+    font-family: var(--lm-font-family-display);
+    font-size: var(--lm-typography-display-xl-font-size);
+    font-weight: var(--lm-typography-display-xl-font-weight);
+    line-height: var(--lm-typography-display-xl-line-height);
+    letter-spacing: var(--lm-typography-display-xl-letter-spacing);
+    font-variation-settings: var(--lm-typography-display-xl-font-variation-settings);
+  }
+}

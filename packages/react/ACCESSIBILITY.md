@@ -93,6 +93,11 @@ Automated checks find about a third of accessibility problems. They don't replac
 
 - Plain text. Status tones (success, warning, danger, info) always carry an icon.
 
+### Heading and Text
+
+- Heading renders the real element for its level (`h1` to `h6`), so screen reader heading navigation follows the outline; the size never changes the level.
+- Text is plain text with no role. Both tones pass WCAG AA on every surface in every theme.
+
 ### Card
 
 - An `<article>` with a heading at the level you set. The interactive card has one link, in the title, and a pseudo-element makes the whole card clickable. There are no nested interactive elements; secondary actions sit above the link.
