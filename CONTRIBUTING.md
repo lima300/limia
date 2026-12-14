@@ -82,11 +82,10 @@ Maintainers only. The [Release workflow](.github/workflows/release.yml) keeps a 
 
 `main` is protected:
 
-- changes arrive only through pull requests, merged with squash, keeping a linear history;
-- the CI jobs `check`, `stories`, `apps` and `changeset` must pass, on a branch up to date with `main`;
-- a code owner ([CODEOWNERS](.github/CODEOWNERS)) must approve, and a new push asks for a new approval;
-- every review conversation must be resolved;
-- nobody can force-push to `main` or delete it.
+- the CI jobs `check`, `stories`, `apps` and `changeset` must pass, on a branch up to date with `main`, so changes arrive through pull requests;
+- pull requests are merged with squash, keeping a linear history;
+- nobody can force-push to `main` or delete it;
+- only maintainers can merge, and they review every pull request first. The code owners in [CODEOWNERS](.github/CODEOWNERS) are asked for a review automatically.
 
 ## License
 
