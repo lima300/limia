@@ -2,7 +2,7 @@ import { Children, cloneElement, type ReactElement, type ReactNode, type Ref, us
 import { createPortal } from "react-dom";
 import { type AriaTooltipProps, mergeProps, useIsSSR, useOverlayPosition, useTooltip, useTooltipTrigger } from "react-aria";
 import { useTooltipTriggerState } from "react-stately";
-import { mergeRefs } from "../../internal/refs";
+import { mergeRefs } from "../../internal/refs.ts";
 import styles from "./Tooltip.module.css";
 
 export interface TooltipProps {

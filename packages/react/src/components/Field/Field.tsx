@@ -1,7 +1,7 @@
 import { CircleAlert } from "lucide-react";
 import { type ReactNode, useId } from "react";
-import { cx } from "../../internal/cx";
-import { useMessages } from "../../internal/messages";
+import { cx } from "../../internal/cx.ts";
+import { useMessages } from "../../internal/messages.ts";
 import styles from "./Field.module.css";
 
 /** Props every labelled field shares: label, help text, error and the optional marker. */

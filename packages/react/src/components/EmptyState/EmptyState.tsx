@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../../internal/cx";
-import type { HeadingLevel } from "../Card/Card";
+import { cx } from "../../internal/cx.ts";
+import type { HeadingLevel } from "../Card/Card.tsx";
 import styles from "./EmptyState.module.css";
 
 export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {

@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes, ReactNode, Ref } from "react";
-import { cx } from "../../internal/cx";
-import { FieldDescription, useFieldIds } from "../Field/Field";
+import { cx } from "../../internal/cx.ts";
+import { FieldDescription, useFieldIds } from "../Field/Field.tsx";
 import styles from "./Switch.module.css";
 
 export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "role"> {

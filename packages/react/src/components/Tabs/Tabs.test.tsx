@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
-import { TabItem, Tabs } from "./Tabs";
+import { TabItem, Tabs } from "./Tabs.tsx";
 
 function Course() {
   return (

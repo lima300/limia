@@ -1,7 +1,7 @@
 import { Children, type CSSProperties, isValidElement, type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { type AriaTabListProps, type AriaTabPanelProps, mergeProps, useFocusRing, useTab, useTabList, useTabPanel } from "react-aria";
 import { Item, type Node, type TabListState, useTabListState } from "react-stately";
-import { cx } from "../../internal/cx";
+import { cx } from "../../internal/cx.ts";
 import styles from "./Tabs.module.css";
 
 export interface TabsProps<T> extends AriaTabListProps<T> {

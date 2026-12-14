@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef, useState } from "react";
-import { Button } from "../Button/Button";
-import { Dialog } from "./Dialog";
+import { Button } from "../Button/Button.tsx";
+import { Dialog } from "./Dialog.tsx";
 
 const meta = {
   title: "Overlays/Dialog",

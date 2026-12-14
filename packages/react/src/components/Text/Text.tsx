@@ -1,5 +1,5 @@
 import type { HTMLAttributes, Ref } from "react";
-import { cx } from "../../internal/cx";
+import { cx } from "../../internal/cx.ts";
 import styles from "./Text.module.css";
 
 export interface TextProps extends HTMLAttributes<HTMLElement> {

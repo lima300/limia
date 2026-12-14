@@ -1,8 +1,8 @@
 import type { HTMLAttributes } from "react";
-import { cx } from "../../internal/cx";
-import { useMessages } from "../../internal/messages";
-import type { Size } from "../../internal/tokens";
-import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden";
+import { cx } from "../../internal/cx.ts";
+import { useMessages } from "../../internal/messages.ts";
+import type { Size } from "../../internal/tokens.ts";
+import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden.tsx";
 import styles from "./Spinner.module.css";
 
 export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Specimen, Specimens } from "../../storybook/Specimen";
-import { Box, Container, Grid, Stack } from "./Layout";
+import { Specimen, Specimens } from "../../storybook/Specimen.tsx";
+import { Box, Container, Grid, Stack } from "./Layout.tsx";
 
 const meta = {
   title: "Layout/Primitives",

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Radio, RadioGroup } from "./Radio";
+import { Radio, RadioGroup } from "./Radio.tsx";
 
 const meta = {
   title: "Forms/RadioGroup",

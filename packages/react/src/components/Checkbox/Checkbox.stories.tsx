@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Fieldset } from "../Fieldset/Fieldset";
-import { Checkbox } from "./Checkbox";
+import { Fieldset } from "../Fieldset/Fieldset.tsx";
+import { Checkbox } from "./Checkbox.tsx";
 
 const meta = {
   title: "Forms/Checkbox",

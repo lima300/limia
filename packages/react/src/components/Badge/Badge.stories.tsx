@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Specimen, Specimens } from "../../storybook/Specimen";
-import { Badge } from "./Badge";
+import { Specimen, Specimens } from "../../storybook/Specimen.tsx";
+import { Badge } from "./Badge.tsx";
 
 const meta = {
   title: "Indicators/Badge",

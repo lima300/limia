@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes } from "react";
-import { cx } from "../../internal/cx";
+import { cx } from "../../internal/cx.ts";
 import styles from "./Skeleton.module.css";
 
 export interface SkeletonProps extends HTMLAttributes<HTMLSpanElement> {
