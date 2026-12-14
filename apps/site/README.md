@@ -33,15 +33,22 @@ Every page has a title and description in its language, a canonical link, hrefla
 
 ## Deploy
 
-Set two addresses when building; the build warns when either is missing:
+The site and the docs are two Vercel projects connected to this repository: `limia` (root `apps/site`) at [limia.otaviolima.dev](https://limia.otaviolima.dev) and `limia-docs` (root `apps/docs`) at [docs.limia.otaviolima.dev](https://docs.limia.otaviolima.dev). Every merge to `main` deploys both to production; every pull request gets a preview.
 
-| Variable | Example | Without it |
-|---|---|---|
-| `SITE_URL` | `https://example.com` | No canonical, hreflang or Open Graph URL, and an empty sitemap |
-| `DOCS_URL` | `https://docs.example.com` | "Docs" links point to the docs source on GitHub |
+The build settings are in each app's `vercel.json`: install with pnpm through Corepack (upgraded first, since older versions can't run pnpm 12), then build the app and the packages it needs with Turborepo. The addresses are project environment variables:
+
+| Variable | Project | Value | Without it |
+|---|---|---|---|
+| `SITE_URL` | `limia`, production | `https://limia.otaviolima.dev` | No canonical, hreflang or Open Graph URL, and an empty sitemap |
+| `DOCS_URL` | `limia`, production and preview | `https://docs.limia.otaviolima.dev` | "Docs" links point to the docs source on GitHub |
+| `DOCS_SITE_URL` | `limia-docs`, production | `https://docs.limia.otaviolima.dev` | No canonical URL, and an empty sitemap |
+
+Previews leave `SITE_URL` unset on purpose, so they have no canonical links. A new address must also be added to `turbo.json` (`build.env`), or Turborepo hides it from the build.
+
+To build locally as production does:
 
 ```bash
-SITE_URL=https://example.com DOCS_URL=https://docs.example.com pnpm --filter @limia/site build
+SITE_URL=https://limia.otaviolima.dev DOCS_URL=https://docs.limia.otaviolima.dev pnpm --filter @limia/site build
 ```
 
-After the first deploy, submit `https://<domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+After the first deploy, submit both sitemaps (`/sitemap.xml`) in Google Search Console and Bing Webmaster Tools.
