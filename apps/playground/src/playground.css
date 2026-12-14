@@ -1,0 +1,303 @@
+/* The playground's own layout. Tokens only, like the components. */
+
+.playground {
+  display: grid;
+  grid-template:
+    "top top top" auto
+    "history workspace inspector" 1fr
+    / 16rem minmax(0, 1fr) 20rem;
+  block-size: 100dvh;
+  background: var(--lm-color-bg-page);
+  color: var(--lm-color-text-primary);
+}
+
+.topbar {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lm-space-4);
+  padding: var(--lm-space-2) var(--lm-space-4);
+  border-block-end: 1px solid var(--lm-color-border-subtle);
+}
+
+.topbar__name {
+  font-size: var(--lm-typography-heading-sm-font-size);
+  font-weight: var(--lm-font-weight-bold);
+  color: var(--lm-color-brand-polpa);
+}
+
+.topbar__link {
+  color: var(--lm-color-text-link);
+  font-size: var(--lm-typography-body-sm-font-size);
+}
+
+.history,
+.inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lm-space-3);
+  padding: var(--lm-space-4);
+  overflow: auto;
+  font-size: var(--lm-typography-body-sm-font-size);
+}
+
+.history {
+  grid-area: history;
+  border-inline-end: 1px solid var(--lm-color-border-subtle);
+}
+
+.inspector {
+  grid-area: inspector;
+  border-inline-start: 1px solid var(--lm-color-border-subtle);
+}
+
+.history__list,
+.checks,
+.warnings,
+.tree,
+.tree ul,
+.problem__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history__list {
+  display: grid;
+  gap: var(--lm-space-1);
+}
+
+.history__item,
+.tree__item {
+  display: grid;
+  inline-size: 100%;
+  padding: var(--lm-space-2);
+  border: 0;
+  border-radius: var(--lm-radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.history__item:hover,
+.tree__item:hover {
+  background: var(--lm-color-action-ghost-bg-hover);
+}
+
+.history__item[aria-current="true"],
+.tree__item[aria-pressed="true"] {
+  background: var(--lm-color-surface-raised);
+  box-shadow: inset 3px 0 0 var(--lm-color-brand-polpa);
+}
+
+.preview__frame:focus-visible,
+.history__item:focus-visible,
+.tree__item:focus-visible,
+.code:focus-visible {
+  outline: var(--lm-focus-width) solid var(--lm-color-focus-ring);
+  outline-offset: var(--lm-focus-offset);
+}
+
+.history__title {
+  font-weight: var(--lm-font-weight-semibold);
+}
+
+.history__prompt {
+  overflow: hidden;
+  color: var(--lm-color-text-secondary);
+  font-size: var(--lm-typography-caption-font-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace {
+  grid-area: workspace;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.preview {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+  padding: var(--lm-space-4);
+  gap: var(--lm-space-2);
+}
+
+.preview__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lm-space-4);
+}
+
+.preview__body {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.preview__frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 1px solid var(--lm-color-border-subtle);
+  border-radius: var(--lm-radius-lg);
+  background: var(--lm-color-surface-default);
+  animation: land var(--lm-duration-expressive) var(--lm-ease-enter);
+}
+
+.preview__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--lm-space-4);
+  padding: var(--lm-space-8);
+  border: 1px solid var(--lm-color-border-subtle);
+  border-radius: var(--lm-radius-lg);
+  /* Covers the empty frame, in the playground's own theme. */
+  background: var(--lm-color-surface-default);
+}
+
+.preview__empty > * {
+  max-inline-size: 36rem;
+}
+
+.composer {
+  display: grid;
+  gap: var(--lm-space-3);
+  padding: var(--lm-space-4);
+  border-block-start: 1px solid var(--lm-color-border-subtle);
+}
+
+.composer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lm-space-3);
+}
+
+.composer__buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--lm-space-3);
+  margin-inline-start: auto;
+}
+
+.composer__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lm-space-2);
+  color: var(--lm-color-text-secondary);
+}
+
+.problem__list {
+  display: grid;
+  gap: var(--lm-space-1);
+  margin-block-start: var(--lm-space-2);
+}
+
+.checks,
+.warnings {
+  display: grid;
+  gap: var(--lm-space-2);
+}
+
+.tree ul {
+  padding-inline-start: var(--lm-space-3);
+  border-inline-start: 1px solid var(--lm-color-border-subtle);
+}
+
+.tree__item {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--lm-space-2);
+  padding: var(--lm-space-1) var(--lm-space-2);
+}
+
+.tree__component {
+  font-weight: var(--lm-font-weight-semibold);
+}
+
+.tree__id {
+  overflow: hidden;
+  color: var(--lm-color-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.props {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--lm-space-1) var(--lm-space-3);
+  margin: var(--lm-space-3) 0 0;
+  padding-block-start: var(--lm-space-3);
+  border-block-start: 1px solid var(--lm-color-border-subtle);
+}
+
+.props__row {
+  display: contents;
+}
+
+.props dt {
+  color: var(--lm-color-text-secondary);
+}
+
+.props dd {
+  margin: 0;
+  font-family: var(--lm-font-family-mono);
+}
+
+.code {
+  overflow: auto;
+  max-block-size: 60vh;
+  margin: 0;
+  padding: var(--lm-space-3);
+  border: 1px solid var(--lm-color-border-subtle);
+  border-radius: var(--lm-radius-md);
+  background: var(--lm-color-surface-sunken);
+  font-family: var(--lm-font-family-mono);
+  font-size: var(--lm-typography-code-sm-font-size);
+  line-height: var(--lm-typography-code-sm-line-height);
+}
+
+/* The "landing" curve: the preview settles in, like the brand's motion. */
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(var(--lm-space-2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview__frame {
+    animation: none;
+  }
+}
+
+/* A desktop tool; on small screens the panels stack, preview first. */
+@media (width < 64rem) {
+  .playground {
+    grid-template:
+      "top" auto
+      "workspace" minmax(32rem, 1fr)
+      "inspector" auto
+      "history" auto
+      / 1fr;
+    block-size: auto;
+    min-block-size: 100dvh;
+  }
+
+  .history,
+  .inspector {
+    border: 0;
+    border-block-start: 1px solid var(--lm-color-border-subtle);
+  }
+}

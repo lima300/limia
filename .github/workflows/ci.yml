@@ -61,7 +61,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm turbo run build --filter=@limia/site... --filter=@limia/docs...
+      - run: pnpm turbo run build --filter=@limia/site... --filter=@limia/docs... --filter=@limia/playground...
       - run: pnpm --filter @limia/apps-e2e test:e2e
       - name: Lighthouse (performance and accessibility >= 95, LCP < 2s)
         run: pnpm --filter @limia/apps-e2e lighthouse

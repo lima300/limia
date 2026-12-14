@@ -1,0 +1,32 @@
+# LIMIA Playground
+
+Describe a screen and Claude builds it with LIMIA components only. Every screen is checked by [`@limia/ai`](../../packages/ai) before it appears, and the errors go back to the model until it passes.
+
+- **Client** (`src/`): a React app built with Vite. The prompt, a live preview in an iframe (so the screen keeps its own headings, landmarks and theme), the checks, the component tree, the JSX export and a history kept in the browser. Progress is announced in a polite live region; Esc cancels.
+- **Server** (`api/generate.ts`): a Vercel Function that holds the API key, enforces the limits, calls Claude Opus 5.5 with structured outputs and streams milestones as newline-delimited JSON. Why it works this way: [ADR 0010](../../docs/adr/0010-playground-hosting.md).
+
+## Run it locally
+
+```sh
+cp apps/playground/.env.example apps/playground/.env.local   # then add your ANTHROPIC_API_KEY
+pnpm dev:playground                                          # http://localhost:4323
+```
+
+Vite serves `/api/generate` with the same handler as the Vercel Function. Without Redis, the limits live in memory.
+
+## Settings
+
+| Variable | Default | What it does |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | none | The key for the model calls. Without it the playground says it is not set up. |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | none | Upstash Redis for the shared counters (set by the Upstash integration on Vercel). Required in production and preview. |
+| `PLAYGROUND_DAILY_USD` | `5` | The most the playground may spend per UTC day. |
+| `PLAYGROUND_PER_VISITOR` | `20` | Generations one visitor may start per UTC day. |
+
+## Deploy
+
+A Vercel project with root directory `apps/playground`; [`vercel.json`](vercel.json) holds the build and the function's maximum duration (300 seconds). Set the variables above in the project, add the Upstash integration, and also set a monthly spend limit on the Anthropic Console workspace as a second guard.
+
+## Tests
+
+`pnpm --filter @limia/playground test` covers the server with a fake model: the fix-up loop, refusals, the budget and the request checks. The e2e suite (`pnpm test:e2e:apps`) runs axe, reflow and keyboard checks on the built client and mocks `/api/generate` to test a whole generation.
