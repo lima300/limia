@@ -26,11 +26,14 @@ export interface FontFamilies {
   mono: string;
 }
 
-/** LIMIA font families, with the metric-adjusted fallbacks from @limia/fonts. */
+/**
+ * LIMIA font families, with the metric-adjusted fallbacks from @limia/fonts:
+ * one per platform (Apple and Windows, Linux, Android), in that order.
+ */
 export const LIMIA_FONTS: FontFamilies = {
-  display: '"Fraunces", "Fraunces Fallback", "Iowan Old Style", Georgia, serif',
-  sans: '"Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-  mono: '"Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Mono Fallback", ui-monospace, "SF Mono", Menlo, monospace',
+  display: '"Fraunces", "Fraunces Fallback", "Fraunces Fallback Times", "Fraunces Fallback Noto", "Iowan Old Style", Georgia, serif',
+  sans: '"Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", "Atkinson Hyperlegible Next Fallback Roboto", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  mono: '"Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Mono Fallback", "Atkinson Hyperlegible Mono Fallback Roboto", ui-monospace, "SF Mono", Menlo, monospace',
 };
 
 const GENERIC: Record<keyof FontFamilies, string> = {
