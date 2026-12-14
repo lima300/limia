@@ -100,7 +100,9 @@ Two server-rendering bugs found while building the docs were fixed in `@limia/re
 | JSON Schema for the UI tree | Done: a flat wire format that fits structured outputs ([ADR 0009](adr/0009-flat-wire-format.md)); Zod generates it ([ADR 0007](adr/0007-ai-schema.md)) |
 | Validator | Done: structure, props, placement, and design and accessibility rules, with errors a model can fix |
 | Renderer | Done: renders with `@limia/react`; also exports the screen as JSX |
-| Model call, playground, MCP server, evals | Next. The model call needs a server for the API key, to be decided with the playground |
+| Model call | Done: a Vercel Function calls Claude Opus 5.5 with structured outputs, validates the answer and sends the errors back up to twice ([ADR 0010](adr/0010-playground-hosting.md)) |
+| Playground | First version: prompt, live preview in an iframe, checks, component tree, JSX export, history, accessible progress announcements. Next: the theme builder, ⌘K and the selected-element outline |
+| MCP server, evals | Next |
 
 ## F6 — Final validation and release (1 week)
 

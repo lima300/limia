@@ -11,6 +11,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@limia/docs": "workspace:*",
+    "@limia/playground": "workspace:*",
     "@limia/site": "workspace:*",
     "@playwright/test": "1.65.2",
     "@types/node": "22.20.8",

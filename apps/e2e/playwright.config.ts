@@ -15,9 +15,12 @@ export default defineConfig({
   projects: [
     { name: "site", testMatch: "site.spec.ts", use: { baseURL: "http://localhost:4321" } },
     { name: "docs", testMatch: "docs.spec.ts", use: { baseURL: "http://localhost:4322" } },
+    { name: "playground", testMatch: "playground.spec.ts", use: { baseURL: "http://localhost:4323" } },
   ],
   webServer: [
     { command: "vite preview ../site --port 4321 --strictPort", port: 4321, reuseExistingServer: !ci },
     { command: "vite preview ../docs --port 4322 --strictPort", port: 4322, reuseExistingServer: !ci },
+    // The built client only; the tests answer /api/generate themselves.
+    { command: "vite preview ../playground --port 4323 --strictPort", port: 4323, reuseExistingServer: !ci },
   ],
 });

@@ -57,6 +57,7 @@ Apps:
 |---|---|---|
 | [`apps/site`](apps/site) | The LIMIA site: landing page that explains the system, and the lessons ("Visible focus" first), in English and Portuguese | `pnpm dev:site` |
 | [`apps/docs`](apps/docs) | Documentation site: foundations, themes, accessibility and one page per component, generated from the stories | `pnpm dev:docs` |
+| [`apps/playground`](apps/playground) | AI playground: describe a screen and Claude builds it with LIMIA components only, validated before you see it | `pnpm dev:playground` |
 
 App checks (axe in light and dark, reflow, keyboard, quiz): `pnpm test:e2e:apps`. Lighthouse on every page: `pnpm lighthouse`.
 
