@@ -93,6 +93,15 @@ Two server-rendering bugs found while building the docs were fixed in `@limia/re
 **Depends on:** F3 (stable components).
 **Completion criteria:** evals with at least 50 prompts; published metrics (valid schema, tokens-only usage, axe violations on the generated screen); streaming announced accessibly.
 
+| Deliverable | Status |
+|---|---|
+| Typography components | Done: Heading and Text, so generated screens never need raw HTML for text |
+| Component manifest | Done: 26 components in [`packages/ai`](../packages/ai), with props, allowed values, children, parents and slots |
+| JSON Schema for the UI tree | Done: a flat wire format that fits structured outputs ([ADR 0009](adr/0009-flat-wire-format.md)); Zod generates it ([ADR 0007](adr/0007-ai-schema.md)) |
+| Validator | Done: structure, props, placement, and design and accessibility rules, with errors a model can fix |
+| Renderer | Done: renders with `@limia/react`; also exports the screen as JSX |
+| Model call, playground, MCP server, evals | Next. The model call needs a server for the API key, to be decided with the playground |
+
 ## F6 — Final validation and release (1 week)
 
 **Deliverables:** repeat of the F0 perception test with the real applications; packages published to npm; case study; 60-second video; 1.0 changelog.

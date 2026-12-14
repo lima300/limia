@@ -49,6 +49,7 @@ pnpm check
 | [`@limia/fonts`](packages/fonts) | Fraunces e Atkinson Hyperlegible hospedadas, com fallbacks de métricas ajustadas |
 | [`@limia/stylelint-config`](packages/stylelint-config) | Regras que obrigam os componentes a usar só tokens semânticos |
 | [`@limia/react`](packages/react) | Componentes P0 em React, com Storybook, testes no Chrome e axe em todos os temas |
+| [`@limia/ai`](packages/ai) | Permite que um modelo monte telas só com componentes da LIMIA: catálogo, schema de saída, validador com erros corrigíveis, renderizador e exportação para JSX |
 
 Aplicações:
 
