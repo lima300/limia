@@ -10,6 +10,7 @@ export { Dialog, type DialogProps } from "./components/Dialog/Dialog";
 export { EmptyState, type EmptyStateProps } from "./components/EmptyState/EmptyState";
 export type { FieldBaseProps } from "./components/Field/Field";
 export { Fieldset, type FieldsetProps } from "./components/Fieldset/Fieldset";
+export { Heading, type HeadingProps, type HeadingSize } from "./components/Heading/Heading";
 export { IconButton, type IconButtonProps } from "./components/IconButton/IconButton";
 export {
   Box,
@@ -29,6 +30,7 @@ export { Skeleton, type SkeletonProps } from "./components/Skeleton/Skeleton";
 export { Spinner, type SpinnerProps } from "./components/Spinner/Spinner";
 export { Switch, type SwitchProps } from "./components/Switch/Switch";
 export { TabItem, Tabs, type TabsProps } from "./components/Tabs/Tabs";
+export { Text, type TextProps } from "./components/Text/Text";
 export { Textarea, type TextareaProps } from "./components/Textarea/Textarea";
 export { TextField, type TextFieldProps } from "./components/TextField/TextField";
 export { Tooltip, type TooltipProps } from "./components/Tooltip/Tooltip";
