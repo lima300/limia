@@ -45,14 +45,14 @@ export const Display: Story = {
   parameters: { specimen: false },
   render: () => (
     <Specimens min="22rem">
-      <Specimen title="Display medium (display-md)" description="Fraunces. Lesson titles, quotes: the screen's expressive moment.">
-        <Heading level={1} size="display-md">Ação e coração</Heading>
+      <Specimen title="Display extra large (display-xl)" description="Fraunces. Hero titles only.">
+        <Heading level={1} size="display-xl">Limia</Heading>
       </Specimen>
       <Specimen title="Display large (display-lg)" description="Fraunces. Section covers on marketing pages.">
         <Heading level={2} size="display-lg">Bem-feito</Heading>
       </Specimen>
-      <Specimen title="Display extra large (display-xl)" description="Fraunces. Hero titles only.">
-        <Heading level={1} size="display-xl">Limia</Heading>
+      <Specimen title="Display medium (display-md)" description="Fraunces. Lesson titles and quotes: the screen's expressive moment.">
+        <Heading level={2} size="display-md">Ação e coração</Heading>
       </Specimen>
     </Specimens>
   ),
