@@ -20,7 +20,8 @@
     "test:e2e:apps": "turbo run build --filter=@limia/site... --filter=@limia/docs... && pnpm --filter @limia/apps-e2e test:e2e",
     "lighthouse": "turbo run build --filter=@limia/site... --filter=@limia/docs... && pnpm --filter @limia/apps-e2e lighthouse",
     "palette": "node scripts/palette.mjs",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "release": "turbo run build --filter=./packages/* && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "3.1.0",

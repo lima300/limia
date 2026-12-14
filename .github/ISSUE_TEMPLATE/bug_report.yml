@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in LIMIA doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting. A small reproduction makes the fix much faster.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@limia/react"
+        - "@limia/tokens"
+        - "@limia/fonts"
+        - "@limia/stylelint-config"
+        - Docs site
+        - Product site
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Steps or a minimal code sample. A link to a repository or a sandbox is ideal.
+      render: tsx
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Does it affect accessibility?
+      description: For example, keyboard, focus, screen readers, contrast, zoom or reflow.
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: LIMIA version, React version, browser and OS, and assistive technology if relevant.
+      placeholder: "@limia/react 0.1.0, React 19.3, Chrome 143, macOS, VoiceOver"
+    validations:
+      required: true

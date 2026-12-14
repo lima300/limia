@@ -86,3 +86,7 @@ Gera `assets/symbol/rodela/final/` e `assets/symbol/rodela/preview.html`. Os con
 ## Contexto
 
 A LIMIA começou como o projeto de portfólio "design system com IA": um sistema completo e acessível em que a IA só monta telas com os componentes e tokens dele, com validação automática e evals no CI. Esse plano técnico continua valendo; a marca dá a ele uma identidade autoral. A camada de IA corresponde à Fase 5 do [plano de implementação](docs/09-implementation-plan.md).
+
+## Como contribuir
+
+Contribuições são bem-vindas. Leia o [CONTRIBUTING.md](CONTRIBUTING.md) (em inglês) para a configuração, o fluxo (um pull request para `main` com um changeset) e as regras que toda mudança segue. Todos seguem o [código de conduta](CODE_OF_CONDUCT.md); problemas de segurança devem ser relatados em particular, como no [SECURITY.md](SECURITY.md). A LIMIA está sob a [licença MIT](LICENSE).

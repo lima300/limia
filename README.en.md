@@ -86,3 +86,7 @@ It writes `assets/symbol/rodela/final/` and `assets/symbol/rodela/preview.html`.
 ## Context
 
 LIMIA started as the "AI design system" portfolio project: a complete, accessible system where the AI only builds screens from its components and tokens, with automatic validation and evals in CI. That technical plan still holds; the brand gives it a personal identity. The AI layer is Phase 5 of the [implementation plan](docs/09-implementation-plan.md).
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the flow (a pull request to `main` with a changeset) and the rules every change follows. Everyone follows the [code of conduct](CODE_OF_CONDUCT.md); report security problems privately, as in [SECURITY.md](SECURITY.md). LIMIA is under the [MIT license](LICENSE).

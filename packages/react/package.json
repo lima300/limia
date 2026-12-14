@@ -4,6 +4,13 @@
   "description": "LIMIA React components: accessible, token-driven, themeable.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lima300/limia.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/lima300/limia/tree/main/packages/react#readme",
+  "bugs": "https://github.com/lima300/limia/issues",
   "sideEffects": [
     "*.css"
   ],
