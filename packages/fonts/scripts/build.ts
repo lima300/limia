@@ -2,7 +2,11 @@
 // - only the latin and latin-ext subsets (Portuguese and European languages);
 // - Fraunces with weight and SOFT axes; Atkinson Next and Mono with weight;
 // - metric-adjusted fallbacks (size-adjust, ascent/descent-override), so text
-//   doesn't jump when the real font loads.
+//   doesn't jump when the real font loads. Each family has one fallback per
+//   platform, because Georgia and Arial are missing on Linux and Android:
+//   Apple and Windows fonts first, then the Liberation fonts (Linux, CI), then
+//   Noto and Roboto (Android). Liberation Sans and Mono share the metrics of
+//   Arial and Courier New, so they reuse those faces.
 
 import { copyFileSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -14,6 +18,10 @@ import atkinsonNext from "@capsizecss/metrics/atkinsonHyperlegibleNext";
 import courierNew from "@capsizecss/metrics/courierNew";
 import fraunces from "@capsizecss/metrics/fraunces";
 import georgia from "@capsizecss/metrics/georgia";
+import notoSerif from "@capsizecss/metrics/notoSerif";
+import roboto from "@capsizecss/metrics/roboto";
+import robotoMono from "@capsizecss/metrics/robotoMono";
+import timesNewRoman from "@capsizecss/metrics/timesNewRoman";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -24,15 +32,28 @@ interface Metrics { ascent: number; descent: number; lineGap: number; unitsPerEm
 const FAMILIES = [
   {
     family: "Fraunces", pkg: "@fontsource-variable/fraunces", file: "fraunces", axes: "soft",
-    weight: "100 900", metrics: fraunces, fallback: { metrics: georgia, local: ["Georgia"] },
+    weight: "100 900", metrics: fraunces,
+    fallbacks: [
+      { suffix: "", metrics: georgia, local: ["Georgia"] },
+      { suffix: " Times", metrics: timesNewRoman, local: ["Liberation Serif", "Tinos", "Times New Roman"] },
+      { suffix: " Noto", metrics: notoSerif, local: ["Noto Serif", "NotoSerif"] },
+    ],
   },
   {
     family: "Atkinson Hyperlegible Next", pkg: "@fontsource-variable/atkinson-hyperlegible-next", file: "atkinson-hyperlegible-next", axes: "wght",
-    weight: "200 800", metrics: atkinsonNext, fallback: { metrics: arial, local: ["Arial", "ArialMT"] },
+    weight: "200 800", metrics: atkinsonNext,
+    fallbacks: [
+      { suffix: "", metrics: arial, local: ["Arial", "ArialMT", "Liberation Sans", "Arimo"] },
+      { suffix: " Roboto", metrics: roboto, local: ["Roboto"] },
+    ],
   },
   {
     family: "Atkinson Hyperlegible Mono", pkg: "@fontsource-variable/atkinson-hyperlegible-mono", file: "atkinson-hyperlegible-mono", axes: "wght",
-    weight: "200 800", metrics: atkinsonMono, fallback: { metrics: courierNew, local: ["Courier New", "CourierNewPSMT"] },
+    weight: "200 800", metrics: atkinsonMono,
+    fallbacks: [
+      { suffix: "", metrics: courierNew, local: ["Courier New", "CourierNewPSMT", "Liberation Mono", "Cousine"] },
+      { suffix: " Roboto", metrics: robotoMono, local: ["Roboto Mono"] },
+    ],
   },
 ] as const;
 
@@ -45,9 +66,10 @@ const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 
 /** Fallback metrics so it takes the same space as the real font. */
 export function fallbackFace(name: string, font: Metrics, fallback: Metrics, local: readonly string[]): string {
+  // name is the whole family name, like "Fraunces Fallback Noto".
   const sizeAdjust = (font.xWidthAvg / font.unitsPerEm) / (fallback.xWidthAvg / fallback.unitsPerEm);
   return `@font-face {
-  font-family: "${name} Fallback";
+  font-family: "${name}";
   src: ${local.map((l) => `local("${l}")`).join(", ")};
   size-adjust: ${pct(sizeAdjust)};
   ascent-override: ${pct(font.ascent / font.unitsPerEm / sizeAdjust)};
@@ -79,7 +101,7 @@ for (const f of FAMILIES) {
 }`);
     }
   }
-  faces.push(fallbackFace(f.family, f.metrics, f.fallback.metrics, f.fallback.local));
+  for (const fb of f.fallbacks) faces.push(fallbackFace(`${f.family} Fallback${fb.suffix}`, f.metrics, fb.metrics, fb.local));
   copyFileSync(join(pkgDir, "LICENSE"), join(dist, "files", `${f.file}-LICENSE.txt`));
 }
 
