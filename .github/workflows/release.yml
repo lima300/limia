@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: release-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write # npm provenance
+
+jobs:
+  release:
+    # Keeps a "Version Packages" pull request open with the pending
+    # changesets: version bumps and CHANGELOG entries. Merging it publishes
+    # to npm and tags the release, once publishing is turned on (set the
+    # repository variable NPM_PUBLISH to "true" and the secret NPM_TOKEN).
+    # Until then it only maintains the pull request. See CONTRIBUTING.md,
+    # "Releases".
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - uses: changesets/action@v1
+        with:
+          version: pnpm changeset version
+          publish: ${{ vars.NPM_PUBLISH == 'true' && 'pnpm release' || '' }}
+          title: Version Packages
+          commit: Version Packages
+        env:
+          # Pull requests opened with the default token don't start other
+          # workflows, so the required checks would never run on the
+          # Version Packages PR. A fine-grained token in RELEASE_TOKEN
+          # (contents and pull requests: read and write) fixes that.
+          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"

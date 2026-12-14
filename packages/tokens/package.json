@@ -4,6 +4,13 @@
   "description": "LIMIA design tokens: CSS, JS and JSON, plus createTheme for custom themes.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lima300/limia.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/lima300/limia/tree/main/packages/tokens#readme",
+  "bugs": "https://github.com/lima300/limia/issues",
   "sideEffects": [
     "*.css"
   ],

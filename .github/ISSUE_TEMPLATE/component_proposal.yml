@@ -1,0 +1,34 @@
+name: Component or feature proposal
+description: Propose a new component, a new variant or a change to an API.
+labels: [proposal]
+body:
+  - type: markdown
+    attributes:
+      value: Please wait for a maintainer's reply before writing code. Agreeing on the API first saves everyone work.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What can't be built well with LIMIA today? A real screen or use case helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The proposal
+      description: The component or change, its props, and an example of its use.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: accessibility
+    attributes:
+      label: Accessibility
+      description: Keyboard interaction, screen reader announcements and focus management. Link the WAI-ARIA Authoring Practices pattern if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways to solve it, including composing existing components.
