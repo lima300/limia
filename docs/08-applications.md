@@ -4,6 +4,8 @@ Three applications show the system in its three registers: expressive (portfolio
 
 ## 8.1 Personal introduction page
 
+> **Replaced (2026-12-14):** `apps/site` is now the LIMIA product site, a landing page for the open-source design system, not a personal page ([ADR 0008](adr/0008-product-site.md)). This section is kept as the original plan.
+
 **Goal:** within five seconds, a recruiter or tech lead understands who Otávio is, what he builds and why he is different.
 
 ```

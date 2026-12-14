@@ -1,0 +1,64 @@
+---
+// Track progress: a casca bar with a polpa tip. It fills one step when the
+// lesson is complete and says so in a polite live region. Completion is kept
+// in localStorage, so it survives a reload; nothing leaves the browser.
+interface Props {
+  lessonId: string;
+  lesson: number;
+  total: number;
+  label: string;
+  text: string;
+  complete: string;
+  /** The event that marks the lesson complete (fired by the quiz). */
+  completeEvent: string;
+}
+
+const { lessonId, lesson, total, label, text, complete, completeEvent } = Astro.props;
+---
+<div class="progress" data-progress data-lesson={lessonId} data-event={completeEvent} data-total={total} data-lesson-number={lesson}>
+  <div class="progress__row">
+    <span class="progress__text" id={`${lessonId}-progress-label`}>{text}</span>
+  </div>
+  <div
+    class="progress__track"
+    role="progressbar"
+    aria-label={label}
+    aria-valuemin="0"
+    aria-valuemax={total}
+    aria-valuenow={lesson - 1}
+    aria-describedby={`${lessonId}-progress-label`}
+    style={`--progress: ${(lesson - 1) / total}`}
+  >
+    <span class="progress__fill"></span>
+  </div>
+  <p class="progress__status" role="status" data-progress-status data-message={complete}></p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-progress]")) {
+    const key = `limia-lesson-complete:${root.dataset["lesson"]}`;
+    const total = Number(root.dataset["total"]);
+    const number = Number(root.dataset["lessonNumber"]);
+    const track = root.querySelector<HTMLElement>("[role=progressbar]")!;
+    const status = root.querySelector<HTMLElement>("[data-progress-status]")!;
+
+    const show = (announce: boolean) => {
+      track.style.setProperty("--progress", String(number / total));
+      track.setAttribute("aria-valuenow", String(number));
+      root.dataset["complete"] = "";
+      if (announce) status.textContent = status.dataset["message"] ?? "";
+    };
+
+    try {
+      if (localStorage.getItem(key) === "1") show(false);
+    } catch {}
+
+    window.addEventListener(root.dataset["event"]!, () => {
+      if (root.dataset["complete"] !== undefined) return;
+      try {
+        localStorage.setItem(key, "1");
+      } catch {}
+      show(true);
+    });
+  }
+</script>

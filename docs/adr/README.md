@@ -8,8 +8,9 @@ Each file records one technical decision: the context, what was decided, the alt
 | [0002](0002-computed-tokens.md) | Colors computed in TypeScript; the rest of the tokens in W3C JSON | Accepted |
 | [0003](0003-css-layers.md) | CSS layers with the `limia.` prefix | Accepted |
 | [0004](0004-react-aria.md) | React Aria for complex components | Accepted |
-| [0005](0005-docs-site.md) | Astro for the documentation site | Proposed (Phase 4) |
-| [0006](0006-portfolio.md) | Portfolio in Astro, separate from the Playground | Proposed (Phase 4) |
+| [0005](0005-docs-site.md) | Astro for the documentation site | Accepted |
+| [0006](0006-portfolio.md) | Portfolio in Astro, separate from the Playground | Replaced by 0008 |
 | [0007](0007-ai-schema.md) | Zod for the AI layer schema | Proposed (Phase 5) |
+| [0008](0008-product-site.md) | A product site for LIMIA instead of a portfolio | Accepted |
 
 "Proposed" means the recommendation is recorded, but the final decision is left for the phase where it matters, with whatever is known by then.

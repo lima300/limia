@@ -1,0 +1,95 @@
+---
+import { Alert, Badge, Button, TextField } from "@limia/react";
+import { sampleThemes } from "@limia/tokens";
+import Docs from "../layouts/Docs.astro";
+
+const options = [
+  { value: "light", label: "LIMIA" },
+  { value: "dark", label: "LIMIA dark" },
+  ...sampleThemes.flatMap((t) => [
+    { value: t.name, label: t.name[0]!.toUpperCase() + t.name.slice(1) },
+    { value: `${t.name}-dark`, label: `${t.name[0]!.toUpperCase() + t.name.slice(1)} dark` },
+  ]),
+];
+
+const code = `import { createTheme } from "@limia/tokens";
+
+const acme = createTheme({
+  name: "acme",
+  brand: "#2A5FAB",
+  accent: "#F5A91F",   // optional
+  neutral: "cool",      // warm | cool | pure
+  radius: "round",      // sharp | default | round
+  density: "default",   // compact | default | comfortable
+  fonts: { sans: "Inter" },
+});
+
+acme.toCSS();        // CSS with [data-theme="acme"] and [data-theme="acme-dark"]
+acme.adjustments;    // colors that changed to pass contrast
+acme.report;         // every pair checked`;
+---
+<Docs
+  title="Themes"
+  eyebrow="Guides"
+  description="Make your own LIMIA theme from a few seeds with createTheme. Components adapt; contrast is checked."
+  lead="LIMIA is the default, but anyone can make a theme from a few seeds: a brand color, an accent, a neutral, the corners and the density. `createTheme` builds both modes from the same role recipe and checks every contrast pair. Status colors and focus stay locked, so a theme can't make errors or focus harder to see."
+>
+  <section class="doc-section" aria-labelledby="try">
+    <h2 id="try">Try a theme</h2>
+    <div class="theme-picker" role="group" aria-label="Preview theme">
+      {options.map((o, i) => (
+        <button type="button" data-preview-theme={o.value} aria-pressed={i === 0 ? "true" : "false"}>{o.label}</button>
+      ))}
+    </div>
+    <div class="theme-preview" data-theme="light" id="theme-preview">
+      <Alert tone="success" title="Theme applied">Every component reads the same roles, so they all change at once.</Alert>
+      <TextField label="Email" type="email" description="We only use it to send your certificate." />
+      <div class="theme-preview__row">
+        <Button variant="primary">Save changes</Button>
+        <Button variant="secondary">Preview</Button>
+        <Badge tone="brand">New</Badge>
+        <Badge tone="danger">Locked: danger</Badge>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-section" aria-labelledby="make">
+    <h2 id="make">Make one</h2>
+    <pre class="code"><code>{code}</code></pre>
+    <div class="prose">
+      <p>
+        When a seed would break a contrast pair, <code>createTheme</code> moves that role to the nearest step that passes and
+        tells you what it changed. With <code>{"{ strict: true }"}</code>, which LIMIA itself uses, it throws <code>ThemeContrastError</code> instead.
+      </p>
+    </div>
+  </section>
+
+  <section class="doc-section" aria-labelledby="checked">
+    <h2 id="checked">The sample themes</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Theme</th><th scope="col">Checks passed</th><th scope="col">Adjustments by createTheme</th></tr></thead>
+        <tbody>
+          {sampleThemes.map((t) => (
+            <tr>
+              <td>{t.name}</td>
+              <td class="num">{t.report.filter((r) => r.pass).length} of {t.report.length}</td>
+              <td class="num">{t.adjustments.length}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Docs>
+
+<script>
+  const preview = document.getElementById("theme-preview")!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-preview-theme]");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      preview.dataset["theme"] = button.dataset["previewTheme"]!;
+      for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+    });
+  }
+</script>

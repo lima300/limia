@@ -1,0 +1,65 @@
+---
+import tokens from "@limia/tokens/json";
+import Docs from "../../layouts/Docs.astro";
+
+const flat = tokens as Record<string, string>;
+const space = ["1", "2", "3", "4", "5", "6", "8", "10", "12", "16", "20", "24", "32"].map((step) => ({
+  step,
+  value: flat[`lm-space-${step}`] ?? "",
+}));
+const radii = ["sm", "md", "lg", "xl", "full", "arch"];
+const elevations = ["1", "2", "3"];
+const durations = ["instant", "fast", "base", "slow", "expressive"].map((d) => ({ name: d, value: flat[`lm-duration-${d}`] ?? "" }));
+---
+<Docs
+  title="Space and shape"
+  eyebrow="Foundations"
+  description="LIMIA's spacing scale, corner radii, elevation and motion durations."
+  lead="A 4px base for space, a few radii with one expressive shape (the arch), three levels of elevation and five durations. Components read only these values; stylelint rejects anything else."
+>
+  <section class="doc-section" aria-labelledby="space">
+    <h2 id="space">Space</h2>
+    <ul class="scale">
+      {space.map((s) => (
+        <li>
+          <code>--lm-space-{s.step}</code>
+          <span class="num">{s.value}</span>
+          <span class="scale__bar" style={`inline-size:var(--lm-space-${s.step})`} aria-hidden="true" />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="doc-section" aria-labelledby="radius">
+    <h2 id="radius">Radius</h2>
+    <p class="prose">Welcoming, not bubbly. The arch is reserved for the expressive layer: portraits and featured media.</p>
+    <ul class="shape-row">
+      {radii.map((r) => (
+        <li><span class="shape" style={`border-radius:var(--lm-radius-${r})`} aria-hidden="true" /><code>{r}</code></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="doc-section" aria-labelledby="elevation">
+    <h2 id="elevation">Elevation</h2>
+    <p class="prose">Hierarchy comes first from type and space. Elevation is for things that float: menus, popovers, dialogs.</p>
+    <ul class="shape-row">
+      {elevations.map((e) => (
+        <li><span class="shape" style={`border-radius:var(--lm-radius-lg);box-shadow:var(--lm-elevation-${e})`} aria-hidden="true" /><code>elevation-{e}</code></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="doc-section" aria-labelledby="motion">
+    <h2 id="motion">Motion</h2>
+    <p class="prose">With reduced motion turned on, nothing moves: the travel distance drops to zero and the fast and expressive durations to 0ms. Short fades of 120ms stay, so a change of state is still noticeable.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Token</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          {durations.map((d) => <tr><td><code>--lm-duration-{d.name}</code></td><td class="num">{d.value}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Docs>

@@ -1,0 +1,68 @@
+---
+import "@limia/fonts";
+import "@limia/tokens/css";
+import "@limia/react/styles.css";
+import "../styles/site.css";
+
+interface Alternate {
+  lang: string;
+  href: string;
+}
+
+/** Schema.org data for search engines, as one JSON-LD object or a list. */
+type JsonLd = Record<string, unknown> | Record<string, unknown>[];
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: string;
+  /** The same page in other languages, for hreflang. */
+  alternates?: Alternate[];
+  /** Open Graph locale, like en_US. */
+  ogLocale?: string;
+  jsonLd?: JsonLd;
+  skipLabel?: string;
+}
+
+const { title, description, lang = "en", alternates = [], ogLocale = "en_US", jsonLd, skipLabel = "Skip to content" } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
+// The English page is the default for every other language.
+const xDefault = alternates.find((alt) => alt.lang === "en");
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {Astro.site && alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={new URL(alt.href, Astro.site)} />)}
+    {Astro.site && xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault.href, Astro.site)} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LIMIA" />
+    <meta property="og:locale" content={ogLocale} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <meta name="color-scheme" content="light dark" />
+    <!-- Applies a saved theme before the first paint, so the page never flashes. -->
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem("limia-theme");
+        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{skipLabel}</a>
+    <slot name="header" />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

@@ -1,0 +1,45 @@
+---
+import { Card } from "@limia/react";
+import Docs from "../layouts/Docs.astro";
+import { components } from "../lib/components";
+
+const start = [
+  { href: "/getting-started/", title: "Getting started", text: "Install, load the CSS, render a component." },
+  { href: "/foundations/color/", title: "Color", text: "Ramps, semantic roles and every contrast pair." },
+  { href: "/foundations/typography/", title: "Typography", text: "Three typefaces and the type scale." },
+  { href: "/foundations/space-and-shape/", title: "Space and shape", text: "Spacing, radius, elevation and motion." },
+  { href: "/themes/", title: "Themes", text: "Your own theme from a few seeds, with contrast checked." },
+  { href: "/accessibility/", title: "Accessibility", text: "What is tested, and how each component behaves." },
+];
+
+const principles = [
+  { title: "Accessible by default", text: "The easy path is the accessible one. Native elements first, React Aria for the hard cases, axe on every example in five themes." },
+  { title: "Tokens, never values", text: "Components read semantic roles. stylelint rejects raw colors and sizes, so a theme changes everything at once." },
+  { title: "Light on the page", text: "CSS with cascade layers, no runtime. Examples on this site load JavaScript only when they need state." },
+];
+---
+<Docs
+  title="LIMIA design system"
+  eyebrow="Overview"
+  description="LIMIA: an accessible, themeable design system for React. Tokens, components and the checks that keep them honest."
+  lead={`Tokens, ${components.length} component pages and the checks that keep them honest. Built to make well-made, accessible interfaces the easy default.`}
+>
+  <section class="doc-section" aria-labelledby="principles">
+    <h2 id="principles">Principles</h2>
+    <ul class="card-grid">
+      {principles.map((p) => <li><Card title={p.title} headingLevel={3} description={p.text} /></li>)}
+    </ul>
+  </section>
+
+  <section class="doc-section" aria-labelledby="start">
+    <h2 id="start">Where to start</h2>
+    <ul class="card-grid">
+      {start.map((s) => <li><Card variant="interactive" href={s.href} title={s.title} headingLevel={3} description={s.text} /></li>)}
+    </ul>
+  </section>
+
+  <section class="doc-section" aria-labelledby="components">
+    <h2 id="components">Components</h2>
+    <p class="prose">Every component page shows its examples, its specification and how it works with a keyboard and a screen reader. <a href="/components/">See all components</a>.</p>
+  </section>
+</Docs>

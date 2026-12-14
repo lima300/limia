@@ -1,0 +1,21 @@
+{
+  "name": "@limia/apps-e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "lighthouse": "node lighthouse.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@limia/docs": "workspace:*",
+    "@limia/site": "workspace:*",
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.8",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.8.0",
+    "vite": "8.4.2"
+  }
+}

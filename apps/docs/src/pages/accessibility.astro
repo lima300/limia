@@ -1,0 +1,40 @@
+---
+import a11yMd from "../../../../packages/react/ACCESSIBILITY.md?raw";
+import Docs from "../layouts/Docs.astro";
+import { components } from "../lib/components";
+import { chapter } from "../lib/markdown";
+
+const checks = chapter(a11yMd, "What runs on every change", "packages/react/");
+const shared = chapter(a11yMd, "Shared behavior", "packages/react/");
+const manual = chapter(a11yMd, "Manual test log", "packages/react/");
+---
+<Docs
+  title="Accessibility"
+  eyebrow="Guides"
+  description="What LIMIA checks on every change, the behavior every component shares, and the manual screen reader test log."
+  lead="LIMIA aims at WCAG 2.2 level AA. Automated checks run on every change, but they find only part of the problems, so each component also gets a manual test with screen readers. Each component page has its own keyboard and screen reader section."
+>
+  <section class="doc-section" aria-labelledby="checks">
+    <h2 id="checks">What runs on every change</h2>
+    <div class="prose" set:html={checks} />
+  </section>
+
+  <section class="doc-section" aria-labelledby="shared">
+    <h2 id="shared">Shared behavior</h2>
+    <div class="prose" set:html={shared} />
+  </section>
+
+  <section class="doc-section" aria-labelledby="per-component">
+    <h2 id="per-component">Per component</h2>
+    <ul class="prose">
+      {components.filter((c) => c.a11yHtml).map((c) => (
+        <li><a href={`/components/${c.slug}/#accessibility`}>{c.name}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="doc-section" aria-labelledby="manual">
+    <h2 id="manual">Manual test log</h2>
+    <div class="prose" set:html={manual} />
+  </section>
+</Docs>

@@ -1,0 +1,236 @@
+/* Lesson pages: the reading register. body-lg, a 66-character column,
+   generous line height. Tokens only. */
+@layer site {
+  .lesson-bar {
+    padding-block: var(--lm-space-4);
+    border-block-end: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
+  }
+
+  .lesson-bar__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--lm-space-3) var(--lm-space-4);
+    align-items: center;
+  }
+
+  /* ---------- Progress ---------- */
+
+  .progress {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-2);
+  }
+
+  .progress__text {
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-body-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress__track {
+    position: relative;
+    block-size: var(--lm-space-2);
+    overflow: hidden;
+    border-radius: var(--lm-radius-full);
+    background: var(--lm-color-progress-track);
+  }
+
+  .progress__fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: calc(var(--progress, 0) * 100%);
+    min-inline-size: var(--lm-space-2);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--lm-color-progress-fill) calc(100% - var(--lm-space-2)), var(--lm-color-progress-tip) 0);
+    transition: inline-size var(--lm-duration-expressive) var(--lm-ease-emphasis);
+  }
+
+  .progress__status {
+    margin: 0;
+    font-weight: var(--lm-font-weight-semibold);
+  }
+
+  .progress__status:empty {
+    display: none;
+  }
+
+  /* ---------- Article ---------- */
+
+  .lesson {
+    padding-block: var(--lm-space-12) var(--lm-space-16);
+  }
+
+  .lesson__header {
+    margin-block-end: var(--lm-space-10);
+  }
+
+  .lesson__title {
+    margin: 0;
+    font-family: var(--lm-font-family-display);
+    font-size: var(--lm-typography-display-md-font-size);
+    font-weight: var(--lm-typography-display-md-font-weight);
+    line-height: var(--lm-typography-display-md-line-height);
+    letter-spacing: var(--lm-typography-display-md-letter-spacing);
+    font-variation-settings: var(--lm-typography-display-md-font-variation-settings);
+    text-wrap: balance;
+  }
+
+  .lesson__title span {
+    display: block;
+  }
+
+  .lesson__meta {
+    margin: var(--lm-space-3) 0 0;
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-caption-font-size);
+    letter-spacing: var(--lm-typography-caption-letter-spacing);
+  }
+
+  .prose {
+    max-inline-size: 66ch;
+    font-size: var(--lm-typography-body-lg-font-size);
+    line-height: 1.65;
+  }
+
+  .prose > * + * {
+    margin-block-start: var(--lm-space-5);
+  }
+
+  .prose > :is(h2, h3) {
+    margin-block-start: var(--lm-space-12);
+  }
+
+  .prose p,
+  .prose ul,
+  .prose ol,
+  .prose figure,
+  .prose h2,
+  .prose h3 {
+    margin-block-end: 0;
+  }
+
+  .prose h2 {
+    font-size: var(--lm-typography-heading-lg-font-size);
+    font-weight: var(--lm-typography-heading-lg-font-weight);
+    line-height: var(--lm-typography-heading-lg-line-height);
+    letter-spacing: var(--lm-typography-heading-lg-letter-spacing);
+  }
+
+  .prose h3 {
+    font-size: var(--lm-typography-heading-md-font-size);
+    font-weight: var(--lm-typography-heading-md-font-weight);
+    line-height: var(--lm-typography-heading-md-line-height);
+  }
+
+  .prose li + li {
+    margin-block-start: var(--lm-space-2);
+  }
+
+  .prose code {
+    padding: 0 var(--lm-space-1);
+    border-radius: var(--lm-radius-sm);
+    background: var(--lm-color-surface-sunken);
+    font-family: var(--lm-font-family-mono);
+    font-size: 0.9em;
+  }
+
+  .prose .code code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+
+  /* The "corte" illustration: 1.5px strokes, polpa on the focused step. */
+  .illustration {
+    margin-inline: 0;
+  }
+
+  .illustration svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    color: var(--lm-color-text-primary);
+  }
+
+  .illustration figcaption {
+    margin-block-start: var(--lm-space-3);
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-body-sm-font-size);
+    line-height: var(--lm-typography-body-sm-line-height);
+  }
+
+  /* ---------- Quiz ---------- */
+
+  .quiz {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-5);
+    padding: var(--lm-space-6);
+    border: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
+    border-radius: var(--lm-radius-lg);
+    background: var(--lm-color-surface-default);
+    font-size: var(--lm-typography-body-md-font-size);
+    line-height: var(--lm-typography-body-md-line-height);
+  }
+
+  .quiz__eyebrow {
+    margin: 0;
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-caption-font-size);
+    font-weight: var(--lm-font-weight-semibold);
+    letter-spacing: var(--lm-typography-caption-letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .quiz [aria-live]:empty {
+    display: none;
+  }
+
+  /* ---------- Previous / next ---------- */
+
+  .lesson-nav {
+    padding-block: var(--lm-space-5);
+    border-block-start: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
+    background: var(--lm-color-bg-page);
+  }
+
+  .lesson-nav__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lm-space-3) var(--lm-space-6);
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lesson-nav__link {
+    color: var(--lm-color-text-link);
+    font-weight: var(--lm-font-weight-semibold);
+    text-decoration-color: var(--lm-color-link-underline);
+    text-underline-offset: 0.2em;
+  }
+
+  .lesson-nav__soon {
+    color: var(--lm-color-text-secondary);
+  }
+
+  /* On phones the lesson navigation stays at the bottom of the screen. */
+  @media (width < 40rem) {
+    /* Keeps the focused element clear of the sticky bar (WCAG 2.4.11). */
+    :root:has(.lesson-nav) {
+      scroll-padding-block-end: var(--lm-space-20);
+    }
+
+    .lesson-nav {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: 1;
+      padding-block: var(--lm-space-3);
+    }
+
+    .lesson-bar__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+}

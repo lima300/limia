@@ -1,0 +1,10 @@
+---
+import LessonLayout from "../../../lessons/LessonLayout.astro";
+import Body from "../../../lessons/visible-focus/Body.pt.astro";
+import { paths, strings } from "../../../lessons/visible-focus/strings";
+
+const event = "limia:lesson-complete:visible-focus";
+---
+<LessonLayout lessonId="visible-focus" lesson={1} locale="pt" strings={strings.pt} hrefs={paths} completeEvent={event}>
+  <Body completeEvent={event} />
+</LessonLayout>

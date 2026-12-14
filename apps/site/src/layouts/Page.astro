@@ -1,0 +1,56 @@
+---
+// A page of the site in one language: the base document, the header with the
+// language switch, and the footer. Pages pass their path in each language.
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { AUTHOR_URL, chrome, docs, GITHUB_URL, LICENSE_URL, languages, type Locale, paths } from "../content/site";
+import Base from "./Base.astro";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** This page in each language. */
+  hrefs: Record<Locale, string>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { locale, title, description, hrefs, jsonLd } = Astro.props;
+const t = chrome[locale];
+const locales = Object.keys(hrefs) as Locale[];
+---
+<Base
+  title={title}
+  description={description}
+  lang={languages[locale].lang}
+  ogLocale={languages[locale].ogLocale}
+  alternates={locales.map((l) => ({ lang: languages[l].lang, href: hrefs[l] }))}
+  jsonLd={jsonLd}
+  skipLabel={t.skip}
+>
+  <Header
+    slot="header"
+    homeHref={paths.home[locale]}
+    nav={[...t.nav, { href: docs("/"), label: t.docsLabel }]}
+    cta={{ href: docs("/getting-started/"), label: t.cta }}
+    languages={locales.map((l) => ({ ...languages[l], href: hrefs[l], current: l === locale }))}
+    navLabel={t.navLabel}
+    languageLabel={t.languageLabel}
+    themeLabel={t.themeLabel}
+    homeLabel={t.homeLabel}
+  />
+  <slot />
+  <Footer
+    slot="footer"
+    note={t.footerNote}
+    navLabel={t.footerNavLabel}
+    links={[
+      { href: docs("/"), label: t.footerLinks.docs },
+      { href: GITHUB_URL, label: t.footerLinks.github },
+      { href: paths.learn[locale], label: t.footerLinks.learn },
+      { href: LICENSE_URL, label: t.footerLinks.license },
+    ]}
+    credit={t.credit}
+    author={{ name: "Otávio Lima", href: AUTHOR_URL }}
+  />
+</Base>

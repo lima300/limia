@@ -1,0 +1,78 @@
+---
+import "@limia/fonts";
+import "@limia/tokens/css";
+import "@limia/tokens/css/sample-themes";
+import "../../../../packages/react/src/styles/base.css";
+import "../styles/docs.css";
+import Rodela from "../components/Rodela.astro";
+import SideNav from "../components/SideNav.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import { inlineMarkdown } from "../lib/markdown";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Short line under the title. */
+  lead?: string;
+  eyebrow?: string;
+  /** Wraps the body in the reading column. MDX pages set it in their frontmatter. */
+  prose?: boolean;
+}
+
+// MDX pages pass their values as `frontmatter`.
+const props = (Astro.props as Props & { frontmatter?: Props }).frontmatter ?? Astro.props;
+const { title, description, lead, eyebrow, prose = false } = props;
+const pageTitle = Astro.url.pathname === "/" ? "LIMIA design system" : `${title} · LIMIA design system`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem("limia-theme");
+        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="docs-header">
+      <a class="logo" href="/">
+        <Rodela size={28} />
+        <span class="logo__word">limia</span>
+        <span class="logo__tag">docs</span><span class="visually-hidden">, home</span>
+      </a>
+      <div class="docs-header__actions">
+        <a class="docs-header__link" href="https://github.com/lima300/limia">GitHub</a>
+        <ThemeToggle label="Dark theme" />
+      </div>
+    </header>
+    <div class="docs-shell">
+      <aside class="docs-aside">
+        <SideNav label="Documentation" />
+      </aside>
+      <details class="docs-menu">
+        <summary>Menu</summary>
+        <SideNav label="Documentation menu" />
+      </details>
+      <main id="main" class="docs-main" tabindex="-1">
+        <header class="page-header">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          <h1 class="page-title">{title}</h1>
+          {lead && <p class="page-lead" set:html={inlineMarkdown(lead)} />}
+        </header>
+        {prose ? <div class="prose"><slot /></div> : <div class="page-body"><slot /></div>}
+      </main>
+    </div>
+  </body>
+</html>

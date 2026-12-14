@@ -1,0 +1,71 @@
+---
+import Rodela from "./Rodela.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { ButtonLink } from "@limia/react";
+
+interface NavItem {
+  href: string;
+  label: string;
+}
+
+interface Language {
+  lang: string;
+  short: string;
+  name: string;
+  href: string;
+  current: boolean;
+}
+
+interface Props {
+  homeHref: string;
+  nav: NavItem[];
+  cta?: NavItem;
+  /** This page in each language. */
+  languages?: Language[];
+  navLabel?: string;
+  languageLabel?: string;
+  themeLabel?: string;
+  homeLabel?: string;
+}
+
+const {
+  homeHref,
+  nav,
+  cta,
+  languages = [],
+  navLabel = "Main",
+  languageLabel = "Language",
+  themeLabel = "Dark theme",
+  homeLabel = "home",
+} = Astro.props;
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href={homeHref}>
+      <Rodela size={28} />
+      <span class="logo__word">limia</span><span class="visually-hidden">, {homeLabel}</span>
+    </a>
+    <nav aria-label={navLabel} class="site-nav">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      {languages.length > 1 && (
+        <nav aria-label={languageLabel} class="language text-nav">
+          <ul>
+            {languages.map((l) => (
+              <li>
+                <a href={l.href} hreflang={l.lang} lang={l.lang} aria-current={l.current ? "page" : undefined}>
+                  <abbr title={l.name}>{l.short}</abbr>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <ThemeToggle label={themeLabel} />
+      {cta && <ButtonLink href={cta.href} variant="primary" size="sm">{cta.label}</ButtonLink>}
+    </div>
+  </div>
+</header>

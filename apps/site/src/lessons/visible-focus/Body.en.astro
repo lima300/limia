@@ -1,0 +1,76 @@
+---
+import { Alert } from "@limia/react";
+import { Quiz } from "./Quiz";
+import { quiz } from "./strings";
+import TabPath from "./TabPath.astro";
+
+interface Props {
+  completeEvent: string;
+}
+const { completeEvent } = Astro.props;
+---
+<p>
+  Not everyone moves through a page with a mouse. People who use a keyboard, a switch device or voice control go from one
+  element to the next, in order. The focus indicator is their cursor: it shows where they are and what Enter will do. Take
+  it away, and they are navigating blind.
+</p>
+
+<TabPath
+  labels={{ link: "Home", search: "Search lessons", button: "Sign in", card: "Lesson card" }}
+  caption="Pressing Tab moves focus in order: the Home link, the search field, the Sign in button, then the lesson card. Focus is on step 3, the button, shown by a lime ring with a soft halo around it."
+/>
+
+<h2>Who relies on focus</h2>
+<ul>
+  <li>People with motor disabilities, who use a keyboard, a switch or a head pointer instead of a mouse.</li>
+  <li>People using screen magnification, who only see a small part of the screen and need to find where they are.</li>
+  <li>Power users, who fill in a form faster with Tab than with a trackpad.</li>
+  <li>Anyone whose trackpad just stopped working.</li>
+</ul>
+
+<h2>Why it disappears</h2>
+<p>
+  Browsers draw a focus ring by default. It goes away for ordinary reasons: someone adds <code>outline: none</code> because the
+  ring "looks ugly" after a click; a custom control is built from a <code>div</code> that can't receive focus at all; the ring
+  has too little contrast against the brand color; or a sticky header covers the element that has focus.
+</p>
+
+<h2>Three rules</h2>
+
+<h3>1. Never remove it without a replacement</h3>
+<p>
+  Use <code>:focus-visible</code> instead of <code>:focus</code>. The browser shows it when focus comes from the keyboard, and
+  usually not after a mouse click, so the ring appears exactly when someone needs it. Removing focus styles with nothing in
+  their place fails WCAG 2.4.7, Focus Visible (level AA).
+</p>
+
+<h3>2. Make it contrast with what is around it</h3>
+<p>
+  The ring is a visual element, so it needs a contrast of at least 3:1 against the colors next to it (WCAG 1.4.11, Non-text
+  Contrast). A single color can work on a white page and vanish on a dark button. A two-tone ring, an outline plus a halo,
+  stays visible on both.
+</p>
+
+<h3>3. Keep it in view</h3>
+<p>
+  A sticky header, a cookie banner or a chat button must not hide the element that has focus (WCAG 2.4.11, Focus Not Obscured,
+  new in WCAG 2.2). <code>scroll-padding</code> tells the browser to leave room for them when it scrolls focus into view.
+</p>
+
+<Alert tone="info" title="In practice">
+  Press Tab a few times on this page. The ring you see is LIMIA's: a 2px outline in the focus color, offset from the element,
+  plus a soft halo, so it stays visible on light and dark surfaces.
+</Alert>
+
+<pre class="code"><code>{`:focus-visible {
+  outline: 2px solid var(--lm-color-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--lm-color-focus-halo);
+}
+
+/* Leave room for a sticky header when focus scrolls into view. */
+html {
+  scroll-padding-block-start: 5rem;
+}`}</code></pre>
+
+<Quiz client:visible strings={quiz.en} locale="en-US" completeEvent={completeEvent} />
