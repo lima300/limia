@@ -126,6 +126,11 @@
     opacity: 0;
   }
 
+  /* ButtonLink: an <a> with the Button look. */
+  .link {
+    text-decoration: none;
+  }
+
   .full { inline-size: 100%; }
 
   @media (width < 40rem) {

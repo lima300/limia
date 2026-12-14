@@ -4,7 +4,7 @@
 
 Identidade visual e design system da **LIMIA**, a marca autoral de Otávio Lima, desenvolvedor frontend brasileiro.
 
-> **Status:** Fases 2 (tokens) e 3 (componentes P0) implementadas; falta o teste manual com leitores de tela. Identidade ainda **proposta a validar**. Nada aqui foi testado com pessoas ainda. Contrastes de cor foram calculados por script, o que não é uma declaração de conformidade.
+> **Status:** Fases 2 (tokens), 3 (componentes P0) e 4 (site de documentação, site do produto e primeira aula) implementadas; faltam o teste manual com leitores de tela e a publicação. Identidade ainda **proposta a validar**. Nada aqui foi testado com pessoas ainda. Contrastes de cor foram calculados por script, o que não é uma declaração de conformidade.
 
 **Essência:** cuidar bem, crescer junto. **Promessa:** bem-feito, para todo mundo.
 
@@ -23,7 +23,7 @@ A documentação, o código e os comentários estão em inglês; só este README
 | 5 | [Fundamentos visuais](docs/05-foundations.md) | Cores, tipografia, layout, densidade, formas, iconografia, movimento |
 | 6 | [Arquitetura de tokens](docs/06-tokens.md) | Três níveis, nomes, JSON W3C, CSS, temas personalizados, Figma |
 | 7 | [Componentes](docs/07-components.md) | Inventário priorizado e especificações essenciais |
-| 8 | [Aplicações demonstrativas](docs/08-applications.md) | Portfólio, playground de IA, experiência educacional |
+| 8 | [Aplicações demonstrativas](docs/08-applications.md) | Site do produto, playground de IA, experiência educacional |
 | 9 | [Plano de implementação](docs/09-implementation-plan.md) | Fases, dependências, critérios de conclusão |
 | 10 | [Checklist de validação](docs/10-checklist.md) | Visual, funcional e acessibilidade |
 | 11 | [Auditoria de aderência](docs/11-audit.md) | Cada requisito da história, onde foi atendido, lacunas |
@@ -34,7 +34,7 @@ A documentação, o código e os comentários estão em inglês; só este README
 
 ## Desenvolvimento
 
-Requer Node 22.18 ou mais novo e pnpm (`corepack enable`).
+Requer Node 22.23.4 ou mais novo (o Astro 7 exige) e pnpm (`corepack enable`).
 
 ```bash
 pnpm install
@@ -49,6 +49,15 @@ pnpm check
 | [`@limia/fonts`](packages/fonts) | Fraunces e Atkinson Hyperlegible hospedadas, com fallbacks de métricas ajustadas |
 | [`@limia/stylelint-config`](packages/stylelint-config) | Regras que obrigam os componentes a usar só tokens semânticos |
 | [`@limia/react`](packages/react) | Componentes P0 em React, com Storybook, testes no Chrome e axe em todos os temas |
+
+Aplicações:
+
+| App | O que tem | Rodar |
+|---|---|---|
+| [`apps/site`](apps/site) | O site da LIMIA: landing page que explica o sistema, e as aulas ("Foco visível" primeiro), em inglês e português | `pnpm dev:site` |
+| [`apps/docs`](apps/docs) | Site de documentação: fundamentos, temas, acessibilidade e uma página por componente, gerada a partir das stories | `pnpm dev:docs` |
+
+Testes das aplicações (axe em claro e escuro, reflow, teclado, quiz): `pnpm test:e2e:apps`. Lighthouse em todas as páginas: `pnpm lighthouse`.
 
 Storybook: `pnpm dev` (ou `pnpm storybook`), na porta 6006. Testes de ponta a ponta (axe, visual, reflow, texto 30% maior): `pnpm test:e2e`. Os testes usam o Google Chrome instalado.
 

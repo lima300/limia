@@ -1,0 +1,27 @@
+{
+  "name": "@limia/docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.10",
+    "@limia/fonts": "workspace:*",
+    "@limia/react": "workspace:*",
+    "@limia/tokens": "workspace:*",
+    "astro": "7.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@astrojs/mdx": "8.2.0",
+    "marked": "18.4.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
+  }
+}

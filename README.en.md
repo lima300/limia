@@ -4,7 +4,7 @@
 
 Visual identity and design system of **LIMIA**, the personal brand of Otávio Lima, a Brazilian frontend developer.
 
-> **Status:** Phases 2 (tokens) and 3 (P0 components) are implemented; manual screen reader testing is still to do. The identity is still a **proposal to validate**. Nothing here has been tested with people yet. Color contrast was calculated by script, which is not a conformance claim.
+> **Status:** Phases 2 (tokens), 3 (P0 components) and 4 (docs site, product site and first lesson) are implemented; still to do: manual screen reader testing and deployment. The identity is still a **proposal to validate**. Nothing here has been tested with people yet. Color contrast was calculated by script, which is not a conformance claim.
 
 **Essence:** "Cuidar bem, crescer junto" (take good care, grow together). **Promise:** "Bem-feito, para todo mundo" (well made, for everyone).
 
@@ -23,7 +23,7 @@ Documentation, code and comments are in English; only the README also has a Port
 | 5 | [Visual foundations](docs/05-foundations.md) | Color, typography, layout, density, shapes, iconography, motion |
 | 6 | [Token architecture](docs/06-tokens.md) | Three levels, naming, W3C JSON, CSS, custom themes, Figma |
 | 7 | [Components](docs/07-components.md) | Prioritized inventory and core specs |
-| 8 | [Demo applications](docs/08-applications.md) | Portfolio, AI playground, learning experience |
+| 8 | [Demo applications](docs/08-applications.md) | Product site, AI playground, learning experience |
 | 9 | [Implementation plan](docs/09-implementation-plan.md) | Phases, dependencies, completion criteria |
 | 10 | [Validation checklist](docs/10-checklist.md) | Visual, functional and accessibility |
 | 11 | [Adherence audit](docs/11-audit.md) | Each requirement from the brief, where it is met, gaps |
@@ -34,7 +34,7 @@ Documentation, code and comments are in English; only the README also has a Port
 
 ## Development
 
-Requires Node 22.18 or newer and pnpm (`corepack enable`).
+Requires Node 22.23.4 or newer (Astro 7 needs it) and pnpm (`corepack enable`).
 
 ```bash
 pnpm install
@@ -49,6 +49,15 @@ pnpm check
 | [`@limia/fonts`](packages/fonts) | Self-hosted Fraunces and Atkinson Hyperlegible, with metric-adjusted fallbacks |
 | [`@limia/stylelint-config`](packages/stylelint-config) | Rules that make components use semantic tokens only |
 | [`@limia/react`](packages/react) | P0 React components, with Storybook, tests in Chrome and axe in every theme |
+
+Apps:
+
+| App | What it has | Run |
+|---|---|---|
+| [`apps/site`](apps/site) | The LIMIA site: landing page that explains the system, and the lessons ("Visible focus" first), in English and Portuguese | `pnpm dev:site` |
+| [`apps/docs`](apps/docs) | Documentation site: foundations, themes, accessibility and one page per component, generated from the stories | `pnpm dev:docs` |
+
+App checks (axe in light and dark, reflow, keyboard, quiz): `pnpm test:e2e:apps`. Lighthouse on every page: `pnpm lighthouse`.
 
 Storybook: `pnpm dev` (or `pnpm storybook`), on port 6006. End-to-end checks (axe, visual, reflow, 30% longer text): `pnpm test:e2e`. Tests use the installed Google Chrome.
 

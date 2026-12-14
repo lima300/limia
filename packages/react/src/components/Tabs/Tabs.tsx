@@ -1,4 +1,4 @@
-import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
+import { Children, type CSSProperties, isValidElement, type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { type AriaTabListProps, type AriaTabPanelProps, mergeProps, useFocusRing, useTab, useTabList, useTabPanel } from "react-aria";
 import { Item, type Node, type TabListState, useTabListState } from "react-stately";
 import { cx } from "../../internal/cx";
@@ -16,7 +16,10 @@ export interface TabsProps<T> extends AriaTabListProps<T> {
  * <Tabs aria-label="Lesson"><TabItem key="lesson" title="Lesson">…</TabItem></Tabs>
  */
 export function Tabs<T extends object>({ className, ...props }: TabsProps<T>) {
-  const state = useTabListState(props);
+  // React Stately picks the first tab in an effect, after mounting. Picking it
+  // here too means the server renders a selected tab and its panel.
+  const firstKey = props.selectedKey == null && props.defaultSelectedKey == null ? firstEnabledKey(props.children, props.disabledKeys) : undefined;
+  const state = useTabListState(firstKey === undefined ? props : { ...props, defaultSelectedKey: firstKey });
   const listRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const { tabListProps } = useTabList(props, state, listRef);
@@ -96,3 +99,14 @@ function TabPanel<T>({ state, ...props }: AriaTabPanelProps & { state: TabListSt
 
 /** One tab and its panel. `title` is the tab label; children are the panel. */
 export const TabItem = Item;
+
+/** The key of the first static TabItem that isn't disabled. */
+function firstEnabledKey(children: unknown, disabledKeys: Iterable<unknown> | undefined): string | undefined {
+  if (typeof children === "function") return undefined;
+  const disabled = new Set(disabledKeys ?? []);
+  let found: string | undefined;
+  Children.forEach(children as ReactNode, (child) => {
+    if (found === undefined && isValidElement(child) && child.key != null && !disabled.has(child.key)) found = child.key;
+  });
+  return found;
+}

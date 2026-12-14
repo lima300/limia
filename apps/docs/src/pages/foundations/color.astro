@@ -1,0 +1,105 @@
+---
+import { limiaTheme, ROLES, ROLE_NAMES, STEPS } from "@limia/tokens";
+import tokens from "@limia/tokens/json";
+import Docs from "../../layouts/Docs.astro";
+
+const RAMPS = [
+  { key: "casca", name: "Casca", use: "Brand: deep green, the peel of the lime." },
+  { key: "lime", name: "Lime (polpa)", use: "Accent: the pulp. At most 10% of a screen, one expressive moment." },
+  { key: "lioz", name: "Lioz", use: "Neutrals: surfaces, secondary text and borders. A warm stone, without turning yellow." },
+  { key: "atlantico", name: "Atlântico", use: "Expressive secondary: illustrations, charts and editorial highlights. Deep, and used rarely." },
+  { key: "success", name: "Success", use: "Feedback. Locked in every theme." },
+  { key: "warning", name: "Warning", use: "Feedback. Locked in every theme." },
+  { key: "danger", name: "Danger", use: "Feedback and destructive actions. Locked." },
+  { key: "info", name: "Info", use: "Feedback. Locked in every theme." },
+];
+
+const flat = tokens as Record<string, string>;
+const ramps = RAMPS.map((ramp) => ({
+  ...ramp,
+  steps: STEPS.map((step) => {
+    const hex = flat[`lm-color-${ramp.key}-${step}`] ?? "#000000";
+    return { step, hex };
+  }),
+}));
+
+const roles = ROLE_NAMES.map((role) => ({
+  role,
+  cssVar: `--lm-color-${role.replaceAll(".", "-")}`,
+  light: ROLES[role].light,
+  dark: ROLES[role].dark,
+}));
+
+const pairs = limiaTheme.report;
+const passed = pairs.filter((p) => p.pass).length;
+---
+<Docs
+  title="Color"
+  eyebrow="Foundations"
+  description="LIMIA's color ramps, the semantic roles components use, and the contrast of every pair in light and dark."
+  lead="Components never read a ramp directly. They read semantic roles, like `text.primary` or `action.primary.bg`, and each role points to a ramp step in light and in dark. That is what lets a theme change every color without touching a component."
+>
+  <section class="doc-section" aria-labelledby="ramps">
+    <h2 id="ramps">Ramps</h2>
+    {ramps.map((ramp) => (
+      <div class="story">
+        <h3>{ramp.name}</h3>
+        <p class="prose">{ramp.use}</p>
+        <ul class="ramp" aria-label={`${ramp.name} ramp`}>
+          {ramp.steps.map((s) => (
+            <li>
+              <span class="ramp__chip" style={`background:${s.hex}`} aria-hidden="true" />
+              <span>{s.step}</span>
+              <span class="ramp__hex">{s.hex}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="doc-section" aria-labelledby="roles">
+    <h2 id="roles">Semantic roles</h2>
+    <p class="prose">The swatch shows the role in the current theme. Switch to dark in the header to see it change.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Swatch</th><th scope="col">Role</th><th scope="col">CSS variable</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+        <tbody>
+          {roles.map((r) => (
+            <tr>
+              <td><span class="swatch" style={`background:var(${r.cssVar})`} /></td>
+              <td><code>{r.role}</code></td>
+              <td><code>{r.cssVar}</code></td>
+              <td>{r.light}</td>
+              <td>{r.dark}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="doc-section" aria-labelledby="contrast">
+    <h2 id="contrast">Contrast</h2>
+    <p class="prose">
+      Every pair a component uses is checked in light and dark, and the build fails if one drops below its minimum:
+      4.5:1 for text, 3:1 for large text, icons, borders and focus rings. {passed} of {pairs.length} checks pass.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">Minimum</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          {pairs.map((p) => (
+            <tr>
+              <td>{p.mode}</td>
+              <td>{p.label}</td>
+              <td class="num">{p.ratio.toFixed(2)}:1</td>
+              <td class="num">{p.min}:1</td>
+              <td class={p.pass ? "pass" : undefined}>{p.pass ? (p.kind === "text" && p.ratio >= 7 ? "Pass (AAA)" : "Pass") : "Fail"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Docs>

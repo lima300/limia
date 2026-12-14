@@ -1,0 +1,234 @@
+---
+// The LIMIA landing page, in one language. The copy is in src/content/site.ts.
+import "@limia/tokens/css/sample-themes";
+import { Alert, Badge, Button, ButtonLink, Link, Switch, TextField } from "@limia/react";
+import { LessonCard } from "../components/LessonCard";
+import Rodela from "../components/Rodela.astro";
+import { lessons } from "../content/lessons";
+import {
+  AUTHOR_URL,
+  components,
+  docs,
+  GITHUB_URL,
+  installCode,
+  landing,
+  learnPage,
+  LICENSE_URL,
+  type Locale,
+  paths,
+  themeCode,
+  usageCode,
+} from "../content/site";
+import Page from "../layouts/Page.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = landing[locale];
+const labels = learnPage[locale].labels;
+const themes = ["light", "ocean", "graphite", "contrast"] as const;
+
+// What search engines read about the project.
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "LIMIA",
+    url: Astro.site ? new URL(paths.home[locale], Astro.site).href : undefined,
+    inLanguage: locale === "pt" ? "pt-BR" : "en",
+    description: t.metaDescription,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: "LIMIA",
+    description: t.metaDescription,
+    codeRepository: GITHUB_URL,
+    programmingLanguage: ["TypeScript", "CSS"],
+    runtimePlatform: "React",
+    license: LICENSE_URL,
+    keywords: "design system, React, accessibility, design tokens, WCAG, components, themes",
+    author: { "@type": "Person", name: "Otávio Lima", url: AUTHOR_URL },
+  },
+];
+---
+<Page locale={locale} title={t.metaTitle} description={t.metaDescription} hrefs={paths.home} jsonLd={jsonLd}>
+  <section class="hero" data-theme="dark" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div>
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1 class="hero__title" id="hero-title">
+          {t.hero.titleLead} <em>{t.hero.titleEmphasis}</em>
+        </h1>
+        <p class="hero__intro">{t.hero.intro}</p>
+        <div class="hero__actions">
+          <ButtonLink href={docs("/getting-started/")} variant="accent" size="lg" fullWidth="mobile">{t.hero.primary}</ButtonLink>
+          <ButtonLink href={GITHUB_URL} variant="secondary" size="lg" fullWidth="mobile">{t.hero.secondary}</ButtonLink>
+        </div>
+      </div>
+      <div class="showcase" data-theme="light" role="img" aria-label={t.hero.previewAlt}>
+        <div class="showcase__inner" inert>
+          <div class="showcase__row">
+            <Button variant="primary">{t.hero.preview.save}</Button>
+            <Button variant="secondary">{t.hero.preview.preview}</Button>
+            <Badge tone="success">{t.hero.preview.badge}</Badge>
+          </div>
+          <TextField label={t.hero.preview.email} defaultValue="ana@example.com" description={t.hero.preview.emailHint} />
+          <Switch defaultChecked>{t.hero.preview.switch}</Switch>
+          <Alert tone="info" title={t.hero.preview.alertTitle}>{t.hero.preview.alert}</Alert>
+        </div>
+        <Rodela size={96} class="showcase__mark" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow">{t.features.eyebrow}</p>
+        <h2 class="display-md" id="features-title">{t.features.title}</h2>
+        <p class="lead">{t.features.lead}</p>
+      </div>
+      <ul class="features">
+        {t.features.items.map((item) => (
+          <li class="feature">
+            <h3 class="feature__title">{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="brise" aria-hidden="true"></div>
+
+  <section class="section section--sunken" id="components" aria-labelledby="components-title">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow">{t.components.eyebrow}</p>
+        <h2 class="display-md" id="components-title">{t.components.title}</h2>
+        <p class="lead">{t.components.lead}</p>
+      </div>
+      <ul class="component-list">
+        {components.map((c) => (
+          <li><a href={docs(`/components/${c.slug}/`)}>{c.name}</a></li>
+        ))}
+      </ul>
+      <p class="section__more">
+        <Link href={docs("/components/")}>{t.components.all}</Link>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="themes" aria-labelledby="themes-title">
+    <div class="container split">
+      <div>
+        <div class="section__header">
+          <p class="eyebrow">{t.themes.eyebrow}</p>
+          <h2 class="display-md" id="themes-title">{t.themes.title}</h2>
+          <p class="lead">{t.themes.lead}</p>
+        </div>
+        <pre class="code"><code>{themeCode}</code></pre>
+        <p class="section__more">
+          <Link href={docs("/themes/")}>{t.themes.more}</Link>
+        </p>
+      </div>
+      <ul class="theme-grid" aria-label={t.themes.previewsLabel}>
+        {themes.map((theme) => (
+          <li class="theme-card" data-theme={theme}>
+            <p class="theme-card__name">{t.themes.names[theme]}</p>
+            <div class="theme-card__row" inert>
+              <Button variant="primary" size="sm">{t.themes.button}</Button>
+              <Badge tone="brand">{t.themes.badge}</Badge>
+            </div>
+            <div class="theme-card__swatches" aria-hidden="true">
+              <span style="background: var(--lm-color-action-primary-bg)"></span>
+              <span style="background: var(--lm-color-surface-sunken)"></span>
+              <span style="background: var(--lm-color-text-primary)"></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="quality" aria-labelledby="quality-title">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow">{t.quality.eyebrow}</p>
+        <h2 class="display-md" id="quality-title">{t.quality.title}</h2>
+        <p class="lead">{t.quality.lead}</p>
+      </div>
+      <dl class="metrics metrics--large">
+        {t.quality.metrics.map((metric) => (
+          <div>
+            <dt>{metric.label}</dt>
+            <dd>{metric.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="note">{t.quality.note}</p>
+    </div>
+  </section>
+
+  <section class="section" id="start" aria-labelledby="start-title">
+    <div class="container split">
+      <div class="section__header">
+        <p class="eyebrow">{t.start.eyebrow}</p>
+        <h2 class="display-md" id="start-title">{t.start.title}</h2>
+        <p class="lead">{t.start.lead}</p>
+        <p class="section__more">
+          <ButtonLink href={docs("/getting-started/")} variant="primary" fullWidth="mobile">{t.start.guide}</ButtonLink>
+        </p>
+      </div>
+      <div class="steps">
+        <h3 class="steps__title">{t.start.install}</h3>
+        <pre class="code"><code>{installCode}</code></pre>
+        <Alert tone="info">{t.start.notOnNpm}</Alert>
+        <h3 class="steps__title">{t.start.use}</h3>
+        <pre class="code"><code>{usageCode}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunken" id="learn" aria-labelledby="learn-title">
+    <div class="container">
+      <div class="section__header">
+        <p class="eyebrow">{t.learn.eyebrow}</p>
+        <h2 class="display-md" id="learn-title">{t.learn.title}</h2>
+        <p class="lead">{t.learn.lead}</p>
+      </div>
+      <ul class="card-list">
+        {lessons[locale].map((lesson) => (
+          <li><LessonCard lesson={lesson} labels={labels} /></li>
+        ))}
+      </ul>
+      <p class="section__more">
+        <Link href={paths.learn[locale]}>{t.learn.all}</Link>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="next" aria-labelledby="next-title">
+    <div class="container">
+      <div class="roadmap">
+        <Badge tone="brand">{t.next.badge}</Badge>
+        <h2 class="display-md" id="next-title">{t.next.title}</h2>
+        <p class="lead">{t.next.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta" data-theme="dark" aria-labelledby="cta-title">
+    <div class="container cta__inner">
+      <h2 class="display-md" id="cta-title">{t.cta.title}</h2>
+      <p class="lead">{t.cta.text}</p>
+      <div class="hero__actions">
+        <ButtonLink href={GITHUB_URL} variant="accent" size="lg" fullWidth="mobile">{t.cta.github}</ButtonLink>
+        <ButtonLink href={docs("/")} variant="secondary" size="lg" fullWidth="mobile">{t.cta.docs}</ButtonLink>
+      </div>
+    </div>
+  </section>
+</Page>

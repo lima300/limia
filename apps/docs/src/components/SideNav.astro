@@ -1,0 +1,21 @@
+---
+import { nav } from "../lib/nav";
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+const here = Astro.url.pathname;
+---
+<nav aria-label={label} class="side-nav">
+  {nav.map((section) => (
+    <div class="side-nav__section">
+      <p class="side-nav__title">{section.title}</p>
+      <ul>
+        {section.links.map((link) => (
+          <li><a href={link.href} aria-current={here === link.href ? "page" : undefined}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>

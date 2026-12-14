@@ -56,8 +56,8 @@ F0 Validation ─► F1 Identity ─► F2 Tokens ─► F3 P0 components ─►
 
 | Criterion | Status |
 |---|---|
-| Zero axe violations, also in a test theme | Done: 73 stories × 5 themes (LIMIA light and dark, ocean, graphite dark, contrast), 0 violations |
-| Visual regression on a second theme; no primitive colors | Done: 144 baselines (LIMIA light and ocean). A runtime scan also checks that no element in ocean or graphite dark shows a LIMIA ramp color, and fails when one is planted |
+| Zero axe violations, also in a test theme | Done: 76 stories × 5 themes (LIMIA light and dark, ocean, graphite dark, contrast), 0 violations |
+| Visual regression on a second theme; no primitive colors | Done: 152 baselines (LIMIA light and ocean). A runtime scan also checks that no element in ocean or graphite dark shows a LIMIA ramp color, and fails when one is planted |
 | All states documented | Done: one story per variant and state, in Storybook |
 | Manual test with VoiceOver and NVDA per component | **Pending:** needs a person with the screen readers. Log in [packages/react/ACCESSIBILITY.md](../packages/react/ACCESSIBILITY.md#manual-test-log) |
 | ADR on React Aria | Done: [ADR 0004](adr/0004-react-aria.md) accepted, with measured bundle sizes |
@@ -70,6 +70,22 @@ Visual comparisons run on macOS only for now; CI skips them until Linux baseline
 **Deliverables:** documentation site; personal introduction page ([8.1](08-applications.md#81-personal-introduction-page)) live, using only the system; first lesson of the educational experience ([8.3](08-applications.md#83-educational-experience)).
 **Depends on:** F1 and F3.
 **Completion criteria:** Lighthouse ≥ 95 in accessibility and performance; LCP < 2.0s and INP < 200ms on simulated 4G; full keyboard navigation; dark and light themes checked.
+
+**Status (2026-12-11):** built in `apps/site` (introduction page and lesson, in English and Portuguese) and `apps/docs` (30 pages in all). The personal content is placeholder text, listed by the build, and nothing is deployed yet.
+
+**Change (2026-12-14):** the introduction page became a product site for LIMIA as an open-source design system ([ADR 0008](adr/0008-product-site.md)): a landing page in English and Portuguese, the lessons under `/learn/`, and search engine metadata. All 6 site pages score 100 in Lighthouse performance, accessibility, best practices and SEO.
+
+| Criterion | Status |
+|---|---|
+| Lighthouse ≥ 95 in accessibility and performance | Done: all 30 pages score 100 in both, on a phone with simulated 4G (`pnpm lighthouse`, also in CI) |
+| LCP < 2.0s on simulated 4G | Done: 0.75–0.92s |
+| INP < 200ms | Lab stand-in only: Total Blocking Time is 0ms on every page. Real INP needs real visits, after deploy |
+| Full keyboard navigation | Done: on every page, at 1280px and 390px, each Tab stop shows a focus ring and nothing sticky covers it; the quiz works with the keyboard alone |
+| Dark and light themes checked | Done: axe in light and dark on every page, 0 violations; theme switch tested |
+| Introduction page live, using only the system | **Changed, pending deploy:** now the LIMIA product site ([ADR 0008](adr/0008-product-site.md)), built with LIMIA components and tokens only; not deployed yet |
+| First lesson | Done: "Visible focus", with an illustration, a code sample, a quiz with explained feedback and track progress |
+
+Two server-rendering bugs found while building the docs were fixed in `@limia/react`: an open Tooltip crashed on the server, and Tabs rendered no selected tab until hydration. `ButtonLink` (a link with the Button look) was added for calls to action that navigate.
 
 ## F5 — AI layer (2 weeks)
 

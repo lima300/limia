@@ -1,0 +1,19 @@
+---
+// The LIMIA symbol, inline so it follows the theme: the peel uses
+// brand-peel (casca in light, lioz in dark) and the segments brand-polpa.
+import raw from "../../../../assets/symbol/rodela/final/limia-rodela.svg?raw";
+
+interface Props {
+  size?: number;
+  /** Accessible name. Leave empty when text next to it already names it. */
+  label?: string;
+  class?: string;
+}
+
+const { size = 28, label, class: className } = Astro.props;
+const svg = raw
+  .replace("<svg ", `<svg width="${size}" height="${size}" class="${className ?? ""}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} focusable="false" `)
+  .replaceAll("#1C3A29", "var(--lm-color-brand-peel)")
+  .replaceAll("#BDE33A", "var(--lm-color-brand-polpa)");
+---
+<Fragment set:html={svg} />

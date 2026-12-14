@@ -1,0 +1,35 @@
+---
+// "Corte" illustration: the Tab path through a page. 1.5px strokes; the
+// focused step is outlined in polpa with a halo. The caption describes it.
+interface Props {
+  labels: { link: string; search: string; button: string; card: string };
+  caption: string;
+}
+const { labels, caption } = Astro.props;
+---
+<figure class="illustration">
+  <svg viewBox="0 0 640 260" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="1" y="1" width="638" height="258" rx="16" stroke-opacity="0.35" />
+    <rect x="32" y="32" width="120" height="40" rx="8" />
+    <rect x="190" y="32" width="230" height="40" rx="8" />
+    <rect x="458" y="32" width="150" height="40" rx="8" />
+    <rect x="32" y="120" width="576" height="104" rx="12" />
+    <text x="92" y="57" fill="currentColor" stroke="none" font-size="15" text-anchor="middle">{labels.link}</text>
+    <text x="305" y="57" fill="currentColor" stroke="none" font-size="15" text-anchor="middle">{labels.search}</text>
+    <text x="533" y="57" fill="currentColor" stroke="none" font-size="15" text-anchor="middle">{labels.button}</text>
+    <text x="320" y="177" fill="currentColor" stroke="none" font-size="15" text-anchor="middle">{labels.card}</text>
+    <!-- Focus ring on the third stop: outline plus halo. -->
+    <rect x="451" y="25" width="164" height="54" rx="12" stroke="var(--lm-color-focus-halo)" stroke-width="6" />
+    <rect x="454" y="28" width="158" height="48" rx="10" stroke="var(--lm-color-brand-polpa)" stroke-width="3" />
+    <!-- The path, with numbered stops. -->
+    <path d="M152 52 H190 M420 52 H458" stroke-dasharray="4 5" />
+    <path d="M533 79 V100 H320 V120" stroke-dasharray="4 5" />
+    <g fill="var(--lm-color-bg-page)">
+      <circle cx="40" cy="32" r="13" /><circle cx="198" cy="32" r="13" /><circle cx="466" cy="32" r="13" /><circle cx="40" cy="120" r="13" />
+    </g>
+    <g fill="currentColor" stroke="none" font-size="13" font-weight="600" text-anchor="middle">
+      <text x="40" y="37">1</text><text x="198" y="37">2</text><text x="466" y="37">3</text><text x="40" y="125">4</text>
+    </g>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>

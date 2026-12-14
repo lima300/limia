@@ -3,6 +3,7 @@ import "./styles/base.css";
 export { Alert, type AlertProps, type AlertTone } from "./components/Alert/Alert";
 export { Badge, type BadgeProps, type BadgeTone } from "./components/Badge/Badge";
 export { Button, type ButtonProps, type ButtonVariant } from "./components/Button/Button";
+export { ButtonLink, type ButtonLinkProps } from "./components/Button/ButtonLink";
 export { Card, type CardProps, type HeadingLevel } from "./components/Card/Card";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox/Checkbox";
 export { Dialog, type DialogProps } from "./components/Dialog/Dialog";

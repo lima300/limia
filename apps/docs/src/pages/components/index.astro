@@ -1,0 +1,21 @@
+---
+import { Card } from "@limia/react";
+import Docs from "../../layouts/Docs.astro";
+import { groups } from "../../lib/components";
+---
+<Docs
+  title="Components"
+  description="Every LIMIA component, grouped by what it is for, with examples and keyboard and screen reader behavior."
+  lead="Every component, grouped by what it is for. Each page shows the examples, the specification, and how it works with a keyboard and a screen reader."
+>
+  {groups.map((g) => (
+    <section class="doc-section" aria-labelledby={`group-${g.group}`}>
+      <h2 id={`group-${g.group}`}>{g.group}</h2>
+      <ul class="card-grid">
+        {g.items.map((c) => (
+          <li><Card variant="interactive" href={`/components/${c.slug}/`} title={c.name} headingLevel={3} description={c.description.split(". ")[0]?.replaceAll("`", "") + "."} /></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Docs>

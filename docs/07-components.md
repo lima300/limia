@@ -10,6 +10,7 @@
 |---|---|---|---|---|
 | Layout | Stack, Grid, Box, Container | P0 | Own | Space tokens |
 | Actions | Button | P0 | Own (`<button>`) | Tokens, icons |
+| | ButtonLink | P0 | Own (`<a>`) | Button styles |
 | | Link | P0 | Own (`<a>`) | — |
 | | IconButton | P0 | Own | Button, Tooltip |
 | Forms | TextField, Textarea | P0 | Own + native `<label>` | Field (label, help, error) |
@@ -55,6 +56,7 @@
 - **States:** rest · hover (background one step darker; lighter in the dark theme) · focus (focus ring) · pressed (`scale(0.98)`) · disabled · loading (spinner replaces the icon, label kept, `aria-busy="true"`, width does not change).
 - **Responsive:** on screens narrower than 640px, main form CTAs take the full width.
 - **Accessibility:** native `<button>`; explicit `type`; disabled with `aria-disabled` when it must stay focusable to explain why; label with a verb ("Salvar alterações" / "Save changes", not "OK").
+- **ButtonLink:** the same look on a native `<a href>`, for calls to action that navigate (another page, a section, a file). A Button acts on the current page; a ButtonLink goes somewhere. It has the variants, sizes, icons and `fullWidth`, but no loading or disabled state: a link is either there or not.
 
 ### Link
 

@@ -25,6 +25,8 @@ export default defineConfig({
     sourcemap: true,
     rolldownOptions: { external, output: { preserveModules: true, preserveModulesRoot: "src" } },
   },
+  // Pre-bundled so the first test run doesn't re-optimize mid-run.
+  optimizeDeps: { include: ["react-dom/server"] },
   test: {
     include: ["src/**/*.test.tsx"],
     globals: true,

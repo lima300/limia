@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { IconButton } from "../IconButton/IconButton";
 import { Button } from "./Button";
+import { ButtonLink } from "./ButtonLink";
 
 describe("Button", () => {
   it("is a native button with type=button by default", () => {
@@ -56,5 +57,16 @@ describe("IconButton", () => {
     expect(button.hasAttribute("aria-describedby")).toBe(false);
     await userEvent.keyboard("{Escape}");
     expect(screen.queryByRole("tooltip")).toBeNull();
+  });
+});
+
+describe("ButtonLink", () => {
+  it("is a native link with the Button look", () => {
+    render(<ButtonLink href="#projects" variant="accent">See projects</ButtonLink>);
+    const link = screen.getByRole("link", { name: "See projects" });
+    expect(link.tagName).toBe("A");
+    expect(link.getAttribute("href")).toBe("#projects");
+    expect(link.dataset["variant"]).toBe("accent");
+    expect(getComputedStyle(link).textDecorationLine).toBe("none");
   });
 });

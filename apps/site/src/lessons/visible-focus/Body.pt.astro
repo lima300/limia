@@ -1,0 +1,76 @@
+---
+import { Alert } from "@limia/react";
+import { Quiz } from "./Quiz";
+import { quiz } from "./strings";
+import TabPath from "./TabPath.astro";
+
+interface Props {
+  completeEvent: string;
+}
+const { completeEvent } = Astro.props;
+---
+<p>
+  Nem todo mundo percorre uma página com o mouse. Quem usa teclado, acionador ou controle por voz vai de um elemento ao
+  próximo, em ordem. O indicador de foco é o cursor dessas pessoas: mostra onde elas estão e o que o Enter vai fazer. Sem
+  ele, a navegação é às cegas.
+</p>
+
+<TabPath
+  labels={{ link: "Início", search: "Buscar aulas", button: "Entrar", card: "Card da aula" }}
+  caption="Cada Tab move o foco em ordem: o link Início, o campo de busca, o botão Entrar e, por fim, o card da aula. O foco está no passo 3, o botão, marcado por um anel lima com um halo suave em volta."
+/>
+
+<h2>Quem depende do foco</h2>
+<ul>
+  <li>Pessoas com deficiência motora, que usam teclado, acionador ou ponteiro de cabeça no lugar do mouse.</li>
+  <li>Quem usa ampliação de tela, que vê só um pedaço da tela e precisa achar onde está.</li>
+  <li>Usuários avançados, que preenchem um formulário mais rápido com Tab do que com o trackpad.</li>
+  <li>Qualquer pessoa cujo trackpad acabou de parar de funcionar.</li>
+</ul>
+
+<h2>Por que ele some</h2>
+<p>
+  O navegador desenha um anel de foco por padrão. Ele some por motivos comuns: alguém coloca <code>outline: none</code> porque o
+  anel "fica feio" depois de um clique; um controle personalizado é feito com uma <code>div</code>, que nem recebe foco; o anel
+  tem pouco contraste com a cor da marca; ou um cabeçalho fixo cobre o elemento em foco.
+</p>
+
+<h2>Três regras</h2>
+
+<h3>1. Nunca remova sem colocar outro no lugar</h3>
+<p>
+  Use <code>:focus-visible</code> em vez de <code>:focus</code>. O navegador o aplica quando o foco vem do teclado e,
+  normalmente, não depois de um clique, então o anel aparece justamente quando alguém precisa dele. Remover o estilo de foco
+  sem substituto descumpre o critério 2.4.7 da WCAG, Foco Visível (nível AA).
+</p>
+
+<h3>2. Garanta contraste com o que está em volta</h3>
+<p>
+  O anel é um elemento visual, então precisa de contraste de pelo menos 3:1 com as cores ao lado dele (WCAG 1.4.11, Contraste
+  Não Textual). Uma cor só pode funcionar numa página branca e sumir num botão escuro. Um anel de dois tons, contorno mais halo,
+  continua visível nos dois.
+</p>
+
+<h3>3. Mantenha o foco à vista</h3>
+<p>
+  Um cabeçalho fixo, um aviso de cookies ou um botão de chat não podem esconder o elemento em foco (WCAG 2.4.11, Foco Não
+  Encoberto, novo na WCAG 2.2). <code>scroll-padding</code> avisa o navegador para deixar espaço para eles quando rolar até o foco.
+</p>
+
+<Alert tone="info" title="Na prática">
+  Aperte Tab algumas vezes nesta página. O anel que você vê é o da LIMIA: um contorno de 2px na cor de foco, afastado do
+  elemento, mais um halo suave, para continuar visível em superfícies claras e escuras.
+</Alert>
+
+<pre class="code"><code>{`:focus-visible {
+  outline: 2px solid var(--lm-color-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--lm-color-focus-halo);
+}
+
+/* Deixa espaço para um cabeçalho fixo quando o foco rola até a vista. */
+html {
+  scroll-padding-block-start: 5rem;
+}`}</code></pre>
+
+<Quiz client:visible strings={quiz.pt} locale="pt-BR" completeEvent={completeEvent} />

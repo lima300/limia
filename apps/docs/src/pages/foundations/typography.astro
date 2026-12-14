@@ -1,0 +1,57 @@
+---
+import Docs from "../../layouts/Docs.astro";
+
+const STYLES = [
+  { name: "display-xl", family: "display", use: "Hero headlines. One per page.", sample: "Well-made interfaces" },
+  { name: "display-lg", family: "display", use: "Section openers on expressive pages.", sample: "Learn together" },
+  { name: "display-md", family: "display", use: "Page titles.", sample: "Visible focus" },
+  { name: "heading-xl", family: "sans", use: "Large headings in product screens.", sample: "Your track" },
+  { name: "heading-lg", family: "sans", use: "Section headings.", sample: "Featured projects" },
+  { name: "heading-md", family: "sans", use: "Subsections.", sample: "Who relies on focus" },
+  { name: "heading-sm", family: "sans", use: "Card titles and small headings.", sample: "Accessible forms" },
+  { name: "body-lg", family: "sans", use: "Long reading: lessons and articles.", sample: "The focus indicator is the keyboard user's cursor." },
+  { name: "body-md", family: "sans", use: "The default for interface text.", sample: "We only use it to send your certificate." },
+  { name: "body-sm", family: "sans", use: "Secondary text, captions, dense panels.", sample: "12 min · beginner" },
+  { name: "label-md", family: "sans", use: "Buttons and form labels.", sample: "Save changes" },
+  { name: "caption", family: "sans", use: "Eyebrows and metadata.", sample: "LESSON 4" },
+  { name: "code-md", family: "mono", use: "Code blocks.", sample: ":focus-visible { outline: 2px solid; }" },
+  { name: "code-sm", family: "mono", use: "Inline code in small text.", sample: "--lm-color-text-primary" },
+];
+
+function style(name: string, family: string): string {
+  const t = `--lm-typography-${name}`;
+  const variation = family === "display" ? `font-variation-settings:var(${t}-font-variation-settings);` : "";
+  return `font-family:var(--lm-font-family-${family});font-size:var(${t}-font-size);font-weight:var(${t}-font-weight);line-height:var(${t}-line-height);letter-spacing:var(${t}-letter-spacing);${variation}`;
+}
+---
+<Docs
+  title="Typography"
+  eyebrow="Foundations"
+  description="LIMIA's three typefaces and the type scale, from display headlines to code."
+  lead="Three typefaces, each with one job. Fraunces for display: warm, with a soft serif. Atkinson Hyperlegible Next for everything you read: designed to tell similar letters apart. Atkinson Hyperlegible Mono for code. Display sizes are fluid between mobile and desktop."
+>
+  <section class="doc-section" aria-labelledby="scale">
+    <h2 id="scale">Scale</h2>
+    <div>
+      {STYLES.map((s) => (
+        <div class="type-sample">
+          <div class="type-sample__name">
+            {s.use}
+            <code>--lm-typography-{s.name}-*</code>
+          </div>
+          <p class="type-sample__text" style={style(s.name, s.family)} lang="en">{s.sample}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="doc-section" aria-labelledby="rules">
+    <h2 id="rules">Rules</h2>
+    <ul class="prose">
+      <li>Long reading uses <code>body-lg</code> (18px) in a column of about 66 characters.</li>
+      <li>Numbers that change or line up, like metrics and prices, use <code>font-variant-numeric: tabular-nums</code>.</li>
+      <li>Text sizes are in rem, so they follow the font size people set in their browser.</li>
+      <li>The fonts are self-hosted, with fallbacks adjusted to the same metrics, so the page doesn't jump when they load.</li>
+    </ul>
+  </section>
+</Docs>

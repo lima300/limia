@@ -10,6 +10,16 @@
     "limit": "2 kB"
   },
   {
+    "name": "ButtonLink",
+    "path": "dist/index.js",
+    "import": "{ ButtonLink }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "1 kB"
+  },
+  {
     "name": "TextField",
     "path": "dist/index.js",
     "import": "{ TextField }",

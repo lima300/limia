@@ -1,0 +1,35 @@
+---
+// The /learn/ page: the whole accessibility track, in one language.
+import { LessonCard } from "../components/LessonCard";
+import { lessons } from "../content/lessons";
+import { learnPage, type Locale, paths } from "../content/site";
+import Page from "../layouts/Page.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = learnPage[locale];
+---
+<Page locale={locale} title={t.metaTitle} description={t.metaDescription} hrefs={paths.learn}>
+  <section class="section" aria-labelledby="learn-title">
+    <div class="container">
+      <nav aria-label={t.breadcrumbLabel} class="breadcrumbs">
+        <ol>
+          <li><a href={paths.home[locale]}>{t.home}</a></li>
+          <li><span aria-current="page">{t.eyebrow}</span></li>
+        </ol>
+      </nav>
+      <div class="section__header section__header--page">
+        <h1 class="display-md" id="learn-title">{t.title}</h1>
+        <p class="lead">{t.lead}</p>
+      </div>
+      <ul class="card-list">
+        {lessons[locale].map((lesson) => (
+          <li><LessonCard lesson={lesson} labels={t.labels} headingLevel={2} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Page>

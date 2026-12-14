@@ -1,6 +1,6 @@
 import { Children, cloneElement, type ReactElement, type ReactNode, type Ref, useRef } from "react";
 import { createPortal } from "react-dom";
-import { type AriaTooltipProps, mergeProps, useOverlayPosition, useTooltip, useTooltipTrigger } from "react-aria";
+import { type AriaTooltipProps, mergeProps, useIsSSR, useOverlayPosition, useTooltip, useTooltipTrigger } from "react-aria";
 import { useTooltipTriggerState } from "react-stately";
 import { mergeRefs } from "../../internal/refs";
 import styles from "./Tooltip.module.css";
@@ -25,6 +25,9 @@ export interface TooltipProps {
  * open while the pointer is over it (WCAG 1.4.13). Built on React Aria.
  */
 export function Tooltip({ content, children, placement = "top", delay = 500, describes = true, isDisabled = false, defaultOpen = false }: TooltipProps) {
+  // On the server, and during hydration, there is no document to portal into:
+  // an open tooltip appears right after the component mounts.
+  const isSSR = useIsSSR();
   const state = useTooltipTriggerState({ delay, closeDelay: 300, isDisabled, defaultOpen });
   const triggerRef = useRef<HTMLElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -49,6 +52,7 @@ export function Tooltip({ content, children, placement = "top", delay = 500, des
     <>
       {trigger}
       {state.isOpen &&
+        !isSSR &&
         createPortal(
           <div
             {...mergeProps(ownProps, overlayProps)}

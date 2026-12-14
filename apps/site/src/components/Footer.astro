@@ -1,0 +1,30 @@
+---
+import Rodela from "./Rodela.astro";
+
+interface Props {
+  note: string;
+  navLabel: string;
+  links: { href: string; label: string }[];
+  credit: string;
+  author: { name: string; href: string };
+}
+
+const { note, navLabel, links, credit, author } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" data-theme="dark">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <Rodela size={40} />
+      <p>{note}</p>
+    </div>
+    <nav aria-label={navLabel} class="site-footer__nav text-nav">
+      <ul>
+        {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <p class="site-footer__meta">
+      © {year} · {credit} <a href={author.href}>{author.name}</a>
+    </p>
+  </div>
+</footer>

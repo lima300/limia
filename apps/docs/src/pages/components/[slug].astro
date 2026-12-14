@@ -1,0 +1,41 @@
+---
+import { StoryView } from "../../components/StoryView";
+import Docs from "../../layouts/Docs.astro";
+import { components } from "../../lib/components";
+
+export function getStaticPaths() {
+  return components.map((doc) => ({ params: { slug: doc.slug }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const plainDescription = doc.description.replaceAll("`", "");
+---
+<Docs title={doc.name} eyebrow={doc.group} lead={doc.description} description={plainDescription}>
+  <section class="doc-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    {doc.stories.map((story) => (
+      <div class="story">
+        <h3 id={`story-${story.exportName}`}>{story.name}</h3>
+        <div class="story__canvas">
+          {doc.interactive
+            ? <StoryView client:visible file={doc.file} exportName={story.exportName} />
+            : <StoryView file={doc.file} exportName={story.exportName} />}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  {doc.specHtml && (
+    <section class="doc-section" aria-labelledby="specification">
+      <h2 id="specification">Specification</h2>
+      <div class="prose" set:html={doc.specHtml} />
+    </section>
+  )}
+
+  {doc.a11yHtml && (
+    <section class="doc-section" aria-labelledby="accessibility">
+      <h2 id="accessibility">Keyboard and screen readers</h2>
+      <div class="prose" set:html={doc.a11yHtml} />
+    </section>
+  )}
+</Docs>

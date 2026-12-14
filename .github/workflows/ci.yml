@@ -46,3 +46,22 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm turbo run build --filter=@limia/react...
       - run: pnpm --filter @limia/react test:e2e
+
+  apps:
+    # The product site, the lessons and the docs site: axe in light and
+    # dark on every page, reflow at 320px, keyboard focus, the quiz and the
+    # theme switch; then Lighthouse (phone, simulated 4G) on every page.
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run build --filter=@limia/site... --filter=@limia/docs...
+      - run: pnpm --filter @limia/apps-e2e test:e2e
+      - name: Lighthouse (performance and accessibility >= 95, LCP < 2s)
+        run: pnpm --filter @limia/apps-e2e lighthouse

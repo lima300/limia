@@ -1,0 +1,75 @@
+---
+import Page from "../layouts/Page.astro";
+import Progress from "./Progress.astro";
+import { TRACK_LENGTH } from "../content/lessons";
+import { learnPage, type Locale, paths } from "../content/site";
+import "../styles/lesson.css";
+
+interface Props {
+  lessonId: string;
+  lesson: number;
+  locale: Locale;
+  strings: {
+    metaTitle: string;
+    metaDescription: string;
+    topic: string;
+    current: string;
+    progressLabel: string;
+    progressText: (lesson: number, total: number) => string;
+    complete: string;
+    titleLead: string;
+    titleRest: string;
+    meta: string;
+    lessonNavLabel: string;
+    previous: string;
+    next: string;
+    nextSoon: string;
+  };
+  /** This lesson in each language. */
+  hrefs: Record<Locale, string>;
+  completeEvent: string;
+}
+
+const { lessonId, lesson, locale, strings: t, hrefs, completeEvent } = Astro.props;
+const learn = learnPage[locale];
+---
+<Page locale={locale} title={t.metaTitle} description={t.metaDescription} hrefs={hrefs}>
+  <div class="lesson-bar">
+    <div class="container container--prose lesson-bar__inner">
+      <nav aria-label={learn.breadcrumbLabel} class="breadcrumbs">
+        <ol>
+          <li><a href={paths.home[locale]}>{learn.home}</a></li>
+          <li><a href={paths.learn[locale]}>{learn.eyebrow}</a></li>
+          <li><span>{t.topic}</span></li>
+          <li><span aria-current="page">{t.current}</span></li>
+        </ol>
+      </nav>
+      <Progress
+        lessonId={lessonId}
+        lesson={lesson}
+        total={TRACK_LENGTH}
+        label={t.progressLabel}
+        text={t.progressText(lesson, TRACK_LENGTH)}
+        complete={t.complete}
+        completeEvent={completeEvent}
+      />
+    </div>
+  </div>
+
+  <article class="lesson container container--prose" aria-labelledby="lesson-title">
+    <header class="lesson__header">
+      <h1 class="lesson__title" id="lesson-title">{t.titleLead} <span>{t.titleRest}</span></h1>
+      <p class="lesson__meta">{t.meta}</p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+
+  <nav class="lesson-nav" aria-label={t.lessonNavLabel}>
+    <div class="container container--prose lesson-nav__inner">
+      <a href={paths.learn[locale]} class="lesson-nav__link"><span aria-hidden="true">←</span> {t.previous}</a>
+      <span class="lesson-nav__soon">{t.next} <span class="lesson-nav__badge">({t.nextSoon})</span></span>
+    </div>
+  </nav>
+</Page>

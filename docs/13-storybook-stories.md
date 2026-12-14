@@ -9,6 +9,8 @@ Every component in [`packages/react`](../packages/react) follows the same story 
 3. **One card per variant.** A story that shows several variants, sizes or states (`Variants`, `Sizes`, `Tones`, `States`…) gives each one its own card, in a `Specimens` grid. It sets `parameters: { specimen: false }` so the decorator doesn't add a second card around the grid.
 4. **Every card in a multi-variant story has a title.** The title names the variant or prop value (`Primary`, `Small (sm)`, `Read only`). The description is one short line on when to use it.
 
+5. **Stories also render outside Storybook.** The docs site ([`apps/docs`](../apps/docs)) renders every story on the server and shows them on the component's page, in source order. So a story can't depend on Storybook alone: read `context.globals` with optional chaining (it is empty there), and don't touch `document` while rendering. A story that opens a modal on load is left out of the docs site (the `SKIP` list in `apps/docs/src/lib/components.ts`).
+
 ## 13.2 The helpers
 
 They live in [`src/storybook/Specimen.tsx`](../packages/react/src/storybook/Specimen.tsx). They are for Storybook only: the package doesn't export them, and the type build skips them.
@@ -79,4 +81,5 @@ export const Variants: Story = {
 - [ ] One story per group of variants (`Variants`, `Sizes`, `States`…), each value in its own titled `Specimen`, with `specimen: false`.
 - [ ] No hand-made wrappers (`<div style={{ maxInlineSize }}>`, `<Stack>` of variants): use `specimen.width`, `fill` and `Specimens`.
 - [ ] Realistic text from the LIMIA context (lessons, tracks), not "Lorem ipsum" or "Button".
+- [ ] The component page on the docs site shows the examples (`pnpm dev:docs`). If the examples need JavaScript (state, overlays), add the component to `INTERACTIVE` in `apps/docs/src/lib/components.ts`; for its specification and accessibility sections, map it in `SPEC` and `A11Y` there.
 - [ ] `pnpm test:e2e` passes. After an intended visual change, update the baselines with `pnpm e2e --update-snapshots` and delete those of renamed or removed stories.
