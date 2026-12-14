@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { TabItem, Tabs } from "./Tabs";
@@ -34,5 +35,19 @@ describe("Tabs", () => {
     expect(document.activeElement).toBe(screen.getByRole("tab", { name: "Projects" }));
     await userEvent.keyboard("{Home}");
     expect(document.activeElement).toBe(screen.getByRole("tab", { name: "Overview" }));
+  });
+});
+
+describe("Tabs on the server", () => {
+  it("renders the first enabled tab selected, with its panel", () => {
+    const html = renderToString(
+      <Tabs aria-label="Course" disabledKeys={["overview"]}>
+        <TabItem key="overview" title="Overview">Overview panel.</TabItem>
+        <TabItem key="lessons" title="Lessons">Lessons panel.</TabItem>
+      </Tabs>,
+    );
+    const page = new DOMParser().parseFromString(html, "text/html");
+    expect(page.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toBe("Lessons");
+    expect(page.querySelector('[role="tabpanel"]')?.textContent).toBe("Lessons panel.");
   });
 });

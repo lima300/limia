@@ -31,7 +31,7 @@ export function SignUp() {
 | Group | Components |
 |---|---|
 | Layout | `Box`, `Stack`, `Grid`, `Container` |
-| Actions | `Button`, `IconButton`, `Link` |
+| Actions | `Button`, `ButtonLink`, `IconButton`, `Link` |
 | Forms | `TextField`, `Textarea`, `Select`, `Checkbox`, `RadioGroup` + `Radio`, `Switch`, `Fieldset` |
 | Navigation | `Tabs` + `TabItem` |
 | Content | `Card`, `Badge` |

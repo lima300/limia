@@ -31,6 +31,12 @@ Automated checks find about a third of accessibility problems. They don't replac
 - **Keyboard:** Tab to focus, Enter or Space to activate.
 - **Screen reader:** name from the label. `loading` adds `aria-busy="true"` and `aria-disabled="true"`; the label stays, so the name doesn't change. `focusableWhenDisabled` keeps it in the Tab order with `aria-disabled`, so a tooltip or nearby text can explain why.
 
+### ButtonLink
+
+- Native `<a href>` with the Button look. It navigates, so screen readers announce a link, and it can be opened in a new tab.
+- **Keyboard:** Tab to focus, Enter to follow. Space doesn't activate it, as with any link.
+- Use it only for navigation; for an action on the current page, use Button.
+
 ### IconButton
 
 - A Button with `aria-label` from the required `label` prop. The same text appears as a tooltip; it isn't added as a description, so it isn't read twice.
@@ -107,7 +113,7 @@ To be recorded per component, with the browser and assistive technology versions
 
 | Component | VoiceOver + Safari (macOS) | VoiceOver (iOS) | NVDA + Firefox (Windows) | Keyboard only | 200% zoom |
 |---|---|---|---|---|---|
-| Button / IconButton | Pending | Pending | Pending | Pending | Pending |
+| Button / ButtonLink / IconButton | Pending | Pending | Pending | Pending | Pending |
 | Link | Pending | Pending | Pending | Pending | Pending |
 | TextField / Textarea / Select | Pending | Pending | Pending | Pending | Pending |
 | Checkbox / RadioGroup / Switch | Pending | Pending | Pending | Pending | Pending |
