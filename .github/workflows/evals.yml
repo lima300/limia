@@ -1,0 +1,50 @@
+name: AI evals
+
+# Every run calls Claude for each prompt and costs money (about $0.10 a
+# prompt), so it runs only when started from the Actions tab. The run stops
+# at EVAL_MAX_USD whatever happens.
+on:
+  workflow_dispatch:
+    inputs:
+      max_usd:
+        description: Most the run may spend, in US dollars
+        default: "10"
+      only:
+        description: Prompt ids or kinds to run, comma-separated (empty runs all)
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals
+  cancel-in-progress: false
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run build --filter=@limia/evals^...
+      - name: Run the evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EVAL_MAX_USD: ${{ inputs.max_usd }}
+          ONLY: ${{ inputs.only }}
+        run: pnpm --filter @limia/evals evals ${ONLY:+--only "$ONLY"}
+      - name: Report
+        if: always()
+        run: cat apps/evals/results/report.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-evals
+          path: |
+            apps/evals/results/

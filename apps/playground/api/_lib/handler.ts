@@ -1,8 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { WireScreen } from "@limia/ai";
+import { generateScreen, WireScreen } from "@limia/ai";
 import { Budget, type Counter, MemoryCounter, RedisCounter } from "./budget.js";
 import type { GenerateEvent, GenerateRequest } from "./events.js";
-import { generate } from "./generate.js";
 
 const MAX_PROMPT = 2000;
 
@@ -60,7 +59,17 @@ export async function handleGenerate(request: Request, env: NodeJS.ProcessEnv = 
     async start(controller) {
       const emit = (event: GenerateEvent) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
       try {
-        await generate(body, { client, budget, signal: request.signal }, emit);
+        const outcome = await generateScreen({
+          client,
+          prompt: body.prompt,
+          ...(body.base ? { base: body.base } : {}),
+          signal: request.signal,
+          onStatus: emit,
+          reserve: (usd) => budget.reserve(usd),
+          settle: (reserved, actual) => budget.settle(reserved, actual),
+        });
+        const { usd: _cost, ...event } = outcome;
+        emit(event.type === "error" && event.code === "budget" ? { ...event, message: "The playground reached today's spending limit. Try again tomorrow." } : event);
       } catch (error) {
         if (!request.signal.aborted) {
           console.error("generate failed", error);

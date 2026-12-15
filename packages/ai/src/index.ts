@@ -1,4 +1,16 @@
 export { describeCatalog } from "./catalog.ts";
+export { costOf, maxCostOf, type Usage } from "./cost.ts";
+export {
+  DEFAULT_MODEL,
+  type GenerateErrorCode,
+  type GenerateOptions,
+  type GenerateOutcome,
+  type GenerateStage,
+  type GenerateStatus,
+  generateScreen,
+  MAX_ATTEMPTS,
+  SYSTEM_PROMPT,
+} from "./generate.ts";
 export { toJsx } from "./jsx.ts";
 export { type ComponentName, type ComponentSpec, componentNames, manifest, type PropSpec, type SlotSpec } from "./manifest.ts";
 export { type RenderOptions, renderScreen } from "./render.tsx";

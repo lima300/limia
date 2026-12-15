@@ -252,6 +252,49 @@ importers:
         specifier: 8.4.2
         version: 8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(yaml@2.9.1)
 
+  apps/evals:
+    dependencies:
+      '@anthropic-ai/sdk':
+        specifier: 1.20.0
+        version: 1.20.0(zod@4.6.7)
+      '@axe-core/playwright':
+        specifier: 4.14.1
+        version: 4.14.1(playwright-core@1.65.2)
+      '@limia/ai':
+        specifier: workspace:*
+        version: link:../../packages/ai
+      '@limia/fonts':
+        specifier: workspace:*
+        version: link:../../packages/fonts
+      '@limia/react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      '@limia/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+      playwright:
+        specifier: 1.65.2
+        version: 1.65.2
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.8
+        version: 22.20.8
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(yaml@2.9.1))
+
   apps/playground:
     dependencies:
       '@anthropic-ai/sdk':
@@ -332,6 +375,9 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
+      '@anthropic-ai/sdk':
+        specifier: 1.20.0
+        version: 1.20.0(zod@4.6.7)
       '@limia/react':
         specifier: workspace:*
         version: link:../react
