@@ -1,6 +1,6 @@
 {
   "name": "@limia/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "LIMIA design tokens: CSS, JS and JSON, plus createTheme for custom themes.",
   "type": "module",
   "license": "MIT",

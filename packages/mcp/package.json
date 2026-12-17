@@ -1,6 +1,6 @@
 {
   "name": "@limia/mcp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "An MCP server that lets any AI assistant build screens with LIMIA: the component catalog, the tokens, and a validator with fixable errors.",
   "type": "module",
   "license": "MIT",
