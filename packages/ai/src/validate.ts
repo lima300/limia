@@ -1,4 +1,5 @@
-import { type ComponentName, type PropSpec, specOf } from "./manifest.ts";
+import type { z } from "zod";
+import { type ComponentName, componentNames, type PropSpec, specOf } from "./manifest.ts";
 import { checkRules } from "./rules.ts";
 import type { PropValue, UiNode, UiScreen } from "./tree.ts";
 import { type WireNode, WireScreen } from "./wire.ts";
@@ -29,16 +30,7 @@ const URL_PATTERN = /^(https:\/\/|http:\/\/|mailto:|\/|#)\S*$/;
  */
 export function validate(input: unknown): ValidationResult {
   const parsed = WireScreen.safeParse(input);
-  if (!parsed.success) {
-    const errors = parsed.error.issues.map(
-      (issue): Issue => ({
-        severity: "error",
-        rule: "wire-format",
-        message: `${issue.path.length ? `At ${issue.path.join(".")}: ` : ""}${issue.message}.`,
-      }),
-    );
-    return { ok: false, errors, warnings: [] };
-  }
+  if (!parsed.success) return { ok: false, errors: parsed.error.issues.map((issue) => wireIssue(issue, input)), warnings: [] };
 
   const { title, nodes } = parsed.data;
   const errors: Issue[] = [];
@@ -225,3 +217,19 @@ function textHint(component: ComponentName): string {
   return "Remove the text.";
 }
 
+/**
+ * A schema error in words a model can act on: it names the node by id when
+ * there is one, and lists the components when the name is not one of them.
+ */
+function wireIssue(issue: z.core.$ZodIssue, input: unknown): Issue {
+  const [field, index, key] = issue.path;
+  const nodes = (input as { nodes?: unknown } | null)?.nodes;
+  const node = field === "nodes" && typeof index === "number" && Array.isArray(nodes) ? (nodes[index] as Record<string, unknown> | undefined) : undefined;
+  const id = typeof node?.["id"] === "string" && node["id"] ? node["id"] : undefined;
+  const base = { severity: "error" as const, rule: "wire-format", ...(id ? { nodeId: id } : {}) };
+  if (key === "component" && typeof node?.["component"] === "string") {
+    return { ...base, message: `"${id ?? String(index)}" uses "${String(node["component"])}", which is not a LIMIA component. Use one of: ${componentNames.join(", ")}.` };
+  }
+  const where = id ? `"${id}"${issue.path.length > 2 ? `, ${issue.path.slice(2).map(String).join(".")}` : ""}` : issue.path.map(String).join(".");
+  return { ...base, message: `${where ? `At ${where}: ` : ""}${issue.message}.` };
+}

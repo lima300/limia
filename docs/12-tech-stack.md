@@ -16,7 +16,8 @@ Planned structure:
 packages/
   tokens/        # DTCG JSON, Style Dictionary build, createTheme, contrast report
   react/         # components, CSS Modules, Storybook stories
-  ai/            # manifest, UI tree schema, validator, renderer, MCP server, evals
+  ai/            # manifest, UI tree schema, validator, renderer
+  mcp/           # MCP server for AI assistants
 apps/
   docs/          # documentation site
   portfolio/     # personal presentation page

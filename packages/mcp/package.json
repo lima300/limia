@@ -1,0 +1,49 @@
+{
+  "name": "@limia/mcp",
+  "version": "0.0.0",
+  "description": "An MCP server that lets any AI assistant build screens with LIMIA: the component catalog, the tokens, and a validator with fixable errors.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lima300/limia.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://github.com/lima300/limia/tree/main/packages/mcp#readme",
+  "bugs": "https://github.com/lima300/limia/issues",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "limia-mcp": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@limia/ai": "workspace:^",
+    "@limia/react": "workspace:^",
+    "@limia/tokens": "workspace:^",
+    "@modelcontextprotocol/server": "2.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@types/node": "22.20.8",
+    "vitest": "5.1.2"
+  }
+}
