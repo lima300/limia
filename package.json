@@ -19,6 +19,7 @@
     "storybook": "turbo run build --filter=@limia/react^... && pnpm --filter @limia/react storybook",
     "test:e2e": "turbo run build --filter=@limia/react^... && pnpm --filter @limia/react test:e2e",
     "test:e2e:apps": "turbo run build --filter=@limia/site... --filter=@limia/docs... --filter=@limia/playground... && pnpm --filter @limia/apps-e2e test:e2e",
+    "evals": "turbo run build --filter=@limia/evals^... && pnpm --filter @limia/evals evals",
     "lighthouse": "turbo run build --filter=@limia/site... --filter=@limia/docs... && pnpm --filter @limia/apps-e2e lighthouse",
     "palette": "node scripts/palette.mjs",
     "changeset": "changeset",

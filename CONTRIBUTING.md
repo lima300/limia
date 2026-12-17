@@ -26,6 +26,7 @@ Tests run in the Google Chrome installed on your machine; Playwright doesn't dow
 |---|---|
 | `pnpm dev` | Storybook on port 6006 |
 | `pnpm dev:docs` / `pnpm dev:site` | Docs site / product site |
+| `pnpm evals` | The AI evals: 58 prompts against Claude (about $6 a run; needs a key). `--fake` checks the harness for free |
 | `pnpm dev:playground` | AI playground on port 4323; needs `ANTHROPIC_API_KEY` in `apps/playground/.env.local` to generate |
 | `pnpm test:e2e` | axe in five themes, visual baselines, reflow at 320px and 30% longer text, on every story |
 | `pnpm test:e2e:apps` | axe, reflow and keyboard checks on the docs, the site and the playground |

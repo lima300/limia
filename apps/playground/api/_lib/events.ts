@@ -1,16 +1,17 @@
-import type { Issue, WireScreen } from "@limia/ai";
+import type { GenerateOutcome, GenerateStatus, WireScreen } from "@limia/ai";
 
 /**
- * What /api/generate streams back, one JSON object per line. Status events
- * are milestones worth announcing, not every token the model writes.
+ * What /api/generate streams back, one JSON object per line: status
+ * milestones, then one outcome. The outcome's cost stays on the server.
  */
 export type GenerateEvent =
-  | { type: "status"; stage: "planning" | "writing" | "checking" | "fixing"; message: string }
-  | { type: "result"; screen: WireScreen; warnings: Issue[]; attempts: number }
-  | { type: "invalid"; errors: Issue[]; attempts: number }
-  | { type: "error"; code: ErrorCode; message: string };
+  | GenerateStatus
+  | DistributiveOmit<GenerateOutcome, "usd">
+  | { type: "error"; code: "bad-request" | "visitor-limit" | "unavailable"; message: string };
 
-export type ErrorCode = "bad-request" | "visitor-limit" | "budget" | "refusal" | "too-long" | "unavailable";
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+
+export type ErrorCode = Extract<GenerateEvent, { type: "error" }>["code"];
 
 export interface GenerateRequest {
   /** What the person wants, in their words. */
