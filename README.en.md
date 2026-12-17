@@ -50,6 +50,7 @@ pnpm check
 | [`@limia/stylelint-config`](packages/stylelint-config) | Rules that make components use semantic tokens only |
 | [`@limia/react`](packages/react) | P0 React components, with Storybook, tests in Chrome and axe in every theme |
 | [`@limia/ai`](packages/ai) | Lets a model build screens with LIMIA components only: catalog, output schema, validator with fixable errors, renderer and JSX export |
+| [`@limia/mcp`](packages/mcp) | MCP server: any AI assistant (Claude, Cursor) reads the catalog and tokens and validates its screens, with no model calls |
 
 Apps:
 

@@ -1,5 +1,5 @@
 import type Anthropic from "@anthropic-ai/sdk";
-import { describeCatalog } from "./catalog.ts";
+import { describeCatalog, SCREEN_RULES } from "./catalog.ts";
 import { costOf, maxCostOf } from "./cost.ts";
 import { type Issue, validate } from "./validate.ts";
 import { type WireScreen, wireJsonSchema } from "./wire.ts";
@@ -20,11 +20,7 @@ export const MAX_ATTEMPTS = 3;
 /** A generous estimate of the input of the longest conversation, for reservations. */
 const MAX_INPUT_TOKENS = 30000;
 
-export const SYSTEM_PROMPT = `You design screens with LIMIA, an accessible design system. You build every screen only from the components in the catalog below, and you write it as a flat list of nodes: each node names its parent by id, and exactly one node, the root, has parent null. Children appear in the order of the list.
-
-Write the screen's text in the language of the request, as real product copy: specific labels, buttons that start with a verb, no lorem ipsum. Follow the rules in each component's description. Give each node a short, readable id.
-
-Props are text: write numbers and booleans as "4" or "true". Leave out props that keep their default.
+export const SYSTEM_PROMPT = `${SCREEN_RULES}
 
 # Catalog
 

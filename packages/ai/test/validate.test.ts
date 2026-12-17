@@ -23,6 +23,12 @@ describe("validate", () => {
   it("rejects input that is not the wire format", () => {
     expect(rules({ nodes: "nope" })).toEqual(["wire-format", "wire-format"]);
     expect(rules(wire([{ id: "a", component: "Stack" }]).nodes)).toEqual(["wire-format"]);
+    const unknown = validate({ title: "T", nodes: [{ id: "grid", parent: null, slot: null, component: "DataTable", text: null, props: [] }] });
+    expect(unknown.ok).toBe(false);
+    if (!unknown.ok) {
+      expect(unknown.errors[0]?.nodeId).toBe("grid");
+      expect(unknown.errors[0]?.message).toContain('"DataTable", which is not a LIMIA component. Use one of: Stack, Grid');
+    }
   });
 
   it("explains props that do not exist or have the wrong value", () => {

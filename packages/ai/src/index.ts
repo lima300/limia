@@ -1,4 +1,4 @@
-export { describeCatalog } from "./catalog.ts";
+export { describeCatalog, describeComponent, SCREEN_RULES } from "./catalog.ts";
 export { costOf, maxCostOf, type Usage } from "./cost.ts";
 export {
   DEFAULT_MODEL,
@@ -12,7 +12,7 @@ export {
   SYSTEM_PROMPT,
 } from "./generate.ts";
 export { toJsx } from "./jsx.ts";
-export { type ComponentName, type ComponentSpec, componentNames, manifest, type PropSpec, type SlotSpec } from "./manifest.ts";
+export { type ComponentName, type ComponentSpec, componentNames, manifest, specOf, type PropSpec, type SlotSpec } from "./manifest.ts";
 export { type RenderOptions, renderScreen } from "./render.tsx";
 export { type PropValue, type UiNode, type UiScreen, walk } from "./tree.ts";
 export { type Issue, LIMITS, type ValidationResult, validate } from "./validate.ts";

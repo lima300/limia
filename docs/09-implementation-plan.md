@@ -103,7 +103,7 @@ Two server-rendering bugs found while building the docs were fixed in `@limia/re
 | Model call | Done: a Vercel Function calls Claude Opus 5.5 with structured outputs, validates the answer and sends the errors back up to twice ([ADR 0010](adr/0010-playground-hosting.md)) |
 | Playground | First version: prompt, live preview in an iframe, checks, component tree, JSX export, history, accessible progress announcements. Next: the theme builder, ⌘K and the selected-element outline |
 | Evals | Done: 58 prompts in [`apps/evals`](../apps/evals), scored on valid screens, tokens only, axe in two themes, cost and time; results in [docs/generated/ai-evals.md](generated/ai-evals.md). Runs from the Actions tab, since each run costs money |
-| MCP server | Next |
+| MCP server | Done: [`packages/mcp`](../packages/mcp), a stdio server any assistant can use to read the catalog and tokens and validate screens, with no model calls ([ADR 0011](adr/0011-mcp-server.md)) |
 
 ## F6 — Final validation and release (1 week)
 

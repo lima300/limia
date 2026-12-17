@@ -14,5 +14,6 @@ Each file records one technical decision: the context, what was decided, the alt
 | [0008](0008-product-site.md) | A product site for LIMIA instead of a portfolio | Accepted |
 | [0009](0009-flat-wire-format.md) | A flat wire format for generated screens | Accepted |
 | [0010](0010-playground-hosting.md) | The playground calls Claude from a Vercel Function, under a daily cap | Accepted |
+| [0011](0011-mcp-server.md) | An MCP server over stdio that checks screens and makes no model calls | Accepted |
 
 "Proposed" means the recommendation is recorded, but the final decision is left for the phase where it matters, with whatever is known by then.
