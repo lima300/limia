@@ -1,8 +1,8 @@
 import { type ChangeEvent, type Ref, type TextareaHTMLAttributes, useState } from "react";
-import { cx } from "../../internal/cx";
-import { useMessages } from "../../internal/messages";
-import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden";
-import { type FieldBaseProps, FieldShell, fieldStyles, useFieldIds } from "../Field/Field";
+import { cx } from "../../internal/cx.ts";
+import { useMessages } from "../../internal/messages.ts";
+import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden.tsx";
+import { type FieldBaseProps, FieldShell, fieldStyles, useFieldIds } from "../Field/Field.tsx";
 import styles from "./Textarea.module.css";
 
 export interface TextareaProps extends FieldBaseProps, TextareaHTMLAttributes<HTMLTextAreaElement> {

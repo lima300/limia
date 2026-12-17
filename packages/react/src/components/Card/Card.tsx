@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ElementType, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../../internal/cx";
+import { cx } from "../../internal/cx.ts";
 import styles from "./Card.module.css";
 
 export type HeadingLevel = 2 | 3 | 4 | 5 | 6;

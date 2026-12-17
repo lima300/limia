@@ -3,6 +3,9 @@
   "compilerOptions": {
     "noEmit": false,
     "emitDeclarationOnly": true,
+    // Published types use .js paths, which every module resolution follows,
+    // NodeNext included. The source writes the real .ts and .tsx extensions.
+    "rewriteRelativeImportExtensions": true,
     "declaration": true,
     "rootDir": "src",
     "outDir": "dist/types",

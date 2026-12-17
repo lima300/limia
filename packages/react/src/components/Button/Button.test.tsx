@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
-import { IconButton } from "../IconButton/IconButton";
-import { Button } from "./Button";
-import { ButtonLink } from "./ButtonLink";
+import { IconButton } from "../IconButton/IconButton.tsx";
+import { Button } from "./Button.tsx";
+import { ButtonLink } from "./ButtonLink.tsx";
 
 describe("Button", () => {
   it("is a native button with type=button by default", () => {

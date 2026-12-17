@@ -1,6 +1,6 @@
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "react";
-import { cx } from "../../internal/cx";
-import { type Space, space, vars } from "../../internal/tokens";
+import { cx } from "../../internal/cx.ts";
+import { type Space, space, vars } from "../../internal/tokens.ts";
 import styles from "./Layout.module.css";
 
 interface LayoutBaseProps extends HTMLAttributes<HTMLElement> {

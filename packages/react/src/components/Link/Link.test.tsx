@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { LimiaProvider } from "../Provider/LimiaProvider";
-import { Link } from "./Link";
+import { LimiaProvider } from "../Provider/LimiaProvider.tsx";
+import { Link } from "./Link.tsx";
 
 describe("Link", () => {
   it("opens external links in a new tab and says so", () => {

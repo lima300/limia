@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Specimen, Specimens } from "../../storybook/Specimen";
-import { Link } from "../Link/Link";
-import { Alert } from "./Alert";
+import { Specimen, Specimens } from "../../storybook/Specimen.tsx";
+import { Link } from "../Link/Link.tsx";
+import { Alert } from "./Alert.tsx";
 
 const meta = {
   title: "Feedback/Alert",

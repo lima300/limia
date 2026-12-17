@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { type MouseEvent, type ReactNode, type RefObject, useId, useLayoutEffect, useRef } from "react";
-import { cx } from "../../internal/cx";
-import { useMessages } from "../../internal/messages";
+import { cx } from "../../internal/cx.ts";
+import { useMessages } from "../../internal/messages.ts";
 import styles from "./Dialog.module.css";
 
 export interface DialogProps {

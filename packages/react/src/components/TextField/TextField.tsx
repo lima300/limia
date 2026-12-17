@@ -1,10 +1,10 @@
 import { Eye, EyeOff } from "lucide-react";
 import { type ChangeEvent, type InputHTMLAttributes, type ReactNode, type Ref, useState } from "react";
-import { cx } from "../../internal/cx";
-import { useMessages } from "../../internal/messages";
-import type { Size } from "../../internal/tokens";
-import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden";
-import { type FieldBaseProps, FieldShell, fieldStyles, useFieldIds } from "../Field/Field";
+import { cx } from "../../internal/cx.ts";
+import { useMessages } from "../../internal/messages.ts";
+import type { Size } from "../../internal/tokens.ts";
+import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden.tsx";
+import { type FieldBaseProps, FieldShell, fieldStyles, useFieldIds } from "../Field/Field.tsx";
 import styles from "./TextField.module.css";
 
 export interface TextFieldProps extends FieldBaseProps, Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {

@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { useRef, useState } from "react";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
-import { Button } from "../Button/Button";
-import { Dialog } from "./Dialog";
+import { Button } from "../Button/Button.tsx";
+import { Dialog } from "./Dialog.tsx";
 
 function Demo({ destructive = false }: { destructive?: boolean }) {
   const [open, setOpen] = useState(false);

@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Spinner } from "../Spinner/Spinner";
-import { Button } from "../Button/Button";
-import { Stack } from "../Layout/Layout";
-import { Specimen, Specimens } from "../../storybook/Specimen";
-import { Skeleton } from "./Skeleton";
+import { Spinner } from "../Spinner/Spinner.tsx";
+import { Button } from "../Button/Button.tsx";
+import { Stack } from "../Layout/Layout.tsx";
+import { Specimen, Specimens } from "../../storybook/Specimen.tsx";
+import { Skeleton } from "./Skeleton.tsx";
 
 const meta = {
   title: "States/Skeleton and Spinner",

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ArrowRight, Download } from "lucide-react";
-import { Specimen, Specimens } from "../../storybook/Specimen";
-import { ButtonLink } from "./ButtonLink";
+import { Specimen, Specimens } from "../../storybook/Specimen.tsx";
+import { ButtonLink } from "./ButtonLink.tsx";
 
 const meta = {
   title: "Actions/ButtonLink",

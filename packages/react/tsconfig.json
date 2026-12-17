@@ -5,7 +5,7 @@
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "allowImportingTsExtensions": false,
+    "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": false,
     "noEmit": true,
     "declaration": false,

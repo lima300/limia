@@ -1,6 +1,6 @@
 import { type ChangeEvent, createContext, type InputHTMLAttributes, type ReactNode, type Ref, useContext, useId, useState } from "react";
-import { cx } from "../../internal/cx";
-import { FieldDescription, FieldError, FieldLabel, useFieldIds } from "../Field/Field";
+import { cx } from "../../internal/cx.ts";
+import { FieldDescription, FieldError, FieldLabel, useFieldIds } from "../Field/Field.tsx";
 import styles from "./Radio.module.css";
 
 interface RadioGroupContext {

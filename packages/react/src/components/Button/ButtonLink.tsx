@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ReactNode, Ref } from "react";
-import { cx } from "../../internal/cx";
-import type { Size } from "../../internal/tokens";
-import type { ButtonVariant } from "./Button";
+import { cx } from "../../internal/cx.ts";
+import type { Size } from "../../internal/tokens.ts";
+import type { ButtonVariant } from "./Button.tsx";
 import styles from "./Button.module.css";
 
 export interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {

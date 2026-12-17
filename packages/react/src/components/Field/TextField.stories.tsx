@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Mail, Search } from "lucide-react";
-import { Specimen, Specimens } from "../../storybook/Specimen";
-import { Fieldset } from "../Fieldset/Fieldset";
-import { TextField } from "../TextField/TextField";
+import { Specimen, Specimens } from "../../storybook/Specimen.tsx";
+import { Fieldset } from "../Fieldset/Fieldset.tsx";
+import { TextField } from "../TextField/TextField.tsx";
 
 const meta = {
   title: "Forms/TextField",

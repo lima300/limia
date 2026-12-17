@@ -2,9 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
-import { Radio, RadioGroup } from "../Radio/Radio";
-import { Switch } from "../Switch/Switch";
-import { Checkbox } from "./Checkbox";
+import { Radio, RadioGroup } from "../Radio/Radio.tsx";
+import { Switch } from "../Switch/Switch.tsx";
+import { Checkbox } from "./Checkbox.tsx";
 
 describe("Checkbox", () => {
   it("toggles from a click anywhere on the label", async () => {
