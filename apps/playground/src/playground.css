@@ -14,6 +14,7 @@
 .topbar {
   grid-area: top;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--lm-space-4);
@@ -25,6 +26,25 @@
   font-size: var(--lm-typography-heading-sm-font-size);
   font-weight: var(--lm-font-weight-bold);
   color: var(--lm-color-brand-polpa);
+}
+
+.topbar__wheel {
+  display: inline-grid;
+  transition: rotate var(--lm-duration-expressive) var(--lm-ease-emphasis);
+}
+
+/* Reduced motion: the secret does not happen (docs/04, 4.6). */
+@media (prefers-reduced-motion: reduce) {
+  .topbar__wheel {
+    rotate: none !important;
+  }
+}
+
+.topbar__kbd {
+  margin-inline-start: var(--lm-space-1);
+  color: var(--lm-color-text-secondary);
+  font-family: var(--lm-font-family-mono);
+  font-size: var(--lm-typography-caption-font-size);
 }
 
 .topbar__link {
@@ -164,6 +184,8 @@
   border-radius: var(--lm-radius-lg);
   /* Covers the empty frame, in the playground's own theme. */
   background: var(--lm-color-surface-default);
+  /* On short screens the invitation scrolls instead of running under the composer. */
+  overflow: auto;
 }
 
 .preview__empty > * {

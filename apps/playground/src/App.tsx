@@ -1,14 +1,15 @@
 import { type Issue, toJsx, type UiNode, type UiScreen, validate, type WireScreen } from "@limia/ai";
 import type { Mode, Theme } from "@limia/tokens";
-import { Alert, Badge, Button, Heading, Spinner, Stack, Switch, TabItem, Tabs, Text, Textarea, VisuallyHidden } from "@limia/react";
+import { Alert, Badge, Button, type Command, CommandPalette, Heading, Spinner, Stack, Switch, TabItem, Tabs, Text, Textarea, VisuallyHidden } from "@limia/react";
 import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GenerateEvent } from "../api/_lib/events.ts";
 import { requestScreen } from "./api.ts";
 import { type HistoryEntry, loadHistory, saveHistory } from "./history.ts";
 import { Preview } from "./Preview.tsx";
 import { SAMPLE } from "./sample.ts";
-import { buildTheme, loadTheme, type SavedTheme, saveTheme } from "./theme.ts";
+import { buildTheme, loadTheme, type SavedTheme, STARTERS, saveTheme } from "./theme.ts";
 import { ThemeBuilder } from "./ThemeBuilder.tsx";
+import { Wheel } from "./Wheel.tsx";
 
 const EXAMPLES = [
   "A sign-up form for a yoga studio, with name, email, a class level and a consent checkbox",
@@ -51,6 +52,11 @@ export function App() {
   const theme = themeSaved.enabled ? lastTheme : null;
   const [selected, setSelected] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
+  const promptRef = useRef<HTMLTextAreaElement>(null);
+  const [tab, setTab] = useState<string | number>("checks");
+  const [palette, setPalette] = useState(false);
+  // Typing "limia" in the palette turns the wheel one segment (docs/04, 4.6).
+  const [turns, setTurns] = useState(0);
 
   useEffect(() => saveHistory(history), [history]);
   useEffect(() => saveTheme(themeSaved), [themeSaved]);
@@ -64,11 +70,12 @@ export function App() {
     controller.current?.abort();
   }, []);
 
-  // Esc cancels a generation from anywhere on the page.
+  // Esc cancels a generation from anywhere on the page, except inside a
+  // dialog such as the command palette, where it only closes the dialog.
   useEffect(() => {
     if (!busy) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") cancel();
+      if (event.key === "Escape" && !(event.target instanceof Element && event.target.closest("dialog"))) cancel();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -127,12 +134,69 @@ export function App() {
   }
 
   const code = useMemo(() => (current ? toJsx(current.screen, componentName(current.screen.title)) : ""), [current]);
+
+  const commands = useMemo<Command[]>(() => {
+    const show = (key: string, label: string): Command => ({ id: `tab-${key}`, label, group: "Inspector", onSelect: () => setTab(key) });
+    const startOver = () => {
+      setCurrent(null);
+      setSelected(null);
+      promptRef.current?.focus();
+    };
+    const list: Command[] = [
+      { id: "prompt", label: current && refine ? "Describe a change" : "Describe a screen", group: "Screen", keywords: ["prompt", "generate", "write"], onSelect: () => promptRef.current?.focus() },
+      ...(busy ? [{ id: "cancel", label: "Cancel the generation", group: "Screen", shortcut: "esc", onSelect: cancel }] : []),
+      ...(current ? [{ id: "new", label: "Start a new screen", group: "Screen", keywords: ["clear", "reset"], onSelect: startOver }] : []),
+      { id: "sample", label: "Open the sample screen", group: "Screen", keywords: ["example", "demo"], onSelect: () => { setCurrent(open(SAMPLE)); setSelected(null); } },
+      ...(current ? [{ id: "copy", label: "Copy the JSX", group: "Screen", keywords: ["code", "export", "react"], onSelect: () => void navigator.clipboard.writeText(code) }] : []),
+      {
+        id: "mode",
+        label: mode === "dark" ? "Show the preview in light mode" : "Show the preview in dark mode",
+        group: "Preview",
+        keywords: ["theme", "dark", "light", "night"],
+        onSelect: () => setMode(mode === "dark" ? "light" : "dark"),
+      },
+      {
+        id: "custom",
+        label: themeSaved.enabled ? "Use the LIMIA theme" : "Use the custom theme",
+        group: "Preview",
+        keywords: ["theme", "colors", "brand"],
+        onSelect: () => setThemeSaved({ ...themeSaved, enabled: !themeSaved.enabled }),
+      },
+      ...Object.entries(STARTERS).map(([key, draft]) => ({
+        id: `starter-${key}`,
+        label: `Try the ${key[0]?.toUpperCase()}${key.slice(1)} theme`,
+        group: "Preview",
+        keywords: ["theme", "starter"],
+        onSelect: () => {
+          setThemeSaved({ enabled: true, draft: { ...draft, name: themeSaved.draft.name } });
+          setTab("theme");
+        },
+      })),
+      show("checks", "Show the checks"),
+      show("tree", "Show the components"),
+      show("code", "Show the code"),
+      show("theme", "Edit the theme"),
+      ...history.map((entry) => ({
+        id: `history-${entry.id}`,
+        label: entry.title,
+        group: "History",
+        keywords: [entry.prompt],
+        onSelect: () => {
+          setCurrent(open(entry));
+          setSelected(null);
+        },
+      })),
+      { id: "about", label: "Go to the LIMIA site", group: "Help", keywords: ["about", "docs", "home"], onSelect: () => window.location.assign("https://limia.otaviolima.dev/") },
+    ];
+    return list;
+  }, [current, refine, busy, cancel, code, mode, themeSaved, history]);
   const node = useMemo(() => (current && selected ? find(current.screen.root, selected) : null), [current, selected]);
 
   return (
     <div className="playground">
       <header className="topbar">
         <Stack direction="row" gap={3} align="center">
+          <Wheel turns={turns} />
           <span className="topbar__name">LIMIA</span>
           <Heading level={1} size="sm">
             Playground
@@ -141,10 +205,24 @@ export function App() {
             Beta
           </Badge>
         </Stack>
-        <a className="topbar__link" href="https://limia.otaviolima.dev/">
-          About LIMIA
-        </a>
+        <Stack direction="row" gap={4} align="center">
+          <Button variant="ghost" size="sm" aria-keyshortcuts="Meta+K Control+K" onClick={() => setPalette(true)}>
+            Commands <kbd className="topbar__kbd">⌘K</kbd>
+          </Button>
+          <a className="topbar__link" href="https://limia.otaviolima.dev/">
+            About LIMIA
+          </a>
+        </Stack>
       </header>
+      <CommandPalette
+        open={palette}
+        onOpenChange={setPalette}
+        commands={commands}
+        placeholder="Search commands and history"
+        onQueryChange={(query) => {
+          if (query.trim().toLowerCase() === "limia") setTurns((n) => n + 1);
+        }}
+      />
 
       <nav className="history" aria-labelledby="history-title">
         <Heading level={2} size="sm" id="history-title">
@@ -245,6 +323,7 @@ export function App() {
             </Alert>
           )}
           <Textarea
+            ref={promptRef}
             label={current && refine ? "Describe the change" : "Describe the screen"}
             description="Press Ctrl+Enter or ⌘+Enter to generate. Esc cancels."
             rows={3}
@@ -287,7 +366,7 @@ export function App() {
         <Heading level={2} size="sm" id="inspector-title">
           Inspector
         </Heading>
-        <Tabs aria-label="Inspector">
+        <Tabs aria-label="Inspector" selectedKey={tab} onSelectionChange={setTab}>
           <TabItem key="checks" title="Checks">
             {current ? <Checks current={current} /> : <NoScreen />}
           </TabItem>

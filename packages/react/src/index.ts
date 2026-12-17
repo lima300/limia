@@ -6,6 +6,7 @@ export { Button, type ButtonProps, type ButtonVariant } from "./components/Butto
 export { ButtonLink, type ButtonLinkProps } from "./components/Button/ButtonLink.tsx";
 export { Card, type CardProps, type HeadingLevel } from "./components/Card/Card.tsx";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox/Checkbox.tsx";
+export { type Command, CommandPalette, type CommandPaletteProps } from "./components/CommandPalette/CommandPalette.tsx";
 export { Dialog, type DialogProps } from "./components/Dialog/Dialog.tsx";
 export { EmptyState, type EmptyStateProps } from "./components/EmptyState/EmptyState.tsx";
 export type { FieldBaseProps } from "./components/Field/Field.tsx";

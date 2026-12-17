@@ -138,3 +138,61 @@ test.describe("theme builder", () => {
     await expect(page.getByRole("radio", { name: "Sharp" })).toBeChecked();
   });
 });
+
+test.describe("command palette", () => {
+  test("opens with the keyboard, runs a command and returns focus", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open the sample screen" }).waitFor();
+    await page.keyboard.press("ControlOrMeta+k");
+    const search = page.getByRole("combobox", { name: "Commands" });
+    await expect(search).toBeFocused();
+
+    await search.fill("sample");
+    await expect(page.locator('[role="status"]').filter({ hasText: "1 command" })).toHaveCount(1);
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog", { name: "Commands" })).toBeHidden();
+    await expect(page.frameLocator("iframe").getByRole("heading", { level: 1, name: "Plan your week of classes" })).toBeVisible();
+
+    // A command that moves focus wins over the return to the page.
+    await page.getByRole("button", { name: "Commands" }).click();
+    await page.getByRole("combobox", { name: "Commands" }).fill("describe");
+    await page.keyboard.press("Enter");
+    await expect(page.getByLabel("Describe the change")).toBeFocused();
+  });
+
+  test("switches the inspector tab and passes axe while open", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Commands" }).click();
+    await expect(page.getByRole("group", { name: "Inspector" })).toBeVisible();
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+    expect(results.violations.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.target.join(" ")}`))).toEqual([]);
+    await page.getByRole("option", { name: "Edit the theme" }).click();
+    await expect(page.getByRole("tab", { name: "Theme" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test('turns the wheel when someone types "limia"', async ({ page }) => {
+    await page.goto("/");
+    const wheel = page.locator(".topbar__wheel");
+    await page.keyboard.press("ControlOrMeta+k");
+    await page.keyboard.type("limia");
+    await expect(wheel).toHaveAttribute("style", /rotate: 45deg/);
+    // Typing it again turns it one more segment.
+    await page.keyboard.press("Backspace");
+    await page.keyboard.type("a");
+    await expect(wheel).toHaveAttribute("style", /rotate: 90deg/);
+  });
+
+  test("Esc closes the palette without canceling a generation", async ({ page }) => {
+    // A generation that never finishes.
+    await page.route("/api/generate", () => {});
+    await page.goto("/");
+    await page.getByLabel("Describe the screen").fill("A login screen");
+    await page.getByRole("button", { name: "Generate" }).click();
+    await expect(page.getByRole("button", { name: "Cancel" })).toBeVisible();
+    await page.keyboard.press("ControlOrMeta+k");
+    await expect(page.getByRole("option", { name: "Cancel the generation" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Commands" })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Cancel" })).toBeVisible();
+  });
+});

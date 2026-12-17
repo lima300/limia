@@ -12,6 +12,11 @@ const en = {
   close: "Close",
   loading: "Loading",
   characterCount: (count: number, max: number) => `${count} of ${max} characters`,
+  commands: "Commands",
+  searchCommands: "Search commands",
+  noCommands: (query: string) => `No commands match "${query}".`,
+  commandCount: (count: number) => (count === 1 ? "1 command" : `${count} commands`),
+  commandHints: { move: "move", run: "run", close: "close" },
 };
 
 export type Messages = typeof en;
@@ -24,6 +29,11 @@ const ptBR: Messages = {
   close: "Fechar",
   loading: "Carregando",
   characterCount: (count, max) => `${count} de ${max} caracteres`,
+  commands: "Comandos",
+  searchCommands: "Buscar comandos",
+  noCommands: (query) => `Nenhum comando corresponde a "${query}".`,
+  commandCount: (count) => (count === 1 ? "1 comando" : `${count} comandos`),
+  commandHints: { move: "mover", run: "executar", close: "fechar" },
 };
 
 export function messagesFor(locale: string): Messages {

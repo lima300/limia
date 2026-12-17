@@ -1,0 +1,221 @@
+@layer limia.components {
+  .root {
+    inline-size: min(40rem, calc(100% - var(--lm-space-8)));
+    max-block-size: min(32rem, calc(100% - var(--lm-space-8)));
+    margin: 12vh auto auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--lm-radius-xl);
+    background: var(--lm-color-surface-raised);
+    color: var(--lm-color-text-primary);
+    box-shadow: var(--lm-elevation-3);
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--lm-duration-base) var(--lm-ease-enter),
+      translate var(--lm-duration-base) var(--lm-ease-enter),
+      overlay var(--lm-duration-base) allow-discrete,
+      display var(--lm-duration-base) allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--lm-motion-distance) * -1);
+    }
+  }
+
+  .root[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .root:not([open]) {
+    opacity: 0;
+    translate: 0 calc(var(--lm-motion-distance) * -1);
+    transition-timing-function: var(--lm-ease-exit);
+  }
+
+  .root::backdrop {
+    background: var(--lm-color-overlay-scrim);
+    opacity: 1;
+    transition:
+      opacity var(--lm-duration-base) var(--lm-ease-enter),
+      overlay var(--lm-duration-base) allow-discrete,
+      display var(--lm-duration-base) allow-discrete;
+
+    @starting-style { opacity: 0; }
+  }
+
+  .root:not([open])::backdrop { opacity: 0; }
+
+  :global(html):has(.root[open]) {
+    overflow: hidden;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: var(--lm-space-3);
+    padding: var(--lm-space-3) var(--lm-space-4);
+    border-block-end: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
+  }
+
+  .searchIcon {
+    flex: none;
+    inline-size: var(--lm-size-icon-md);
+    block-size: var(--lm-size-icon-md);
+    color: var(--lm-color-text-secondary);
+  }
+
+  /* The field is the whole header; the dialog's edge is its box, so the ring goes on the header. */
+  .input {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: var(--lm-size-control-md);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--lm-typography-body-lg-font-size);
+    outline: none;
+    box-shadow: none;
+  }
+
+  .input::placeholder {
+    color: var(--lm-color-text-muted);
+    opacity: 1;
+  }
+
+  .search:has(.input:focus-visible) {
+    box-shadow: inset 0 calc(var(--lm-focus-width) * -1) 0 var(--lm-color-focus-ring);
+  }
+
+  .list {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--lm-space-2);
+    scroll-padding-block: var(--lm-space-2);
+  }
+
+  .list:empty {
+    display: none;
+  }
+
+  .group + .group {
+    margin-block-start: var(--lm-space-2);
+  }
+
+  .groupLabel {
+    padding: var(--lm-space-2) var(--lm-space-3) var(--lm-space-1);
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-caption-font-size);
+    font-weight: var(--lm-font-weight-semibold);
+    line-height: var(--lm-typography-caption-line-height);
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: var(--lm-space-3);
+    min-block-size: var(--lm-size-control-md);
+    padding: var(--lm-space-2) var(--lm-space-3);
+    border-radius: var(--lm-radius-md);
+    cursor: pointer;
+  }
+
+  /* The active option: the polpa edge from the playground and the lessons. */
+  .option[aria-selected="true"] {
+    background: var(--lm-color-action-ghost-bg-hover);
+    box-shadow: inset var(--lm-focus-width) 0 0 var(--lm-color-brand-polpa);
+  }
+
+  .option[aria-disabled="true"] {
+    color: var(--lm-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  .icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    color: var(--lm-color-text-secondary);
+  }
+
+  .icon > svg {
+    inline-size: var(--lm-size-icon-md);
+    block-size: var(--lm-size-icon-md);
+  }
+
+  .label {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .shortcut,
+  .footer kbd {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--lm-space-1);
+    border: var(--lm-border-width-1) solid var(--lm-color-border-strong);
+    border-radius: var(--lm-radius-sm);
+    color: var(--lm-color-text-secondary);
+    font-family: var(--lm-font-family-mono);
+    font-size: var(--lm-typography-caption-font-size);
+    line-height: var(--lm-typography-caption-line-height);
+  }
+
+  .empty {
+    margin: 0;
+    padding: var(--lm-space-6) var(--lm-space-4);
+    color: var(--lm-color-text-secondary);
+    text-align: center;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lm-space-4);
+    padding: var(--lm-space-2) var(--lm-space-4);
+    border-block-start: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-caption-font-size);
+  }
+
+  .footer kbd {
+    margin-inline-end: var(--lm-space-1);
+  }
+
+  .footer kbd > svg {
+    inline-size: 0.875em;
+    block-size: 0.875em;
+  }
+
+  .status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Phones: the palette takes the top of the screen, and the hints go (no arrow keys). */
+  @media (width < 40rem) {
+    .root {
+      margin-block-start: var(--lm-space-4);
+    }
+
+    .footer { display: none; }
+  }
+
+  @media (forced-colors: active) {
+    .root { border: var(--lm-border-width-1) solid CanvasText; }
+    .option[aria-selected="true"] { outline: var(--lm-focus-width) solid Highlight; }
+  }
+}
