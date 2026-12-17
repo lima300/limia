@@ -14,7 +14,7 @@ import StyleDictionary from "style-dictionary";
 import type { DesignTokens, TransformedToken } from "style-dictionary/types";
 import { formattedVariables } from "style-dictionary/utils";
 import {
-  colorValue, CONTROL_SIZE, ELEVATION, limiaTheme, MODES, ROLE_NAMES, ROLES, sampleThemes,
+  colorValue, CONTROL_SIZE, ELEVATION, INVERSE_SURFACE, limiaTheme, MODES, ROLE_NAMES, ROLES, sampleThemes,
   type Mode, type Role,
 } from "../src/index.ts";
 
@@ -157,6 +157,10 @@ const transforms = ["attribute/cti", "name/kebab", "cubicBezier/css"];
 const base = [join(root, "tokens/base/*.json"), join(gen, "primitives.json")];
 const isSemantic = (t: TransformedToken) => /(light|dark)\.json$/.test(t.filePath);
 
+// An inverse surface takes the opposite mode's semantic tokens, so everything
+// inside it (text, buttons, links, focus) uses pairs already checked in that mode.
+const INVERSE = INVERSE_SURFACE;
+
 const sdLight = new StyleDictionary({
   source: [...base, join(gen, "light.json")],
   preprocessors: ["limia/typography"],
@@ -168,6 +172,8 @@ const sdLight = new StyleDictionary({
       files: [
         { destination: "primitives.css", format: "limia/css-block", filter: (t) => !isSemantic(t), options: { selector: ":root", outputReferences: true } },
         { destination: "light.css", format: "limia/css-block", filter: isSemantic, options: { selector: ':root,\n[data-theme="light"]', colorScheme: "light", outputReferences: true } },
+        { destination: "light-inverse.css", format: "limia/css-block", filter: isSemantic, options: { selector: `[data-theme="dark"] ${INVERSE}`, colorScheme: "light", outputReferences: true } },
+        { destination: "light-inverse-auto.css", format: "limia/css-block", filter: isSemantic, options: { selector: `:root:not([data-theme]) ${INVERSE}`, colorScheme: "light", outputReferences: true } },
       ],
     },
     js: {
@@ -195,6 +201,7 @@ const sdDark = new StyleDictionary({
       files: [
         { destination: "dark.css", format: "limia/css-block", filter: isSemantic, options: { selector: '[data-theme="dark"]', colorScheme: "dark", outputReferences: true } },
         { destination: "dark-auto.css", format: "limia/css-block", filter: isSemantic, options: { selector: ":root:not([data-theme])", colorScheme: "dark", outputReferences: true } },
+        { destination: "dark-inverse.css", format: "limia/css-block", filter: isSemantic, options: { selector: `:root ${INVERSE},\n[data-theme="light"] ${INVERSE}`, colorScheme: "dark", outputReferences: true } },
       ],
     },
   },
@@ -221,9 +228,17 @@ ${indent(part("light.css"))}
 
 ${indent(part("dark.css"))}
 
+  /* Inverse surfaces take the opposite mode. The block for dark pages comes
+     last: on <html data-theme="dark"> it ties with ":root" and must win. */
+${indent(part("dark-inverse.css"))}
+
+${indent(part("light-inverse.css"))}
+
   /* Follow the system when the page has not chosen a theme. */
   @media (prefers-color-scheme: dark) {
 ${indent(part("dark-auto.css"), 4)}
+
+${indent(part("light-inverse-auto.css"), 4)}
   }
 
   /* Compact density: tables and panels. */

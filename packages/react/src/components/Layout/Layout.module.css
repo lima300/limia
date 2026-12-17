@@ -12,9 +12,11 @@
   .box[data-surface="raised"] { background: var(--lm-color-surface-raised); }
   .box[data-surface="sunken"] { background: var(--lm-color-surface-sunken); }
 
+  /* The tokens give this scope the opposite mode (see @limia/tokens), so the
+     band is that mode's page and every component inside keeps its contrast. */
   .box[data-surface="inverse"] {
-    background: var(--lm-color-surface-inverse);
-    color: var(--lm-color-text-inverse);
+    background: var(--lm-color-bg-page);
+    color: var(--lm-color-text-primary);
   }
 
   .stack {

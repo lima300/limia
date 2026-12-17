@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { colorValue, limiaTheme, MODES, ROLE_NAMES, roleVar } from "../src/index.ts";
+import { colorValue, INVERSE_SURFACE, limiaTheme, MODES, ROLE_NAMES, roleVar } from "../src/index.ts";
 
 const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), "utf8");
 
@@ -42,6 +42,33 @@ describe("LIMIA theme", () => {
         const got = resolve(blocks[mode][roleVar(role)] ?? "missing");
         expect(got.toUpperCase(), `${mode} ${role}`).toBe(colorValue(limiaTheme.colors[mode][role]).toUpperCase());
       }
+    }
+
+    // Inverse surfaces take the opposite mode, on explicit and automatic pages.
+    const inverse = {
+      dark: [vars(`[data-theme="light"] ${INVERSE_SURFACE}`)],
+      light: [vars(`[data-theme="dark"] ${INVERSE_SURFACE}`), vars(`:root:not([data-theme]) ${INVERSE_SURFACE}`)],
+    };
+    for (const mode of MODES) {
+      for (const block of inverse[mode]) {
+        for (const role of ROLE_NAMES) {
+          const got = resolve(block[roleVar(role)] ?? "missing");
+          expect(got.toUpperCase(), `inverse ${mode} ${role}`).toBe(colorValue(limiaTheme.colors[mode][role]).toUpperCase());
+        }
+      }
+    }
+  });
+
+  it("createTheme writes inverse blocks with the opposite mode's colors", () => {
+    const css = limiaTheme.toCSS();
+    for (const [mode, other] of [["light", "dark"], ["dark", "light"]] as const) {
+      const selector = `${limiaTheme.selectors[mode]} ${INVERSE_SURFACE} {`;
+      const start = css.indexOf(selector);
+      expect(start, selector).toBeGreaterThan(-1);
+      const body = css.slice(start, css.indexOf("}", start));
+      expect(body).toContain(`color-scheme: ${other};`);
+      expect(body).toContain(`${roleVar("bg.page")}: ${colorValue(limiaTheme.colors[other]["bg.page"])};`);
+      expect(body).not.toContain("--lm-radius-");
     }
   });
 

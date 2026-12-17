@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
@@ -7,7 +7,7 @@ import { chromium } from "playwright";
 import { type Category, cases, type EvalCase } from "./cases.ts";
 import { fakeAnswers } from "./fake.ts";
 import { type AxeReport, axe, screenHtml } from "./page.ts";
-import { report } from "./report.ts";
+import { type Meta, report } from "./report.ts";
 import { countNodes, missingComponents, tokensOnly } from "./score.ts";
 
 export interface CaseResult {
@@ -37,6 +37,7 @@ const { values } = parseArgs({
     limit: { type: "string" },
     concurrency: { type: "string", default: "4" },
     fake: { type: "boolean", default: false },
+    rescore: { type: "boolean", default: false },
     "no-report": { type: "boolean", default: false },
   },
 });
@@ -53,7 +54,17 @@ if (values.only) {
   selected = cases.filter((c) => ids.has(c.id) || ids.has(c.category));
 }
 if (values.limit) selected = selected.slice(0, Number(values.limit));
-if (!values.fake && !process.env["ANTHROPIC_API_KEY"]) {
+const out = join(here, "../results");
+// --rescore renders and scores the answers saved by the last run again, with no
+// model calls: for checking a component or token change at no cost.
+const saved = values.rescore
+  ? (JSON.parse(readFileSync(join(out, "latest.json"), "utf8")) as { meta: Meta; results: CaseResult[] })
+  : null;
+if (saved) {
+  const ids = new Set(saved.results.map((r) => r.id));
+  selected = selected.filter((c) => ids.has(c.id));
+}
+if (!saved && !values.fake && !process.env["ANTHROPIC_API_KEY"]) {
   console.error("Set ANTHROPIC_API_KEY, or run with --fake to check the harness without the model.");
   process.exit(2);
 }
@@ -69,10 +80,36 @@ const settle = async (reserved: number, actual: number) => {
   spent += actual - reserved;
 };
 
-const client = values.fake ? fakeAnswers() : new Anthropic();
+const client = values.fake || saved ? fakeAnswers() : new Anthropic();
 const browser = await chromium.launch({ channel: "chrome" });
 
+async function score(base: Omit<CaseResult, "outcome">, c: EvalCase, screen: unknown, warnings: string[]): Promise<CaseResult> {
+  const checked = validate(screen);
+  if (!checked.ok) return { ...base, outcome: "invalid", errors: checked.errors };
+  const portuguese = c.category === "portuguese" || c.id === "change-translate";
+  const html = screenHtml(checked.screen, portuguese ? "pt-BR" : "en-US");
+  const lang = portuguese ? "pt-BR" : "en";
+  return {
+    ...base,
+    outcome: "result",
+    nodes: countNodes(checked.screen),
+    warnings,
+    tokens: tokensOnly(html),
+    missing: missingComponents(checked.screen, c.includes),
+    axe: { light: await axe(browser, c.id, html, lang, "light"), dark: await axe(browser, c.id, html, lang, "dark") },
+    screen,
+  };
+}
+
+async function rescoreCase(c: EvalCase): Promise<CaseResult> {
+  const before = saved!.results.find((r) => r.id === c.id)!;
+  if (before.outcome !== "result") return before;
+  const { id, category, prompt, attempts, usd, seconds, warnings = [] } = before;
+  return score({ id, category, prompt, attempts, usd, seconds }, c, before.screen, warnings);
+}
+
 async function runCase(c: EvalCase): Promise<CaseResult> {
+  if (saved) return rescoreCase(c);
   const started = performance.now();
   let outcome: GenerateOutcome;
   try {
@@ -87,20 +124,7 @@ async function runCase(c: EvalCase): Promise<CaseResult> {
   if (outcome.type === "error") return { ...base, error: outcome.message };
   if (outcome.type === "invalid") return { ...base, errors: outcome.errors };
 
-  const checked = validate(outcome.screen);
-  if (!checked.ok) return { ...base, outcome: "invalid", errors: checked.errors };
-  const portuguese = c.category === "portuguese" || c.id === "change-translate";
-  const html = screenHtml(checked.screen, portuguese ? "pt-BR" : "en-US");
-  const lang = portuguese ? "pt-BR" : "en";
-  return {
-    ...base,
-    nodes: countNodes(checked.screen),
-    warnings: outcome.warnings.map((w) => w.rule),
-    tokens: tokensOnly(html),
-    missing: missingComponents(checked.screen, c.includes),
-    axe: { light: await axe(browser, c.id, html, lang, "light"), dark: await axe(browser, c.id, html, lang, "dark") },
-    screen: outcome.screen,
-  };
+  return score(base, c, outcome.screen, outcome.warnings.map((w) => w.rule));
 }
 
 const results: CaseResult[] = [];
@@ -121,14 +145,15 @@ await browser.close();
 const order = new Map(selected.map((c, i) => [c.id, i]));
 results.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
 
-const meta = { date: new Date().toISOString(), model: DEFAULT_MODEL, effort: "medium", fake: values.fake, cases: results.length };
-const out = join(here, "../results");
+const meta: Meta = saved
+  ? { ...saved.meta, cases: results.length, rescored: new Date().toISOString() }
+  : { date: new Date().toISOString(), model: DEFAULT_MODEL, effort: "medium", fake: values.fake, cases: results.length };
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "latest.json"), `${JSON.stringify({ meta, results }, null, 2)}\n`);
 const { markdown, passed, failures } = report(meta, results);
 writeFileSync(join(out, "report.md"), markdown);
 // Only a full run with the real model updates the published numbers.
-if (!values["no-report"] && !values.fake && !values.only && !values.limit) writeFileSync(join(root, "docs/generated/ai-evals.md"), markdown);
+if (!values["no-report"] && !meta.fake && !values.only && !values.limit) writeFileSync(join(root, "docs/generated/ai-evals.md"), markdown);
 console.log(`\n${markdown}`);
 if (!passed) {
   console.error(`Thresholds not met:\n${failures.map((f) => `- ${f}`).join("\n")}`);

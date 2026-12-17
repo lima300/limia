@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Specimen, Specimens } from "../../storybook/Specimen.tsx";
+import { Button } from "../Button/Button.tsx";
+import { Heading } from "../Heading/Heading.tsx";
+import { Link } from "../Link/Link.tsx";
+import { Text } from "../Text/Text.tsx";
 import { Box, Container, Grid, Stack } from "./Layout.tsx";
 
 const meta = {
@@ -75,10 +79,29 @@ export const Surfaces: Story = {
       <Specimen title="Sunken" description="Recessed areas: wells, code, placeholders.">
         <Box padding={6} surface="sunken" radius="lg">Sunken</Box>
       </Specimen>
-      <Specimen title="Inverse" description="High-contrast blocks on the opposite theme.">
+      <Specimen title="Inverse" description="A band in the opposite mode, for expressive moments.">
         <Box padding={6} surface="inverse" radius="lg">Inverse</Box>
       </Specimen>
     </Specimens>
+  ),
+};
+
+// The inverse scope takes the opposite mode's tokens, so the components inside
+// keep their contrast without overrides.
+export const InverseContent: Story = {
+  parameters: { specimen: { width: "32rem", fill: true } },
+  render: () => (
+    <Box padding={8} surface="inverse" radius="lg">
+      <Stack gap={4}>
+        <Heading level={2} size="display-md">Ship the next release</Heading>
+        <Text tone="secondary">Everything inside an inverse band uses the opposite mode, so text, buttons and links stay readable.</Text>
+        <Stack direction="row" gap={2} wrap align="center">
+          <Button variant="accent">Start now</Button>
+          <Button variant="secondary">See pricing</Button>
+          <Link href="#">Read the guide</Link>
+        </Stack>
+      </Stack>
+    </Box>
   ),
 };
 
