@@ -22,7 +22,7 @@
 | | Breadcrumbs | P1 | Own (`<nav>` + `<ol>`) | Link |
 | | Menu | P1 | React Aria | Popover |
 | | Side nav / header | P1 | Own | Link, Menu |
-| | Command palette (⌘K) | P2 | React Aria (Combobox) | Dialog, Combobox |
+| | Command palette (⌘K) | P2 | Own: ARIA combobox pattern in a native `<dialog>`, React Aria `useFilter` | Dialog ✓ |
 | Content | Card | P0 | Own | — |
 | | List | P1 | Own | — |
 | | Table (sorting) | P1 | React Aria | — |
@@ -125,6 +125,16 @@
 - **Visual:** `radius-xl`, `elevation-3`, overlay background `casca-950` at 50%.
 - **Accessibility:** focus goes to the first useful element (or the title, in long dialogs); returns to the element that opened it on close; `aria-labelledby` on the title; a destructive dialog focuses the "Cancelar" ("Cancel") button.
 - **Drawer:** same behavior, entering from the side (desktop) or from the bottom (mobile).
+
+### Command palette
+
+- **Base:** a modal `<dialog>` with the ARIA combobox pattern inside: focus stays in the search field, and the arrows move the active option with `aria-activedescendant`. It is its own component rather than React Aria's ComboBox, which expects a field with a popover; here the list is always open. React Aria's `useFilter` does the matching, so accents and case don't matter ("configuracoes" finds "Configurações").
+- **Anatomy:** search field · results in named groups (each option has an optional icon and shortcut) · hints (↑↓, ↵, esc). Nothing matches: a line that repeats the search.
+- **Opening:** ⌘K or Ctrl+K from anywhere toggles it. The page also needs a visible button with `aria-keyshortcuts`, because a shortcut nobody can see is not a way in.
+- **Behavior:** a new search starts at the first result; arrows wrap and skip disabled commands; Enter or a click closes the palette, returns focus to where it was, and only then runs the command, so a command may move focus. The number of results is announced politely as the search changes.
+- **Content:** labels start with a verb ("Open the settings"); keywords catch other words for the same thing. Every command also exists on screen: the palette is a shortcut, never the only way.
+- **Visual:** `radius-xl`, `elevation-3`, near the top of the screen so the list grows downward; the active option has the polpa edge, like the selected item in the playground.
+- **Secret:** typing "limia" turns the wheel one segment (see 7.3). The component only reports the search (`onQueryChange`); the app owns the wheel.
 
 ### Tooltip
 

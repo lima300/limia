@@ -84,6 +84,15 @@ Automated checks find about a third of accessibility problems. They don't replac
 - Focus goes to the first focusable element, or to `initialFocusRef`. The close button is last in the DOM, so it is never focused first. Destructive dialogs use `role="alertdialog"` and focus Cancel.
 - On close, focus returns to the element that opened it.
 
+### CommandPalette
+
+- A native `<dialog>` opened with `showModal()`, named "Commands" (or `label`). Esc and a click on the backdrop close it.
+- The search field is a `combobox` with `aria-expanded="true"`, `aria-controls` on the `listbox` and `aria-activedescendant` on the active option, so focus never leaves the field while the arrows move through the results. Page Up and Page Down jump five.
+- Groups are `role="group"` named by their heading. Disabled commands stay listed with `aria-disabled`, and the arrows skip them.
+- The number of results is announced in a polite `status` region as the search changes. The key hints are hidden from screen readers, which announce the combobox's own keys.
+- On close, focus returns to the element that opened it, and the command runs after that.
+- ⌘K or Ctrl+K toggles it. The button that opens it carries `aria-keyshortcuts`.
+
 ### Alert
 
 - `role="status"` by default, so it is announced politely when it appears. `urgent` uses `role="alert"`, only for errors that need attention now.

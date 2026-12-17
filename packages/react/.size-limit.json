@@ -40,6 +40,16 @@
     "limit": "3.5 kB"
   },
   {
+    "name": "CommandPalette",
+    "path": "dist/index.js",
+    "import": "{ CommandPalette }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "5 kB"
+  },
+  {
     "name": "Tabs (React Aria)",
     "path": "dist/index.js",
     "import": "{ Tabs, TabItem }",

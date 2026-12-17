@@ -49,6 +49,7 @@ const SPEC: Record<string, string> = {
   Card: "Card",
   Alert: "Alert and Toast",
   Dialog: "Dialog and Drawer",
+  CommandPalette: "Command palette",
   Tooltip: "Tooltip",
   EmptyState: "EmptyState, loading and error",
   "Skeleton and Spinner": "EmptyState, loading and error",
@@ -71,6 +72,7 @@ const A11Y: Record<string, string> = {
   Tabs: "Tabs (React Aria)",
   Tooltip: "Tooltip (React Aria)",
   Dialog: "Dialog",
+  CommandPalette: "CommandPalette",
   Alert: "Alert",
   Badge: "Badge",
   Card: "Card",
@@ -83,7 +85,7 @@ const A11Y: Record<string, string> = {
 const INTERACTIVE = new Set(["Dialog", "Tabs", "Tooltip", "IconButton", "TextField", "Textarea", "Checkbox"]);
 
 /** Stories left out of the site: they open a modal on load, which would cover the page. */
-const SKIP: Record<string, string[]> = { Dialog: ["Default", "Destructive"] };
+const SKIP: Record<string, string[]> = { Dialog: ["Default", "Destructive"], CommandPalette: ["Default", "NoResults"] };
 
 const GROUP_ORDER = ["Layout", "Typography", "Actions", "Forms", "Navigation", "Content", "Indicators", "Overlays", "Feedback", "States"];
 
