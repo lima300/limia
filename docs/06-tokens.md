@@ -147,6 +147,11 @@ In CSS, dots become hyphens: `color.action.primary.bg-hover` → `--lm-color-act
   :root:not([data-theme]) { /* same values as [data-theme="dark"] */ }
 }
 
+/* Inverse surfaces take the opposite mode */
+:root [data-surface="inverse"],
+[data-theme="light"] [data-surface="inverse"] { color-scheme: dark; /* dark values */ }
+[data-theme="dark"] [data-surface="inverse"] { color-scheme: light; /* light values */ }
+
 /* button.css — component tokens point to semantic tokens */
 .lm-button {
   --lm-button-primary-bg: var(--lm-color-action-primary-bg);
@@ -154,6 +159,8 @@ In CSS, dots become hyphens: `color.action.primary.bg-hover` → `--lm-color-act
   --lm-button-radius: var(--lm-radius-md);
 }
 ```
+
+**Inverse surfaces:** `<Box surface="inverse">` renders `data-surface="inverse"`, and the tokens give that scope the opposite mode's semantic values: a light page gets a dark band, a dark page a light one. The band's background is that mode's `bg/page`, and every component inside (text, buttons, links, fields, focus) uses pairs already checked for that mode, with no per-component overrides. `createTheme` writes the same blocks for custom themes. Limit: in a region with its own `data-theme` inside a page with another theme, the page's dark rule wins; one theme per page plus inverse bands is the supported case.
 
 **System high contrast:** in `@media (forced-colors: active)`, components use the system colors (`CanvasText`, `ButtonText`, `Highlight`) and transparent borders become visible (`border: 1px solid transparent` shows up in forced mode).
 

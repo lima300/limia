@@ -76,7 +76,7 @@ export const manifest = {
       padding: { type: "enum", values: SPACE, description: "Padding on all sides." },
       paddingInline: { type: "enum", values: SPACE, description: "Left and right padding." },
       paddingBlock: { type: "enum", values: SPACE, description: "Top and bottom padding." },
-      surface: { type: "enum", values: ["page", "default", "raised", "sunken", "inverse"], description: "Background. inverse is the dark band for expressive moments." },
+      surface: { type: "enum", values: ["page", "default", "raised", "sunken", "inverse"], description: "Background. inverse is a band in the opposite mode (dark on a light page, light on a dark page) for expressive moments; everything inside it adapts." },
       radius: { type: "enum", values: ["none", "sm", "md", "lg", "xl"], description: "Corner radius." },
       border: { type: "boolean", description: "A subtle border." },
       elevation: { type: "enum", values: [1, 2, 3], description: "Shadow depth." },

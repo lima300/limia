@@ -24,7 +24,10 @@ A run that misses a threshold exits with an error.
 pnpm evals                                  # all prompts; updates docs/generated/ai-evals.md
 pnpm evals -- --only pricing,forms          # some prompts, by id or kind
 pnpm --filter @limia/evals evals --fake     # the harness with a stand-in model: no key, no cost
+pnpm evals -- --rescore                     # score the last run's answers again: no model calls, no cost
 ```
+
+`--rescore` reads `results/latest.json`, renders each saved screen with the current packages and checks it again. Use it after a component or token change; the cost and time columns keep the original run's numbers.
 
 Each prompt costs about $0.10, so a full run is about $6. The run stops at `EVAL_MAX_USD` ($10 by default): every call first reserves the most it can cost. The key comes from `ANTHROPIC_API_KEY`, `apps/evals/.env.local` or `apps/playground/.env.local`.
 
