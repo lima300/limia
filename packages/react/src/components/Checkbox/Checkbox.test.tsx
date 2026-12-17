@@ -69,4 +69,13 @@ describe("Switch", () => {
     await userEvent.click(toggle);
     expect(toggle.checked).toBe(true);
   });
+
+  it("RadioGroup passes data attributes to its fieldset", () => {
+    render(
+      <RadioGroup label="Level" data-lm-node="level">
+        <Radio value="a">A</Radio>
+      </RadioGroup>,
+    );
+    expect(screen.getByRole("group", { name: "Level" }).getAttribute("data-lm-node")).toBe("level");
+  });
 });
