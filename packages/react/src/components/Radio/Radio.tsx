@@ -1,5 +1,6 @@
 import { type ChangeEvent, createContext, type InputHTMLAttributes, type ReactNode, type Ref, useContext, useId, useState } from "react";
 import { cx } from "../../internal/cx.ts";
+import { type DataAttributes, dataAttributes } from "../../internal/data-attributes.ts";
 import { FieldDescription, FieldError, FieldLabel, useFieldIds } from "../Field/Field.tsx";
 import styles from "./Radio.module.css";
 
@@ -14,7 +15,7 @@ interface RadioGroupContext {
 
 const RadioContext = createContext<RadioGroupContext | null>(null);
 
-export interface RadioGroupProps {
+export interface RadioGroupProps extends DataAttributes {
   /** Becomes the fieldset's legend. */
   label: ReactNode;
   description?: ReactNode;
@@ -46,6 +47,7 @@ export function RadioGroup({
   orientation = "vertical",
   className,
   children,
+  ...rest
 }: RadioGroupProps) {
   const auto = useId();
   const ids = useFieldIds(undefined, { description, error });
@@ -64,6 +66,7 @@ export function RadioGroup({
   };
   return (
     <fieldset
+      {...dataAttributes(rest)}
       className={cx(styles.group, className)}
       aria-describedby={ids.describedBy}
       aria-invalid={ids.invalid || undefined}

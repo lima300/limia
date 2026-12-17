@@ -27,6 +27,20 @@ describe("renderScreen", () => {
     expect(html).not.toMatch(/style="[^"]*(#|rgb)/);
   });
 
+  it("marks every node's element with its id when asked, and only then", () => {
+    const screen = screenOf(signUp);
+    const plain = renderToStaticMarkup(renderScreen(screen));
+    expect(plain).not.toContain("data-lm-node");
+    const html = renderToStaticMarkup(renderScreen(screen, { annotate: true }));
+    const marked = [...html.matchAll(/data-lm-node="([^"]+)"/g)].map((m) => m[1]);
+    // Every node is on the page once, fields on their input.
+    for (const id of ["page", "main", "title", "email", "plan", "plan-free", "country", "br", "terms", "help", "help-link", "create"]) {
+      expect(marked.filter((m) => m === id)).toHaveLength(1);
+    }
+    expect(html).toMatch(/<input[^>]*data-lm-node="email"/);
+    expect(html).toMatch(/<fieldset[^>]*data-lm-node="plan"/);
+  });
+
   it("renders tabs with their first panel", () => {
     const html = renderToStaticMarkup(
       renderScreen(

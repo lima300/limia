@@ -32,7 +32,16 @@ import type { UiNode, UiScreen } from "./tree.ts";
 export interface RenderOptions {
   /** Called with the node id when a generated Button is pressed. */
   onAction?: (nodeId: string) => void;
+  /**
+   * Puts the node id on each component's element, as data-lm-node, so a tool
+   * can point at the rendered screen (the playground outlines the selected
+   * node). Form fields carry it on their input, select or textarea.
+   */
+  annotate?: boolean;
 }
+
+/** The attribute annotate adds. */
+export const NODE_ATTRIBUTE = "data-lm-node";
 
 // The validator has already checked every prop against the manifest, so the
 // props are passed through as they are. The cast is the one place the
@@ -81,15 +90,17 @@ function renderNode(node: UiNode, options: RenderOptions): ReactNode {
     const rendered = nodes.map((child) => renderNode(child, options));
     return rendered.length === 1 ? rendered[0] : createElement(Stack, { direction: "row", gap: 2, wrap: true }, ...rendered);
   };
+  // The key and, with annotate, the node id on the element.
   const key = node.id;
+  const base = options.annotate ? { key, [NODE_ATTRIBUTE]: node.id } : { key };
 
   switch (node.component) {
     case "Option":
-      return createElement("option", { key, value: node.props["value"] }, node.text);
+      return createElement("option", { ...base, value: node.props["value"] }, node.text);
     case "Tabs":
       return createElement(
         Tabs as unknown as Any,
-        { key, "aria-label": node.props["label"] },
+        { ...base, "aria-label": node.props["label"] },
         node.children.map((item) =>
           createElement(TabItem as unknown as Any, { key: item.id, title: item.props["title"] }, ...item.children.map((c) => renderNode(c, options))),
         ),
@@ -97,26 +108,26 @@ function renderNode(node: UiNode, options: RenderOptions): ReactNode {
     case "Button":
       return createElement(
         components.Button,
-        { key, type: "button", ...node.props, ...(options.onAction ? { onClick: () => options.onAction?.(node.id) } : {}) },
+        { ...base, type: "button", ...node.props, ...(options.onAction ? { onClick: () => options.onAction?.(node.id) } : {}) },
         node.text,
       );
     case "Card":
-      return createElement(components.Card, { key, ...node.props, actions: slot("actions") }, ...children);
+      return createElement(components.Card, { ...base, ...node.props, actions: slot("actions") }, ...children);
     case "EmptyState":
     case "Alert":
-      return createElement(components[node.component], { key, ...node.props, action: slot("action") }, node.text);
+      return createElement(components[node.component], { ...base, ...node.props, action: slot("action") }, node.text);
     case "Select":
     case "RadioGroup":
-      return createElement(components[node.component], { key, name: node.id, ...node.props }, ...children);
+      return createElement(components[node.component], { ...base, name: node.id, ...node.props }, ...children);
     case "TextField":
     case "Textarea":
     case "Checkbox":
     case "Switch":
-      return createElement(components[node.component], { key, name: node.id, ...node.props }, node.text);
+      return createElement(components[node.component], { ...base, name: node.id, ...node.props }, node.text);
     case "TabItem":
       // Rendered by its Tabs; the validator keeps it from appearing elsewhere.
       return null;
     default:
-      return createElement(components[node.component], { key, ...node.props }, node.text ?? undefined, ...children);
+      return createElement(components[node.component], { ...base, ...node.props }, node.text ?? undefined, ...children);
   }
 }

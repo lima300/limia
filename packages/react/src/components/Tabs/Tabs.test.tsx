@@ -50,4 +50,15 @@ describe("Tabs on the server", () => {
     expect(page.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toBe("Lessons");
     expect(page.querySelector('[role="tabpanel"]')?.textContent).toBe("Lessons panel.");
   });
+
+  it("passes data attributes to its root", () => {
+    const { container } = render(
+      <Tabs aria-label="Course" data-lm-node="tabs">
+        <TabItem key="a" title="A">
+          A panel.
+        </TabItem>
+      </Tabs>,
+    );
+    expect(container.firstElementChild?.getAttribute("data-lm-node")).toBe("tabs");
+  });
 });

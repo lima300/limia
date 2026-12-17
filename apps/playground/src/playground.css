@@ -76,7 +76,6 @@
 .checks,
 .warnings,
 .tree,
-.tree ul,
 .problem__list {
   margin: 0;
   padding: 0;
@@ -108,7 +107,7 @@
 }
 
 .history__item[aria-current="true"],
-.tree__item[aria-pressed="true"] {
+.tree__item[aria-selected="true"] {
   background: var(--lm-color-surface-raised);
   box-shadow: inset 3px 0 0 var(--lm-color-brand-polpa);
 }
@@ -233,15 +232,16 @@
   gap: var(--lm-space-2);
 }
 
-.tree ul {
-  padding-inline-start: var(--lm-space-3);
-  border-inline-start: 1px solid var(--lm-color-border-subtle);
-}
-
+/* A flat ARIA tree: each row is indented by its level. */
 .tree__item {
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 1ch auto minmax(0, 1fr);
   gap: var(--lm-space-2);
   padding: var(--lm-space-1) var(--lm-space-2);
+  padding-inline-start: calc(var(--lm-space-2) + var(--level) * var(--lm-space-3));
+}
+
+.tree__toggle {
+  color: var(--lm-color-text-secondary);
 }
 
 .tree__component {
@@ -414,6 +414,59 @@
   color: var(--lm-color-text-secondary);
 }
 
+/* The selected element in the preview: the polpa outline from docs/08, with a
+   peel edge on each side so it reads on light and dark screens alike. */
+.preview__overlay {
+  position: absolute;
+  /* The frame's border. */
+  inset: 1px;
+  overflow: hidden;
+  border-radius: var(--lm-radius-lg);
+  pointer-events: none;
+}
+
+.preview__outline {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  outline: var(--lm-focus-width) solid var(--lm-color-brand-polpa);
+  outline-offset: var(--lm-focus-offset);
+  box-shadow:
+    0 0 0 1px var(--lm-color-brand-peel),
+    0 0 0 calc(var(--lm-focus-offset) + var(--lm-focus-width) + 1px) var(--lm-color-brand-peel);
+  border-radius: var(--lm-radius-sm);
+  transition:
+    translate var(--lm-duration-fast) var(--lm-ease-standard),
+    inline-size var(--lm-duration-fast) var(--lm-ease-standard),
+    block-size var(--lm-duration-fast) var(--lm-ease-standard);
+}
+
+/* The selection is not on screen (an option, a closed tab): its ancestor gets a dashed outline. */
+.preview__outline:not([data-exact]) {
+  outline-style: dashed;
+}
+
+.preview__tag {
+  position: absolute;
+  inset-block-end: calc(100% + var(--lm-focus-offset) + var(--lm-focus-width) + 1px);
+  inset-inline-start: calc((var(--lm-focus-offset) + var(--lm-focus-width)) * -1);
+  padding: 0 var(--lm-space-1);
+  border-radius: var(--lm-radius-sm) var(--lm-radius-sm) 0 0;
+  background: var(--lm-color-action-accent-bg);
+  color: var(--lm-color-action-accent-fg);
+  font-size: var(--lm-typography-caption-font-size);
+  font-weight: var(--lm-font-weight-semibold);
+  line-height: var(--lm-typography-caption-line-height);
+  white-space: nowrap;
+}
+
+/* No room above: the tag goes inside the top edge. */
+.preview__tag[data-below] {
+  inset-block: 0 auto;
+  border-radius: 0 0 var(--lm-radius-sm) 0;
+}
+
 /* The "landing" curve: the preview settles in, like the brand's motion. */
 @keyframes land {
   from {
@@ -425,6 +478,10 @@
 @media (prefers-reduced-motion: reduce) {
   .preview__frame {
     animation: none;
+  }
+
+  .preview__outline {
+    transition: none;
   }
 }
 
