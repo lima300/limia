@@ -85,6 +85,7 @@
 - **States:** rest (`lioz-500` border) · hover (`lioz-600` border) · focus (focus ring + `casca-950` border) · filled · invalid (`danger-600` border + icon + message) · disabled · read-only.
 - **Responsive:** label always above the field (avoids truncating long PT-BR text).
 - **Accessibility:** `<label for>` always visible (a placeholder never replaces a label); help and error linked via `aria-describedby`; `aria-invalid="true"` on error; errors announced on submit, with focus on the first invalid field; correct `autocomplete` (WCAG 1.3.5); mark the optional fields instead of the required ones when most are required.
+- **Fieldset:** groups related fields under a `<legend>`. Around text fields, selects or text areas it is a form section: the legend takes the `heading-sm` style, above the fields' own labels, and the fields are 16px apart. Around checkboxes or radios it is one question: the legend keeps the label style and the options stay close.
 
 ### Checkbox, Radio and Switch
 

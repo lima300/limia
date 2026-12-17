@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Mail, Search } from "lucide-react";
 import { Specimen, Specimens } from "../../storybook/Specimen.tsx";
+import { Fieldset } from "../Fieldset/Fieldset.tsx";
 import { TextField } from "../TextField/TextField.tsx";
 
 const meta = {
@@ -35,6 +36,16 @@ export const Optional: Story = { args: { label: "Company", type: "text", optiona
 export const Password: Story = { args: { label: "Password", type: "password", autoComplete: "new-password", description: "At least 12 characters." } };
 
 export const WithIcon: Story = { args: { label: "Search lessons", type: "search", iconStart: <Search /> } };
+
+/** Related fields in a Fieldset: the legend reads as the section title, above the fields' own labels. */
+export const Grouped: Story = {
+  render: () => (
+    <Fieldset legend="Your details" description="We use these to confirm your booking.">
+      <TextField label="Full name" autoComplete="name" />
+      <TextField label="Email" type="email" autoComplete="email" />
+    </Fieldset>
+  ),
+};
 
 export const Counter: Story = { args: { label: "Headline", type: "text", maxLength: 60, showCount: true, defaultValue: "Accessible forms" } };
 

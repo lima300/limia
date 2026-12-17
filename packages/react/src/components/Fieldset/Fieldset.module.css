@@ -9,9 +9,31 @@
     border: 0;
   }
 
+  /* Room between the legend (and its help text) and the controls. */
   .body {
     display: flex;
     flex-direction: column;
     gap: var(--lm-space-0-5);
+    margin-block-start: var(--lm-space-2);
+  }
+
+  /*
+   * A group of fields (text, select, text area) is a form section, not one
+   * question: the legend reads as its title, above the fields' own labels,
+   * and the fields get the space of a form. Groups of checkboxes and radios
+   * keep the compact look of a single question.
+   */
+  .root:has(.body :is(input:not([type="checkbox"], [type="radio"]), select, textarea)) {
+    & > legend {
+      font-size: var(--lm-typography-heading-sm-font-size);
+      font-weight: var(--lm-typography-heading-sm-font-weight);
+      line-height: var(--lm-typography-heading-sm-line-height);
+      letter-spacing: var(--lm-typography-heading-sm-letter-spacing);
+    }
+
+    & > .body {
+      gap: var(--lm-space-4);
+      margin-block-start: var(--lm-space-3);
+    }
   }
 }

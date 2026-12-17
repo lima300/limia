@@ -279,7 +279,7 @@ export const manifest = {
     parents: ["RadioGroup"],
   },
   Fieldset: {
-    description: "Groups related fields under a legend.",
+    description: "Groups related fields under a legend: a form section such as 'Your details', or the options of one question. Its children are spaced already; no Stack needed.",
     props: {
       legend: { type: "string", required: true, description: "What the fields have in common." },
       description: { type: "string", description: "Help text under the legend." },
