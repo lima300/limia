@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Badge } from "../Badge/Badge";
-import { TabItem, Tabs } from "./Tabs";
+import { Badge } from "../Badge/Badge.tsx";
+import { TabItem, Tabs } from "./Tabs.tsx";
 
 const meta = {
   title: "Navigation/Tabs",

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Switch } from "./Switch";
+import { Switch } from "./Switch.tsx";
 
 const meta = {
   title: "Forms/Switch",

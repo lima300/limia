@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button } from "../Button/Button";
-import { EmptyState } from "./EmptyState";
+import { Button } from "../Button/Button.tsx";
+import { EmptyState } from "./EmptyState.tsx";
 
 const meta = {
   title: "States/EmptyState",

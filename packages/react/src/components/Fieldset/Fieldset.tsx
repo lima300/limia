@@ -1,6 +1,6 @@
 import type { FieldsetHTMLAttributes, ReactNode } from "react";
-import { cx } from "../../internal/cx";
-import { FieldDescription, FieldError, FieldLabel, useFieldIds } from "../Field/Field";
+import { cx } from "../../internal/cx.ts";
+import { FieldDescription, FieldError, FieldLabel, useFieldIds } from "../Field/Field.tsx";
 import styles from "./Fieldset.module.css";
 
 export interface FieldsetProps extends Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, "children"> {

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { cx } from "../../internal/cx";
-import { Button, type ButtonProps } from "../Button/Button";
-import { Tooltip } from "../Tooltip/Tooltip";
+import { cx } from "../../internal/cx.ts";
+import { Button, type ButtonProps } from "../Button/Button.tsx";
+import { Tooltip } from "../Tooltip/Tooltip.tsx";
 import styles from "./IconButton.module.css";
 
 export interface IconButtonProps extends Omit<ButtonProps, "children" | "iconStart" | "iconEnd" | "fullWidth" | "aria-label"> {

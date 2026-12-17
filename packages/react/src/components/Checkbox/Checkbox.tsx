@@ -1,7 +1,7 @@
 import { type InputHTMLAttributes, type ReactNode, type Ref, useEffect, useRef } from "react";
-import { cx } from "../../internal/cx";
-import { mergeRefs } from "../../internal/refs";
-import { FieldDescription, FieldError, useFieldIds } from "../Field/Field";
+import { cx } from "../../internal/cx.ts";
+import { mergeRefs } from "../../internal/refs.ts";
+import { FieldDescription, FieldError, useFieldIds } from "../Field/Field.tsx";
 import styles from "./Checkbox.module.css";
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Specimen, Specimens } from "../../storybook/Specimen";
-import { Heading } from "./Heading";
+import { Specimen, Specimens } from "../../storybook/Specimen.tsx";
+import { Heading } from "./Heading.tsx";
 
 const meta = {
   title: "Typography/Heading",

@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Button } from "../Button/Button";
-import { Tooltip } from "./Tooltip";
+import { Button } from "../Button/Button.tsx";
+import { Tooltip } from "./Tooltip.tsx";
 
 describe("Tooltip", () => {
   it("renders on the server even when it starts open", () => {

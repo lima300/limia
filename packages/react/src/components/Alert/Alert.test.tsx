@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Badge } from "../Badge/Badge";
-import { Card } from "../Card/Card";
-import { EmptyState } from "../EmptyState/EmptyState";
-import { Skeleton } from "../Skeleton/Skeleton";
-import { Spinner } from "../Spinner/Spinner";
-import { Alert } from "./Alert";
+import { Badge } from "../Badge/Badge.tsx";
+import { Card } from "../Card/Card.tsx";
+import { EmptyState } from "../EmptyState/EmptyState.tsx";
+import { Skeleton } from "../Skeleton/Skeleton.tsx";
+import { Spinner } from "../Spinner/Spinner.tsx";
+import { Alert } from "./Alert.tsx";
 
 describe("Alert", () => {
   it("is a polite status by default and an alert only when urgent", () => {

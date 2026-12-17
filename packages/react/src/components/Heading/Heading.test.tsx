@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Text } from "../Text/Text";
-import { Heading } from "./Heading";
+import { Text } from "../Text/Text.tsx";
+import { Heading } from "./Heading.tsx";
 
 describe("Heading", () => {
   it("renders the level as the element and keeps the size separate", () => {

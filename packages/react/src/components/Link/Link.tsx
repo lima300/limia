@@ -1,8 +1,8 @@
 import { ExternalLink } from "lucide-react";
 import type { AnchorHTMLAttributes, ElementType, Ref } from "react";
-import { cx } from "../../internal/cx";
-import { useMessages } from "../../internal/messages";
-import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden";
+import { cx } from "../../internal/cx.ts";
+import { useMessages } from "../../internal/messages.ts";
+import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden.tsx";
 import styles from "./Link.module.css";
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {

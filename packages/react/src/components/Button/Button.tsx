@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, MouseEvent, ReactNode, Ref } from "react";
-import { cx } from "../../internal/cx";
-import type { Size } from "../../internal/tokens";
-import { Spinner } from "../Spinner/Spinner";
+import { cx } from "../../internal/cx.ts";
+import type { Size } from "../../internal/tokens.ts";
+import { Spinner } from "../Spinner/Spinner.tsx";
 import styles from "./Button.module.css";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "accent";

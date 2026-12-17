@@ -1,6 +1,6 @@
 import { CircleCheck, CircleX, Info, TriangleAlert } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../../internal/cx";
+import { cx } from "../../internal/cx.ts";
 import styles from "./Badge.module.css";
 
 export type BadgeTone = "neutral" | "brand" | "success" | "warning" | "danger" | "info";

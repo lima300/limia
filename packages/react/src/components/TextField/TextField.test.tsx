@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
-import { Select } from "../Select/Select";
-import { Textarea } from "../Textarea/Textarea";
-import { TextField } from "./TextField";
+import { Select } from "../Select/Select.tsx";
+import { Textarea } from "../Textarea/Textarea.tsx";
+import { TextField } from "./TextField.tsx";
 
 describe("TextField", () => {
   it("links label, help text and error to the input", () => {

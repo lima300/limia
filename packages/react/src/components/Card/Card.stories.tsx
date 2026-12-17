@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Specimen } from "../../storybook/Specimen";
-import { Badge } from "../Badge/Badge";
-import { Button } from "../Button/Button";
-import { Grid } from "../Layout/Layout";
-import { Card } from "./Card";
+import { Specimen } from "../../storybook/Specimen.tsx";
+import { Badge } from "../Badge/Badge.tsx";
+import { Button } from "../Button/Button.tsx";
+import { Grid } from "../Layout/Layout.tsx";
+import { Card } from "./Card.tsx";
 
 const meta = {
   title: "Content/Card",

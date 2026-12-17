@@ -1,8 +1,8 @@
 import { ChevronDown } from "lucide-react";
 import type { Ref, SelectHTMLAttributes } from "react";
-import { cx } from "../../internal/cx";
-import type { Size } from "../../internal/tokens";
-import { type FieldBaseProps, FieldShell, fieldStyles, useFieldIds } from "../Field/Field";
+import { cx } from "../../internal/cx.ts";
+import type { Size } from "../../internal/tokens.ts";
+import { type FieldBaseProps, FieldShell, fieldStyles, useFieldIds } from "../Field/Field.tsx";
 import styles from "./Select.module.css";
 
 export interface SelectProps extends FieldBaseProps, Omit<SelectHTMLAttributes<HTMLSelectElement>, "size"> {

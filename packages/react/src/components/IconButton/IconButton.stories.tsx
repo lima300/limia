@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Copy, Pencil, Trash2 } from "lucide-react";
-import { Specimen, Specimens } from "../../storybook/Specimen";
-import { IconButton } from "./IconButton";
+import { Specimen, Specimens } from "../../storybook/Specimen.tsx";
+import { IconButton } from "./IconButton.tsx";
 
 const meta = {
   title: "Actions/IconButton",
