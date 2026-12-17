@@ -59,7 +59,7 @@ Aplicações:
 | [`apps/site`](apps/site) | O site da LIMIA: landing page que explica o sistema, e as aulas ("Foco visível" primeiro), em inglês e português | `pnpm dev:site` |
 | [`apps/docs`](apps/docs) | Site de documentação: fundamentos, temas, acessibilidade e uma página por componente, gerada a partir das stories | `pnpm dev:docs` |
 | [`apps/evals`](apps/evals) | Evals da camada de IA: 58 prompts pontuados em telas válidas, só tokens, axe e custo; [resultados](docs/generated/ai-evals.md) | `pnpm evals` |
-| [`apps/playground`](apps/playground) | Playground de IA: descreva uma tela e o Claude a monta só com componentes da LIMIA, validada antes de aparecer | `pnpm dev:playground` |
+| [`apps/playground`](apps/playground) | Playground de IA: descreva uma tela e o Claude a monta só com componentes da LIMIA, validada antes de aparecer, com um construtor de temas ao vivo | `pnpm dev:playground` |
 
 Testes das aplicações (axe em claro e escuro, reflow, teclado, quiz): `pnpm test:e2e:apps`. Lighthouse em todas as páginas: `pnpm lighthouse`.
 
