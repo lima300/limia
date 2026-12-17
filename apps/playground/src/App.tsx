@@ -1,10 +1,14 @@
 import { type Issue, toJsx, type UiNode, type UiScreen, validate, type WireScreen } from "@limia/ai";
+import type { Mode, Theme } from "@limia/tokens";
 import { Alert, Badge, Button, Heading, Spinner, Stack, Switch, TabItem, Tabs, Text, Textarea, VisuallyHidden } from "@limia/react";
 import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GenerateEvent } from "../api/_lib/events.ts";
 import { requestScreen } from "./api.ts";
 import { type HistoryEntry, loadHistory, saveHistory } from "./history.ts";
 import { Preview } from "./Preview.tsx";
+import { SAMPLE } from "./sample.ts";
+import { buildTheme, loadTheme, type SavedTheme, saveTheme } from "./theme.ts";
+import { ThemeBuilder } from "./ThemeBuilder.tsx";
 
 const EXAMPLES = [
   "A sign-up form for a yoga studio, with name, email, a class level and a consent checkbox",
@@ -38,11 +42,18 @@ export function App() {
   const [status, setStatus] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const [problem, setProblem] = useState<Problem | null>(null);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [mode, setMode] = useState<Mode>("light");
+  const [themeSaved, setThemeSaved] = useState<SavedTheme>(loadTheme);
+  const built = useMemo(() => buildTheme(themeSaved.draft), [themeSaved.draft]);
+  // While a field is wrong, the preview keeps the last theme that built.
+  const [lastTheme, setLastTheme] = useState<Theme | null>(null);
+  if (built.ok && built.theme !== lastTheme) setLastTheme(built.theme);
+  const theme = themeSaved.enabled ? lastTheme : null;
   const [selected, setSelected] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
 
   useEffect(() => saveHistory(history), [history]);
+  useEffect(() => saveTheme(themeSaved), [themeSaved]);
 
   const announce = (message: string) => {
     setStatus(message);
@@ -183,12 +194,12 @@ export function App() {
             <Heading level={2} size="sm" id="preview-title">
               {current ? current.screen.title : "Preview"}
             </Heading>
-            <Switch checked={theme === "dark"} onChange={(e) => setTheme(e.currentTarget.checked ? "dark" : "light")}>
+            <Switch checked={mode === "dark"} onChange={(e) => setMode(e.currentTarget.checked ? "dark" : "light")}>
               Dark theme
             </Switch>
           </div>
           <div className="preview__body">
-            <Preview screen={current?.screen ?? null} theme={theme} />
+            <Preview screen={current?.screen ?? null} mode={mode} theme={theme} />
             {!current && !busy && (
               <div className="preview__empty">
                 <Heading level={3} size="md">
@@ -202,6 +213,19 @@ export function App() {
                     </Button>
                   ))}
                 </Stack>
+                <Text size="sm" tone="secondary">
+                  Or try a theme first: open the sample screen, then the Theme tab.
+                </Text>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setCurrent(open(SAMPLE));
+                    setSelected(null);
+                  }}
+                >
+                  Open the sample screen
+                </Button>
               </div>
             )}
           </div>
@@ -263,28 +287,39 @@ export function App() {
         <Heading level={2} size="sm" id="inspector-title">
           Inspector
         </Heading>
-        {current ? (
-          <Tabs aria-label="Inspector">
-            <TabItem key="checks" title="Checks">
-              <Checks current={current} />
-            </TabItem>
-            <TabItem key="tree" title="Components">
-              <ul className="tree" aria-label="Components on the screen">
-                <TreeNode node={current.screen.root} selected={selected} onSelect={setSelected} />
-              </ul>
-              {node && <Props node={node} />}
-            </TabItem>
-            <TabItem key="code" title="Code">
-              <Code code={code} />
-            </TabItem>
-          </Tabs>
-        ) : (
-          <Text size="sm" tone="secondary">
-            Checks, the component tree and the code appear here once there is a screen.
-          </Text>
-        )}
+        <Tabs aria-label="Inspector">
+          <TabItem key="checks" title="Checks">
+            {current ? <Checks current={current} /> : <NoScreen />}
+          </TabItem>
+          <TabItem key="tree" title="Components">
+            {current ? (
+              <>
+                <ul className="tree" aria-label="Components on the screen">
+                  <TreeNode node={current.screen.root} selected={selected} onSelect={setSelected} />
+                </ul>
+                {node && <Props node={node} />}
+              </>
+            ) : (
+              <NoScreen />
+            )}
+          </TabItem>
+          <TabItem key="code" title="Code">
+            {current ? <Code code={code} /> : <NoScreen />}
+          </TabItem>
+          <TabItem key="theme" title="Theme">
+            <ThemeBuilder saved={themeSaved} built={built} theme={lastTheme} mode={mode} onChange={setThemeSaved} />
+          </TabItem>
+        </Tabs>
       </aside>
     </div>
+  );
+}
+
+function NoScreen() {
+  return (
+    <Text size="sm" tone="secondary">
+      This appears once there is a screen.
+    </Text>
   );
 }
 

@@ -1,5 +1,6 @@
 import { renderScreen, type UiScreen } from "@limia/ai";
 import { LimiaProvider } from "@limia/react";
+import type { Mode, Theme } from "@limia/tokens";
 import { useEffect, useRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
@@ -9,7 +10,9 @@ const FRAME = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title
 
 interface Props {
   screen: UiScreen | null;
-  theme: "light" | "dark";
+  mode: Mode;
+  /** A theme from the theme builder, or null for LIMIA's. */
+  theme: Theme | null;
 }
 
 /**
@@ -17,7 +20,7 @@ interface Props {
  * headings, landmarks and theme apart from the playground around it, as they
  * would be in a real product.
  */
-export function Preview({ screen, theme }: Props) {
+export function Preview({ screen, mode, theme }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
   const root = useRef<Root | null>(null);
 
@@ -40,11 +43,27 @@ export function Preview({ screen, theme }: Props) {
     };
   }, []);
 
+  // A custom theme is its createTheme CSS in the frame's head, and its name on
+  // the root: the same two steps a product takes to use it.
+  const css = theme?.toCSS() ?? "";
   useEffect(() => {
     const doc = frame.current?.contentDocument;
-    if (doc) doc.documentElement.dataset["theme"] = theme;
+    if (!doc) return;
+    let style = doc.getElementById("custom-theme");
+    if (!style) {
+      style = doc.createElement("style");
+      style.id = "custom-theme";
+      doc.head.append(style);
+    }
+    style.textContent = css;
+  }, [css]);
+
+  const name = theme ? (mode === "dark" ? `${theme.name}-dark` : theme.name) : mode;
+  useEffect(() => {
+    const doc = frame.current?.contentDocument;
+    if (doc) doc.documentElement.dataset["theme"] = name;
     root.current?.render(<LimiaProvider>{screen ? renderScreen(screen) : null}</LimiaProvider>);
-  }, [screen, theme]);
+  }, [screen, name]);
 
   // Without a screen the frame is empty and covered, so it leaves the tab order.
   return (

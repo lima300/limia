@@ -72,3 +72,69 @@ test("explains the daily limit", async ({ page }) => {
   await page.getByRole("button", { name: "Generate" }).click();
   await expect(page.locator(".lm-alert-root").getByText("reached today's spending limit")).toBeVisible();
 });
+
+test.describe("theme builder", () => {
+  async function openBuilder(page: Page) {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open the sample screen" }).click();
+    await page.getByRole("tab", { name: "Theme" }).click();
+    await page.getByRole("switch", { name: "Use a custom theme" }).check();
+  }
+
+  const frameTheme = (page: Page) =>
+    page.frames()[1]!.evaluate(() => ({
+      name: document.documentElement.getAttribute("data-theme"),
+      primary: getComputedStyle(document.documentElement).getPropertyValue("--lm-color-action-primary-bg").trim(),
+    }));
+
+  test("applies the seeds to the preview at once, in both modes", async ({ page }) => {
+    await openBuilder(page);
+    await expect.poll(async () => (await frameTheme(page)).name).toBe("my-theme");
+    const before = (await frameTheme(page)).primary;
+
+    await page.getByLabel("Brand", { exact: true }).fill("#2F6B3A");
+    await expect.poll(async () => (await frameTheme(page)).primary).not.toBe(before);
+    await expect(page.getByText(/pairs pass, light and dark/)).toBeVisible();
+
+    await page.getByRole("switch", { name: "Dark theme" }).check();
+    await expect.poll(async () => (await frameTheme(page)).name).toBe("my-theme-dark");
+    await expect(page.getByRole("table")).toContainText("Primary text on page");
+
+    // The builder, the themed preview and its contrast report pass axe.
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+    expect(results.violations.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.target.join(" ")} ${n.failureSummary}`))).toEqual([]);
+
+    await page.getByRole("switch", { name: "Use a custom theme" }).uncheck();
+    await expect.poll(async () => (await frameTheme(page)).name).toBe("dark");
+  });
+
+  test("says what is wrong with a color and keeps the last theme", async ({ page }) => {
+    await openBuilder(page);
+    await expect.poll(async () => (await frameTheme(page)).name).toBe("my-theme");
+    const before = (await frameTheme(page)).primary;
+    await page.getByLabel("Brand", { exact: true }).fill("not a color");
+    await expect(page.getByText("Use a HEX color")).toBeVisible();
+    await expect(page.getByText("Showing the last theme that built.")).toBeVisible();
+    expect((await frameTheme(page)).primary).toBe(before);
+    await expect(page.getByRole("button", { name: "Copy the CSS" })).toHaveCount(0);
+  });
+
+  test("exports the theme and keeps it after a reload", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await openBuilder(page);
+    await page.getByRole("button", { name: "Graphite" }).click();
+    await page.getByRole("button", { name: "Copy the CSS" }).click();
+    const css = await page.evaluate(() => navigator.clipboard.readText());
+    expect(css).toContain('[data-theme="my-theme-dark"]');
+    expect(css).toContain("@layer limia.theme");
+
+    await page.getByRole("button", { name: "Copy the JSON" }).click();
+    const json = JSON.parse(await page.evaluate(() => navigator.clipboard.readText())) as { seeds: { brand: string; radius: string } };
+    expect(json.seeds).toMatchObject({ brand: "#3D3D45", radius: "sharp" });
+
+    await page.reload();
+    await page.getByRole("tab", { name: "Theme" }).click();
+    await expect(page.getByRole("switch", { name: "Use a custom theme" })).toBeChecked();
+    await expect(page.getByRole("radio", { name: "Sharp" })).toBeChecked();
+  });
+});

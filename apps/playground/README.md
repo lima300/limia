@@ -3,6 +3,7 @@
 Describe a screen and Claude builds it with LIMIA components only. Every screen is checked by [`@limia/ai`](../../packages/ai) before it appears, and the errors go back to the model until it passes.
 
 - **Client** (`src/`): a React app built with Vite. The prompt, a live preview in an iframe (so the screen keeps its own headings, landmarks and theme), the checks, the component tree, the JSX export and a history kept in the browser. Progress is announced in a polite live region; Esc cancels.
+- **Theme builder** (`src/ThemeBuilder.tsx`, `src/theme.ts`): the Theme tab edits the [`createTheme`](../../packages/tokens) seeds (brand, accent, neutrals, corners, density, fonts) and runs it in the browser on every change. The preview gets the theme's CSS and `data-theme`, as a product would; the tab shows the brand and accent scales, how many contrast pairs pass, what createTheme adjusted and every pair in the preview's mode. A wrong color keeps the last theme that built. The theme copies as CSS or as JSON (seeds and every variable), and stays in the browser. Fonts are limited to LIMIA's and the system's, the ones the preview can show. A built-in sample screen lets you try a theme without a generation.
 - **Server** (`api/generate.ts`): a Vercel Function that holds the API key, enforces the limits, calls Claude Opus 5.5 with structured outputs and streams milestones as newline-delimited JSON. Why it works this way: [ADR 0010](../../docs/adr/0010-playground-hosting.md).
 
 ## Run it locally

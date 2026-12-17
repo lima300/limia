@@ -5,7 +5,7 @@
   grid-template:
     "top top top" auto
     "history workspace inspector" 1fr
-    / 16rem minmax(0, 1fr) 20rem;
+    / 16rem minmax(0, 1fr) 22rem;
   block-size: 100dvh;
   background: var(--lm-color-bg-page);
   color: var(--lm-color-text-primary);
@@ -266,6 +266,130 @@
   font-family: var(--lm-font-family-mono);
   font-size: var(--lm-typography-code-sm-font-size);
   line-height: var(--lm-typography-code-sm-line-height);
+}
+
+/* Theme builder */
+
+.theme__starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lm-space-2);
+}
+
+/* The text field and its color picker side by side, the picker at the input's line. */
+.theme__color {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--lm-space-2);
+}
+
+.theme__picker {
+  inline-size: var(--lm-size-control-sm);
+  block-size: var(--lm-size-control-sm);
+  /* Lines the picker up with the input under the label. */
+  margin-block-start: calc(var(--lm-typography-body-sm-line-height) * 1em + var(--lm-space-1));
+  padding: 0;
+  border: 1px solid var(--lm-color-border-control);
+  border-radius: var(--lm-radius-sm);
+  background: none;
+  cursor: pointer;
+}
+
+.theme__picker:focus-visible {
+  outline: var(--lm-focus-width) solid var(--lm-color-focus-ring);
+  outline-offset: var(--lm-focus-offset);
+}
+
+.theme__ramps {
+  display: grid;
+  gap: var(--lm-space-1);
+}
+
+.theme__ramp {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  block-size: var(--lm-space-4);
+  overflow: hidden;
+  border-radius: var(--lm-radius-sm);
+}
+
+.theme__section {
+  display: grid;
+  gap: var(--lm-space-2);
+  justify-items: start;
+  padding-block-start: var(--lm-space-4);
+  border-block-start: 1px solid var(--lm-color-border-subtle);
+}
+
+.theme__adjustments {
+  display: grid;
+  gap: var(--lm-space-1);
+  margin: 0;
+  padding-inline-start: var(--lm-space-4);
+}
+
+.theme__role {
+  font-family: var(--lm-font-family-mono);
+}
+
+.theme__report {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--lm-typography-caption-font-size);
+}
+
+.theme__report caption {
+  padding-block-end: var(--lm-space-1);
+  color: var(--lm-color-text-secondary);
+  text-align: start;
+}
+
+.theme__report th,
+.theme__report td {
+  padding: var(--lm-space-1) 0;
+  border-block-end: 1px solid var(--lm-color-border-subtle);
+  font-weight: var(--lm-font-weight-regular);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.theme__report thead th {
+  color: var(--lm-color-text-secondary);
+}
+
+.theme__report td {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.theme__chip {
+  display: inline-block;
+  margin-inline-end: var(--lm-space-2);
+  padding: 0 var(--lm-space-1);
+  border: 1px solid var(--lm-color-border-subtle);
+  border-radius: var(--lm-radius-sm);
+  font-weight: var(--lm-font-weight-semibold);
+}
+
+.theme__chip:has(.theme__mark) {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75em;
+  block-size: 1.5em;
+  vertical-align: middle;
+}
+
+.theme__mark {
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  border-radius: var(--lm-radius-sm);
+}
+
+.theme__min {
+  display: block;
+  color: var(--lm-color-text-secondary);
 }
 
 /* The "landing" curve: the preview settles in, like the brand's motion. */
