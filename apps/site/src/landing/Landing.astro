@@ -16,6 +16,7 @@ import {
   LICENSE_URL,
   type Locale,
   paths,
+  PLAYGROUND_URL,
   themeCode,
   usageCode,
 } from "../content/site";
@@ -217,6 +218,7 @@ const jsonLd = [
         <Badge tone="brand">{t.next.badge}</Badge>
         <h2 class="display-md" id="next-title">{t.next.title}</h2>
         <p class="lead">{t.next.text}</p>
+        <Link href={PLAYGROUND_URL}>{t.next.link}</Link>
       </div>
     </div>
   </section>

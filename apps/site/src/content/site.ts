@@ -22,6 +22,11 @@ export function docs(path = "/"): string {
   return DOCS_IS_SET || import.meta.env.DEV ? `${DOCS_BASE}${path}` : DOCS_BASE;
 }
 
+/** The AI playground, a separate app. PLAYGROUND_URL works like DOCS_URL. */
+export const PLAYGROUND_URL = (
+  import.meta.env["PLAYGROUND_URL"] ?? (import.meta.env.DEV ? "http://localhost:4323" : `${GITHUB_URL}/tree/main/apps/playground`)
+).replace(/\/+$/, "");
+
 export const paths = {
   home: { en: "/", pt: "/pt/" },
   learn: { en: "/learn/", pt: "/pt/learn/" },
@@ -91,6 +96,7 @@ export const components = [
   { name: "Badge", slug: "badge" },
   { name: "Tooltip", slug: "tooltip" },
   { name: "Dialog", slug: "dialog" },
+  { name: "CommandPalette", slug: "command-palette" },
   { name: "Tabs", slug: "tabs" },
   { name: "Card", slug: "card" },
   { name: "EmptyState", slug: "empty-state" },
@@ -220,9 +226,10 @@ export const landing = {
       all: "All lessons",
     },
     next: {
-      badge: "Coming next",
+      badge: "Playground",
       title: "An AI layer that stays within the rules",
-      text: "Describe a screen and get one built only from LIMIA components and tokens, checked against a schema and for accessibility before you see it. It's the next phase of the project and isn't available yet.",
+      text: "Describe a screen and get one built only from LIMIA components and tokens, checked against a schema and for accessibility before you see it. Then shape your own theme and watch the screen follow.",
+      link: "Open the playground",
     },
     cta: {
       title: "Built in the open",
@@ -330,9 +337,10 @@ export const landing = {
       all: "Todas as aulas",
     },
     next: {
-      badge: "Em breve",
+      badge: "Playground",
       title: "Uma camada de IA que respeita as regras",
-      text: "Descreva uma tela e receba uma montada só com componentes e tokens da LIMIA, validada por um schema e verificada em acessibilidade antes de você ver. É a próxima fase do projeto e ainda não está disponível.",
+      text: "Descreva uma tela e receba uma montada só com componentes e tokens da LIMIA, validada por um schema e verificada em acessibilidade antes de você ver. Depois, monte seu próprio tema e veja a tela acompanhar.",
+      link: "Abrir o playground",
     },
     cta: {
       title: "Feito em público",

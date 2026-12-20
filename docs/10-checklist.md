@@ -11,7 +11,7 @@ Use it for every component, page or delivery. Check only what has been **verifie
 - [ ] Polpa does not communicate success or state.
 - [ ] At most one graphic element (hatching, brise, arch) per composition.
 - [ ] No personal interest appears as a literal object (car, plane, controller, glass, fruit).
-- [ ] Fraunces only from 32px up; at most two weights per family on the screen.
+- [ ] Fraunces only from 32px up, in at most two weights on the screen; Atkinson only in the type scale's weights.
 - [ ] Measurements in multiples of 4px; optical exceptions documented.
 - [ ] Dark theme checked separately (it is not just the inversion of the light theme).
 - [ ] Symbol clear space and minimum size respected.
