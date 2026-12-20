@@ -56,12 +56,14 @@ Each requirement in the story, where it was met and how strongly. Updated after 
 | Sophistication without elitism | Met: Lioz territory discarded for this reason; open licenses |
 | Accessibility with personality | Met: lime halo on focus, lime selection, Atkinson as a brand choice |
 | Legibility above expression | Met: precedence rule of the functional layer |
-| Justified trends, system without unnecessary complexity | Partial: Fraunces needs to pass the test against Newsreader |
+| Justified trends, system without unnecessary complexity | Partial: Fraunces needs to pass the test against Newsreader (not done at the 1.0 review) |
 | No invented facts | Met: real origin in the surname; readings marked as interpretation; homonyms marked as "to check" |
 | Hypotheses and dependencies identified | Met: F0 and "to validate" notes in each section |
 | Conflicts explained with a solution | Met: section 2.2 and brand × feedback rules |
 
 ## 11.4 Gaps and next steps
+
+The status of each gap at the 1.0 review is in [14](14-release-review.md#audit-gaps).
 
 1. **Brazilianness depends on photography.** The concept got stronger with the review (warmth of the people, integrated nature, creativity), but the visual expression still depends on real photography: Brazilian places, people, vegetation and light chosen by Otávio. *Action:* curation session of own photos in F1.
 2. **Art direction guide.** The reading of video games as a "coherent world" calls for a short guide that brings icons, illustration, photography, motion and text under the same rules. *Action:* F1, together with the symbol.
@@ -70,4 +72,4 @@ Each requirement in the story, where it was met and how strongly. Updated after 
 5. **Closeness between casca and the success green.** The rules solve it on paper (hue, chroma, mandatory icon), but it needs testing with people with color vision deficiency. *Action:* color blindness simulation in F2 and user testing in F6.
 6. **Nothing has been validated with people yet.** Contrasts were calculated, not tested in context. *Action:* F0 and F6.
 7. **Brazilian type foundry.** A display face from a Brazilian foundry would reinforce the origin; today the fonts don't carry that story. *Action:* optional research after 1.0.
-8. **Availability of the Atkinson Next and Mono fonts.** Confirm weights, italics and coverage at implementation time. *Action:* F2.
+8. **Availability of the Atkinson Next and Mono fonts.** Confirm weights, italics and coverage at implementation time. *Action:* F2. *Resolved:* both ship in `@limia/fonts` as variable fonts with italics, Latin and Latin Extended.
