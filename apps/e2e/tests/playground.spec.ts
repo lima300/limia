@@ -196,3 +196,70 @@ test.describe("command palette", () => {
     await expect(page.getByRole("button", { name: "Cancel" })).toBeVisible();
   });
 });
+
+test.describe("selected element", () => {
+  /** The outline's box and the element's box, both in page coordinates. */
+  async function boxes(page: Page, id: string) {
+    const frame = page.frames()[1]!;
+    const inner = await frame.evaluate((nodeId) => {
+      let el = document.querySelector(`[data-lm-node="${nodeId}"]`)!;
+      if (el.matches("input, select, textarea")) el = el.closest(":has(> label)") ?? el;
+      const r = el.getBoundingClientRect();
+      return { x: r.x, y: r.y, width: r.width, height: r.height };
+    }, id);
+    const frameBox = (await page.locator("iframe").boundingBox())!;
+    const outline = (await page.locator(".preview__outline").boundingBox())!;
+    // The frame's 1px border.
+    return { element: { ...inner, x: inner.x + frameBox.x + 1, y: inner.y + frameBox.y + 1 }, outline };
+  }
+
+  test("the tree moves with the arrows and the preview outlines the selection", async ({ page }) => {
+    await mockGenerate(page, [{ type: "result", screen, warnings: [], attempts: 1 }]);
+    await page.goto("/");
+    await page.getByLabel("Describe the screen").fill("A sign-up form");
+    await page.getByRole("button", { name: "Generate" }).click();
+    await page.getByRole("tab", { name: "Components" }).click();
+
+    const tree = page.getByRole("tree", { name: "Components on the screen" });
+    await tree.getByRole("treeitem", { name: /Heading/ }).click();
+    await expect(tree.getByRole("treeitem", { name: /Heading/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(".preview__tag")).toHaveText("Heading");
+    let { element, outline } = await boxes(page, "title");
+    expect(Math.abs(outline.x - element.x)).toBeLessThan(1.5);
+    expect(Math.abs(outline.width - element.width)).toBeLessThan(1.5);
+
+    // Down to the email field: the outline takes the whole field, label included.
+    await page.keyboard.press("ArrowDown");
+    await expect(tree.getByRole("treeitem", { name: /TextField/ })).toBeFocused();
+    await expect(page.locator(".preview__tag")).toHaveText("TextField");
+    await expect.poll(async () => (await boxes(page, "email")).outline.height).toBeGreaterThan(60);
+    ({ element, outline } = await boxes(page, "email"));
+    expect(Math.abs(outline.y - element.y)).toBeLessThan(1.5);
+
+    // Left goes to the parent, Left again closes it, Home goes to the root.
+    await page.keyboard.press("ArrowLeft");
+    const main = tree.getByRole("treeitem", { name: /Stack main/ });
+    await expect(main).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await expect(main).toHaveAttribute("aria-expanded", "false");
+    await expect(tree.getByRole("treeitem")).toHaveCount(2);
+    await page.keyboard.press("ArrowRight");
+    await expect(tree.getByRole("treeitem")).toHaveCount(5);
+    await page.keyboard.press("Home");
+    await expect(tree.getByRole("treeitem", { name: /Container/ })).toHaveAttribute("aria-selected", "true");
+
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+    expect(results.violations.flatMap((v) => v.nodes.map((n) => `${v.id} ${n.target.join(" ")}`))).toEqual([]);
+  });
+
+  test("the outline leaves the generated screen untouched", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open the sample screen" }).click();
+    await page.getByRole("tab", { name: "Components" }).click();
+    await page.getByRole("treeitem", { name: /Card morning/ }).click();
+    await expect(page.locator(".preview__outline")).toBeVisible();
+    // Nothing was added to the frame, and the overlay never takes a click.
+    expect(await page.frames()[1]!.evaluate(() => document.querySelectorAll(".preview__outline").length)).toBe(0);
+    await expect(page.locator(".preview__overlay")).toHaveCSS("pointer-events", "none");
+  });
+});

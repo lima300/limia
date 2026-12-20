@@ -9,6 +9,7 @@ import { Preview } from "./Preview.tsx";
 import { SAMPLE } from "./sample.ts";
 import { buildTheme, loadTheme, type SavedTheme, STARTERS, saveTheme } from "./theme.ts";
 import { ThemeBuilder } from "./ThemeBuilder.tsx";
+import { pathTo, Tree } from "./Tree.tsx";
 import { Wheel } from "./Wheel.tsx";
 
 const EXAMPLES = [
@@ -191,6 +192,7 @@ export function App() {
     return list;
   }, [current, refine, busy, cancel, code, mode, themeSaved, history]);
   const node = useMemo(() => (current && selected ? find(current.screen.root, selected) : null), [current, selected]);
+  const selectedPath = useMemo(() => (current && selected ? pathTo(current.screen.root, selected) : []), [current, selected]);
 
   return (
     <div className="playground">
@@ -277,7 +279,13 @@ export function App() {
             </Switch>
           </div>
           <div className="preview__body">
-            <Preview screen={current?.screen ?? null} mode={mode} theme={theme} />
+            <Preview
+              screen={current?.screen ?? null}
+              mode={mode}
+              theme={theme}
+              selectedPath={selectedPath}
+              selectedLabel={node?.component ?? null}
+            />
             {!current && !busy && (
               <div className="preview__empty">
                 <Heading level={3} size="md">
@@ -373,9 +381,10 @@ export function App() {
           <TabItem key="tree" title="Components">
             {current ? (
               <>
-                <ul className="tree" aria-label="Components on the screen">
-                  <TreeNode node={current.screen.root} selected={selected} onSelect={setSelected} />
-                </ul>
+                <Text size="sm" tone="secondary">
+                  Arrows move through the tree; the preview outlines the selection.
+                </Text>
+                <Tree root={current.screen.root} selected={selected} onSelect={setSelected} />
                 {node && <Props node={node} />}
               </>
             ) : (
@@ -435,25 +444,6 @@ function Checks({ current }: { current: Current }) {
         </Text>
       )}
     </Stack>
-  );
-}
-
-function TreeNode({ node, selected, onSelect }: { node: UiNode; selected: string | null; onSelect: (id: string) => void }) {
-  const children = [...node.children, ...Object.values(node.slots).flat()];
-  return (
-    <li>
-      <button type="button" className="tree__item" aria-pressed={selected === node.id} onClick={() => onSelect(node.id)}>
-        <span className="tree__component">{node.component}</span>
-        <span className="tree__id">{node.text ?? node.id}</span>
-      </button>
-      {children.length > 0 && (
-        <ul>
-          {children.map((child) => (
-            <TreeNode key={child.id} node={child} selected={selected} onSelect={onSelect} />
-          ))}
-        </ul>
-      )}
-    </li>
   );
 }
 

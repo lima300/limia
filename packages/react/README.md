@@ -22,6 +22,7 @@ export function SignUp() {
 }
 ```
 
+- **Data attributes:** every component passes `data-*` attributes to its root element (form fields, to their input), so tests and tools can find them.
 - **Themes:** set `data-theme` on `<html>` (`light`, `dark`, or a theme made with `createTheme` from `@limia/tokens`). Without it, LIMIA follows the system setting. Components read only semantic tokens, so they adapt to any theme.
 - **Overrides:** component styles live in the `limia.components` CSS layer. Your own CSS, outside layers, wins without `!important`. Class names are stable (`lm-button-root`, `lm-card-title`).
 - **Language:** `LimiaProvider` sets the language of the components' own text and of React Aria's behavior. English and Brazilian Portuguese are included.

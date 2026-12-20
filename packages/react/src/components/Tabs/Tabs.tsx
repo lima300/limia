@@ -2,9 +2,10 @@ import { Children, type CSSProperties, isValidElement, type ReactNode, useLayout
 import { type AriaTabListProps, type AriaTabPanelProps, mergeProps, useFocusRing, useTab, useTabList, useTabPanel } from "react-aria";
 import { Item, type Node, type TabListState, useTabListState } from "react-stately";
 import { cx } from "../../internal/cx.ts";
+import { type DataAttributes, dataAttributes } from "../../internal/data-attributes.ts";
 import styles from "./Tabs.module.css";
 
-export interface TabsProps<T> extends AriaTabListProps<T> {
+export interface TabsProps<T> extends AriaTabListProps<T>, DataAttributes {
   className?: string;
 }
 
@@ -50,7 +51,7 @@ export function Tabs<T extends object>({ className, ...props }: TabsProps<T>) {
   const style = indicator ? ({ "--_x": `${indicator.x}px`, "--_w": `${indicator.w}px` } as CSSProperties) : undefined;
 
   return (
-    <div className={cx(styles.root, className)}>
+    <div {...dataAttributes(props)} className={cx(styles.root, className)}>
       <div
         ref={scrollRef}
         className={styles.scroller}

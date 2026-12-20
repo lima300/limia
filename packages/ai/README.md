@@ -22,6 +22,7 @@ if (!result.ok) {
   // Send result.errors back to the model and ask for a fixed screen.
 } else {
   renderScreen(result.screen); // a React element
+  renderScreen(result.screen, { annotate: true }); // each element carries data-lm-node="<node id>"
   toJsx(result.screen, "SignUp"); // the same screen as code
 }
 ```
