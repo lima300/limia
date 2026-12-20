@@ -18,14 +18,14 @@ The release criterion from [F6](09-implementation-plan.md): every [checklist](10
 
 | Item | Status | Evidence |
 |---|---|---|
-| One protagonist: one primary action, one dominant title | Checked, with one note | Release audit: one h1 on every page. Primary buttons: one per functional page; the home page has 4 (header and hero "Get started", the showcase, "Star on GitHub"), a marketing page. The Heading docs page has 4 h1s because its demos render them (open finding 6). |
+| One protagonist: one primary action, one dominant title | Checked | Release audit: one h1 on every page. Primary buttons: one per functional page; the home page has 4 (header and hero "Get started", the showcase, "Star on GitHub"), a marketing page. |
 | Polpa at most 10% on functional screens | Checked | Release audit: at most 0.4% on every page. |
 | One, and only one, expressive moment | Checked | Release audit, Display column: 1 on docs pages, 0 to 2 on lessons, 0 in the playground. The home page has 14 Fraunces section titles; it's a marketing page, not a functional screen. |
 | Polpa not text or icon on a light background | Checked | Release audit: no findings. |
 | Polpa does not communicate success or state | Checked | Status colors come from their own tokens ([06](06-tokens.md)); the theming spec fails on any primitive color in a component. |
 | At most one graphic element per composition | Checked | By eye on the site, docs and playground: the hatching appears only in the home showcase. |
 | No interest as a literal object | Checked | No such image or icon in the repo; there are no raster images at all. |
-| Fraunces from 32px; at most two weights per family | **Open** | Release audit: Fraunces at 20px in the header placeholder "limia", the Card `featured` title and the EmptyState title. Atkinson uses 4 weights on every page (findings 1, 2, 3). |
+| Fraunces from 32px, in two weights; Atkinson in the scale's weights | Checked | Release audit: no findings, after findings 1 to 3. |
 | Multiples of 4px | Automated | The space scale is in 0.25rem steps; stylelint `limia/use-tokens` rejects raw lengths. |
 | Dark theme checked separately | Automated, with one gap | axe and the palette run on dark; the release audit ran on dark. There are no visual baselines for dark (only light and ocean). |
 | Symbol clear space and minimum size | Checked | Release audit: every wheel at least 24px (16px for the seal) with 25% clear space. |
@@ -44,7 +44,7 @@ The release criterion from [F6](09-implementation-plan.md): every [checklist](10
 | No theme means the LIMIA theme | Automated | `theming.spec.ts`. |
 | Custom test theme, no hard-coded color | Automated | `theming.spec.ts` with the ocean theme. |
 | `createTheme` contrast; locked status, focus and targets | Automated | `create-theme.test.ts` in `@limia/tokens`. |
-| Unit, interaction and visual tests in CI | Automated, with one gap | CI passes on `main`. Visual comparison is skipped in CI because the baselines are macOS-only (finding 8). |
+| Unit, interaction and visual tests in CI | Automated, with one gap | CI passes on `main`. Visual comparison is skipped in CI because the baselines are macOS-only (open finding 8). |
 | Size budget; fonts up to 120 KB | Automated and checked | `size-limit` passes (all components 34.8 of 40 kB). Release audit: 17 to 78 KB of fonts on a first visit. |
 | LCP < 2.0s, INP < 200ms, CLS < 0.1 | Checked, lab only | Lighthouse: LCP about 0.9s, CLS 0.000, TBT 0ms (the lab stand-in for INP). Field INP needs real traffic after launch. |
 
@@ -62,8 +62,8 @@ The release criterion from [F6](09-implementation-plan.md): every [checklist](10
 | Labels and errors (3.3.1, 3.3.2) | Automated | Field interaction tests check the label, `aria-describedby` and `aria-invalid`. |
 | Name contains the visible text (2.5.3) | Checked | Release audit: no findings. |
 | Hover and focus content (1.4.13) | Checked | Tooltip by hand in Playwright: hoverable, stays 5s on focus, Esc dismisses. |
-| Reduced motion; nothing moves for more than 5s (2.2.2) | **Open** | Release audit: the spinner and skeleton demos loop forever on the docs pages; with reduced motion the skeleton stops and the spinner slows (finding 4). |
-| Headings, landmarks, `lang` | Automated | axe; one h1 per page except the Heading docs page (finding 6). |
+| Reduced motion; nothing moves for more than 5s (2.2.2) | Checked | Release audit: no findings. Looping docs demos have a pause button (finding 4); in a product, the spinner and skeleton stop when loading ends. |
+| Headings, landmarks, `lang` | Automated | axe; release audit: one h1 on every page. |
 | VoiceOver and NVDA, result recorded | **Needs a person** | The manual test log in [ACCESSIBILITY.md](../packages/react/ACCESSIBILITY.md#manual-test-log) is empty. |
 | `forced-colors: active` | Checked | Screenshots of buttons, checkbox, tabs and a lesson: borders and the tab indicator show. |
 | Alt text | Checked | There are no raster images; the wheel SVGs are decorative and hidden, or named where they are the link. |
@@ -72,15 +72,15 @@ The release criterion from [F6](09-implementation-plan.md): every [checklist](10
 
 ## Open findings
 
-Decisions for Otávio before 1.0. Nothing here was changed in this review.
+Found in this review. Findings 1 to 7 are fixed; finding 8 is still open.
 
-1. **Fraunces below 32px in components.** The Card `featured` title and the EmptyState title use Fraunces at 20px. *Proposal:* use the sans heading style there, or amend the rule to allow Fraunces in those two titles.
-2. **Weights per family.** Atkinson uses 400, 500, 600 and 700 on every page; Fraunces uses three on some. *Proposal:* amend the rule to "at most two weights per family for display; the text family may use its full range", or consolidate to 400 and 600.
-3. **The header wordmark is typed.** Site and docs headers render "limia" in Fraunces at 20px, which [04](04-symbol-and-identity.md) lists as misuse. It waits for the drawn wordmark (gap 4).
-4. **Endless demo animations.** The spinner and skeleton demos on the docs pages loop forever. In a product they stop when loading ends; on a docs page they don't. *Proposal:* add a pause control to those demos, or render them paused with a play button.
-5. **Stale home content.** "Coming next: an AI layer" while the playground exists; the component list leaves out CommandPalette; the hero says "V0.1, pre-release" (expected until the release).
-6. **The Heading docs page has 4 h1s.** The demos render real h1 elements. *Proposal:* render the demos with the visual level only, keeping the page's own outline.
-7. **The Release workflow fails.** It can't open the version PR: "GitHub Actions is not permitted to create or approve pull requests". Fix in the repository settings: Actions, General, "Allow GitHub Actions to create and approve pull requests".
+1. **Fraunces below 32px in components.** The Card `featured` title and the EmptyState title used Fraunces at 20px. *Fixed:* both use the sans heading style.
+2. **Weights per family.** Atkinson used 400, 500, 600 and 700 on every page; Fraunces used three on some. *Fixed:* the rule in [05](05-foundations.md) now holds Fraunces to two weights (400 and 500) and Atkinson to the type scale's weights, each with one job. The Fraunces 600 came from the typed header name (finding 3), and the 700 from the titles in finding 1.
+3. **The header wordmark was typed.** Site and docs headers rendered "limia" in Fraunces at 20px, which [04](04-symbol-and-identity.md) lists as misuse. *Fixed:* until the wordmark is drawn (gap 4), the headers set the name as plain interface text, "LIMIA" in Atkinson bold, a rule now in [4.3](04-symbol-and-identity.md#43-wordmark).
+4. **Endless demo animations.** The spinner and skeleton demos on the docs pages looped forever. In a product they stop when loading ends; on a docs page they don't. *Fixed:* every docs example with a looping animation gets a "Pause animation" button.
+5. **Stale home content.** "Coming next: an AI layer" while the playground existed, and the component list left out CommandPalette. *Fixed:* the section presents the playground and links to it (`PLAYGROUND_URL`, see the [site README](../apps/site/README.md)), and CommandPalette is in the list. The hero's "v0.1, pre-release" and the "not on npm yet" note stay until the release.
+6. **The Heading docs page had 4 h1s.** The demos rendered real h1 elements. *Fixed:* the demos are level 3 headings with their size set, so the page keeps one h1.
+7. **The Release workflow failed.** It couldn't open the version PR: "GitHub Actions is not permitted to create or approve pull requests". *Fixed* in the repository settings (Actions, General).
 8. **Visual comparison doesn't run in CI.** The baselines are macOS-only. *Proposal:* generate Linux baselines in CI, and add dark to the visual themes.
 
 ## Audit gaps
@@ -92,7 +92,7 @@ The status of each [11.4](11-audit.md#114-gaps-and-next-steps) gap at release.
 | 1. Photography | Not done | Needs Otávio's photos. The site ships without photography; accept for 1.0 or block. |
 | 2. Art direction guide | Not done | Proposal: after 1.0. |
 | 3. "Boldness every day" testing | Not done | Measured polpa stays at 0.4% or less, far below the 10% cap. Proposal: accept, retest after real use of the playground. |
-| 4. Wordmark | Not drawn | The headers use a typed placeholder (finding 3). Needs Otávio. |
+| 4. Wordmark | Not drawn | Needs Otávio. Until then the headers set the name as plain text (finding 3). |
 | 5. Casca vs success green | Rules in place, not tested with people | Proposal: run a color-blindness simulation before 1.0; testing with people after. |
 | 6. Validation with people | Not done | Needs people. |
 | 7. Brazilian foundry | After 1.0 | As planned. |

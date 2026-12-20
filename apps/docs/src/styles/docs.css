@@ -60,10 +60,11 @@
     text-decoration: none;
   }
 
+  /* The name as plain text, not an imitation of the wordmark, which isn't
+     drawn yet (docs/04, 4.3). */
   .logo__word {
-    font-family: var(--lm-font-family-display);
-    font-size: var(--lm-typography-heading-md-font-size);
-    font-weight: var(--lm-font-weight-semibold);
+    font-size: var(--lm-typography-heading-sm-font-size);
+    font-weight: var(--lm-font-weight-bold);
     line-height: 1;
   }
 
@@ -279,6 +280,15 @@
     overflow: hidden;
     border: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
     border-radius: var(--lm-radius-lg);
+  }
+
+  /* The pause button under examples that loop (WCAG 2.2.2). */
+  .story__canvas[data-paused] * {
+    animation-play-state: paused;
+  }
+
+  .story__pause {
+    margin-block-start: var(--lm-space-3);
   }
 
   /* Text from Markdown and MDX. */

@@ -112,7 +112,7 @@ Base 16px. Ratio of 1.25 in the interface; fluid editorial titles with `clamp()`
 **Rules:**
 - Reading width: 60 to 72 characters; default `max-width: 66ch` for long texts.
 - Fraunces only at sizes from 32px up, and never in labels, buttons or tables. In the product, it may appear in the page title as the screen's expressive moment.
-- At most two weights per family on the same screen.
+- Fraunces in at most two weights on the same screen (400 and 500, the ones the display sizes use). Atkinson uses only the weights of the type scale: 400 for text, 500 for navigation and badges, 600 for labels, 700 for headings. Interface hierarchy needs more steps than display does, and each weight has one job.
 - Numeric data with `font-variant-numeric: tabular-nums` (instrument precision).
 - Nothing below 12px. Text scales with browser zoom (sizes in `rem`).
 

@@ -41,6 +41,7 @@ The build settings are in each app's `vercel.json`: install with pnpm through Co
 |---|---|---|---|
 | `SITE_URL` | `limia`, production | `https://limia.otaviolima.dev` | No canonical, hreflang or Open Graph URL, and an empty sitemap |
 | `DOCS_URL` | `limia`, production and preview | `https://docs.limia.otaviolima.dev` | "Docs" links point to the docs source on GitHub |
+| `PLAYGROUND_URL` | `limia`, production and preview | The `limia-playground` address | The playground link points to its source on GitHub |
 | `DOCS_SITE_URL` | `limia-docs`, production | `https://docs.limia.otaviolima.dev` | No canonical URL, and an empty sitemap |
 
 Previews leave `SITE_URL` unset on purpose, so they have no canonical links. A new address must also be added to `turbo.json` (`build.env`), or Turborepo hides it from the build.

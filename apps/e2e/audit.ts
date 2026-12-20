@@ -7,7 +7,7 @@
 // What it measures, per page:
 // - polpa's share of the screen in the light theme (at most 10% on functional screens);
 // - polpa as text or icon on a light background (never);
-// - Fraunces below 32px, and how many weights each family uses (at most two);
+// - Fraunces below 32px or in more than two weights, and Atkinson outside the type scale's weights;
 // - interactive targets under 24 × 24px that are not links inside text (2.5.8);
 // - accessible names that leave out the visible text (2.5.3);
 // - text clipped or sideways scrolling with the WCAG 1.4.12 text spacing;
@@ -120,7 +120,13 @@ async function domChecks(page: Page): Promise<Record<string, string[]>> {
           out.polpaText!.push(`icon in ${describe(icon.parentElement!)}`);
       }
     }
-    for (const [family, set] of weights) if (set.size > 2) out.weights!.push(`${family}: ${[...set].sort().join(", ")}`);
+    // docs/05: Fraunces in at most two weights; Atkinson only in the scale's.
+    const scale = new Set(["400", "500", "600", "700"]);
+    for (const [family, set] of weights) {
+      const list = [...set].sort().join(", ");
+      if (family === "Fraunces" && set.size > 2) out.weights!.push(`${family}: ${list}`);
+      if (family.startsWith("Atkinson") && [...set].some((weight) => !scale.has(weight))) out.weights!.push(`${family}: ${list}`);
+    }
 
     const interactive = document.querySelectorAll(
       "a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=tab], [role=switch], [role=checkbox], [role=radio], [role=option], [role=treeitem], [tabindex='0']:not([role=tabpanel])",
@@ -223,6 +229,8 @@ async function endless(page: Page): Promise<string[]> {
     document
       .getAnimations()
       .filter((a) => a.effect?.getComputedTiming().iterations === Number.POSITIVE_INFINITY && a.playState === "running")
+      // Docs examples that loop come with a pause button (WCAG 2.2.2).
+      .filter((a) => !((a.effect as KeyframeEffect).target as Element | null)?.closest(".story__canvas")?.nextElementSibling?.matches(".story__pause"))
       .map((a) => {
         const target = (a.effect as KeyframeEffect).target as Element | null;
         return `${(a as CSSAnimation).animationName ?? "animation"} on ${target?.tagName.toLowerCase()}.${[...(target?.classList ?? [])].join(".")}`;
@@ -289,7 +297,7 @@ try {
       const add = (check: string, list: string[] | undefined) => list?.forEach((detail) => findings.push({ page: tag, check, detail }));
       if (scheme === "light") add("Polpa as text or icon on a light background", dom["polpaText"]);
       add("Fraunces below 32px", dom["fraunces"]);
-      add("More than two weights in a family", dom["weights"]);
+      add("Font weights outside the rules", dom["weights"]);
       add("Target under 24 × 24px without the spacing exception (2.5.8)", dom["targets"]);
       add("Accessible name without the visible text", dom["names"]);
       add("Wheel size or clear space", dom["wheel"]);

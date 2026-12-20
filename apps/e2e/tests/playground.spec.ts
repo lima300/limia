@@ -224,7 +224,7 @@ test.describe("selected element", () => {
     await tree.getByRole("treeitem", { name: /Heading/ }).click();
     await expect(tree.getByRole("treeitem", { name: /Heading/ })).toHaveAttribute("aria-selected", "true");
     await expect(page.locator(".preview__tag")).toHaveText("Heading");
-    let { element, outline } = await boxes(page, "title");
+    const { element, outline } = await boxes(page, "title");
     expect(Math.abs(outline.x - element.x)).toBeLessThan(1.5);
     expect(Math.abs(outline.width - element.width)).toBeLessThan(1.5);
 
@@ -233,8 +233,11 @@ test.describe("selected element", () => {
     await expect(tree.getByRole("treeitem", { name: /TextField/ })).toBeFocused();
     await expect(page.locator(".preview__tag")).toHaveText("TextField");
     await expect.poll(async () => (await boxes(page, "email")).outline.height).toBeGreaterThan(60);
-    ({ element, outline } = await boxes(page, "email"));
-    expect(Math.abs(outline.y - element.y)).toBeLessThan(1.5);
+    // The outline follows on the next animation frame: wait for it to settle.
+    await expect.poll(async () => {
+      const box = await boxes(page, "email");
+      return Math.abs(box.outline.y - box.element.y);
+    }).toBeLessThan(1.5);
 
     // Left goes to the parent, Left again closes it, Home goes to the root.
     await page.keyboard.press("ArrowLeft");

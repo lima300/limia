@@ -22,10 +22,10 @@
 
   .title {
     margin: 0;
-    font-family: var(--lm-font-family-display);
     font-size: var(--lm-typography-heading-md-font-size);
     font-weight: var(--lm-typography-heading-md-font-weight);
     line-height: var(--lm-typography-heading-md-line-height);
+    letter-spacing: var(--lm-typography-heading-md-letter-spacing);
   }
 
   .description {

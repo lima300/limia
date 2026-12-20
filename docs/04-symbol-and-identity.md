@@ -54,6 +54,8 @@ A lime wheel seen in cross-section, with eight teardrop-shaped segments, careful
 
 The wordmark **is not an installed font**: it is a closed vector drawing, delivered in Phase 1.
 
+**Until it is drawn,** headers pair the wheel with the name as plain interface text: "LIMIA" in capitals, in Atkinson bold at `heading-sm`. It reads as the name, not as a stand-in for the wordmark, so it never uses lowercase, Fraunces or the teardrop dots.
+
 ## 4.4 Versions and lockups
 
 | Version | Lockup | Use |

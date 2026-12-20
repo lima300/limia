@@ -1,4 +1,5 @@
 ---
+import { Button } from "@limia/react";
 import { StoryView } from "../../components/StoryView";
 import Docs from "../../layouts/Docs.astro";
 import { components } from "../../lib/components";
@@ -23,6 +24,9 @@ const plainDescription = doc.description.replaceAll("`", "");
         </div>
       </div>
     ))}
+    <template id="pause-control">
+      <Button variant="secondary" size="sm" className="story__pause">Pause animation</Button>
+    </template>
   </section>
 
   {doc.specHtml && (
@@ -39,3 +43,23 @@ const plainDescription = doc.description.replaceAll("`", "");
     </section>
   )}
 </Docs>
+
+<script>
+  // A spinner or a skeleton stops when its content loads, but a demo never
+  // loads anything, so it would loop for good. WCAG 2.2.2 asks for a way to
+  // pause anything that moves for more than 5 seconds: every example with a
+  // looping animation gets a button that pauses and plays it.
+  const template = document.querySelector<HTMLTemplateElement>("#pause-control");
+  const loops = (canvas: Element) =>
+    canvas.getAnimations({ subtree: true }).some((animation) => animation.effect?.getTiming().iterations === Infinity);
+  for (const canvas of document.querySelectorAll<HTMLElement>(".story__canvas")) {
+    if (!template || !loops(canvas)) continue;
+    const button = (template.content.firstElementChild as HTMLButtonElement).cloneNode(true) as HTMLButtonElement;
+    const label = button.querySelector("span") ?? button;
+    button.addEventListener("click", () => {
+      const paused = canvas.toggleAttribute("data-paused");
+      label.textContent = paused ? "Play animation" : "Pause animation";
+    });
+    canvas.after(button);
+  }
+</script>
