@@ -191,7 +191,7 @@ packages/stylelint-config/  rules limia/use-tokens and limia/no-primitive-colors
 
 - **Build:** Style Dictionary v5 merges the hand-written and the generated JSON, and produces CSS, JS and JSON. `pnpm build` at the root.
 - **CI:** the LIMIA theme runs in strict mode, so a pair below the minimum breaks the build. A test checks, role by role, that the Style Dictionary CSS and `createTheme` produce the same colors. `node scripts/palette.mjs --check` fails if [the color documentation](generated/colors-and-contrast.md) is out of date.
-- **Lint:** `@limia/stylelint-config` rejects raw HEX, `rgb()`, `px`, `rem`, durations and weights in components (`limia/use-tokens`) and any primitive color (`limia/no-primitive-colors`). Component tokens (`--lm-button-gap: 6px`) may have their own value.
+- **Lint:** `@limia-ds/stylelint-config` rejects raw HEX, `rgb()`, `px`, `rem`, durations and weights in components (`limia/use-tokens`) and any primitive color (`limia/no-primitive-colors`). Component tokens (`--lm-button-gap: 6px`) may have their own value.
 - **Layers:** `@layer limia.reset, limia.tokens, limia.components, limia.theme`. The application's CSS stays outside layers and wins without `!important` ([ADR 0003](adr/0003-css-layers.md)).
 
 ## 6.6 Mapping between Figma and code
@@ -205,7 +205,7 @@ packages/stylelint-config/  rules limia/use-tokens and limia/no-primitive-colors
 | Text styles `display/xl`, `body/md` | Composite tokens `typography.display-xl` |
 | Effect styles `elevation/2` | `--lm-elevation-2` |
 
-**Source of truth:** the `@limia/tokens` package in the repository. Figma syncs from `dist/json/limia.dtcg.json` (a variable import plugin or a script using the Variables REST API). A token change comes in through a pull request, with a changeset and a changelog note.
+**Source of truth:** the `@limia-ds/tokens` package in the repository. Figma syncs from `dist/json/limia.dtcg.json` (a variable import plugin or a script using the Variables REST API). A token change comes in through a pull request, with a changeset and a changelog note.
 
 ## 6.7 Composite typography tokens
 
@@ -259,7 +259,7 @@ People who use the system can create their own theme, and every component adapts
 About eight values generate a full theme:
 
 ```ts
-import { createTheme } from "@limia/tokens";
+import { createTheme } from "@limia-ds/tokens";
 
 export const acme = createTheme({
   name: "acme",
@@ -305,6 +305,6 @@ The Rodela, the arch mask and the polpa underline belong to the brand. A custom 
 
 ### Distribution
 
-- `@limia/tokens/css` ships only the LIMIA theme (light and dark).
+- `@limia-ds/tokens/css` ships only the LIMIA theme (light and dark).
 - `createTheme` runs at build time (generates static CSS) or at runtime (for the Playground theme builder).
 - In Figma, each custom theme becomes another mode of the color collection. This requires the Professional plan; on Starter, it would be one more collection per theme.

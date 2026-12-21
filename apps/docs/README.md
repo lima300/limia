@@ -1,4 +1,4 @@
-# @limia/docs
+# @limia-ds/docs
 
 The LIMIA documentation site, built with Astro, MDX and React islands ([decision 0005](../../docs/adr/0005-docs-site.md)).
 
@@ -13,8 +13,8 @@ Most pages are generated, so the site can't drift from the code:
 | Page | Source |
 |---|---|
 | Component pages | Stories in `packages/react` (description and examples), [docs/07](../../docs/07-components.md) (specification), [ACCESSIBILITY.md](../../packages/react/ACCESSIBILITY.md) (keyboard and screen readers). Mapping in [`src/lib/components.ts`](src/lib/components.ts) |
-| Color, typography, space and shape | `@limia/tokens`: ramps, roles and the contrast report |
-| Themes | `sampleThemes` from `@limia/tokens`, with a live preview |
+| Color, typography, space and shape | `@limia-ds/tokens`: ramps, roles and the contrast report |
+| Themes | `sampleThemes` from `@limia-ds/tokens`, with a live preview |
 | Accessibility | Sections of ACCESSIBILITY.md |
 | Getting started | [`src/pages/getting-started.mdx`](src/pages/getting-started.mdx), written by hand |
 

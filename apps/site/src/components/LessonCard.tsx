@@ -1,4 +1,4 @@
-import { Badge, Card, type HeadingLevel } from "@limia/react";
+import { Badge, Card, type HeadingLevel } from "@limia-ds/react";
 import type { LessonSummary } from "../content/lessons";
 
 interface LessonCardProps {

@@ -1,7 +1,7 @@
 import type { PropValue, UiNode, UiScreen } from "./tree.ts";
 
 /**
- * Writes a validated screen as React code that imports @limia/react, so a
+ * Writes a validated screen as React code that imports @limia-ds/react, so a
  * screen made in the playground can be copied into a codebase as it is.
  */
 export function toJsx(screen: UiScreen, componentName = "Screen"): string {
@@ -9,7 +9,7 @@ export function toJsx(screen: UiScreen, componentName = "Screen"): string {
   const body = node(screen.root, 2, used);
   const imports = [...used].sort();
   return [
-    `import { ${imports.join(", ")} } from "@limia/react";`,
+    `import { ${imports.join(", ")} } from "@limia-ds/react";`,
     "",
     `/** ${screen.title.replaceAll("*/", "* /")} */`,
     `export function ${componentName}() {`,

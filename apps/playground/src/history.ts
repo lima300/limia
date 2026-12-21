@@ -1,4 +1,4 @@
-import { type WireScreen, WireScreen as WireScreenSchema } from "@limia/ai";
+import { type WireScreen, WireScreen as WireScreenSchema } from "@limia-ds/ai";
 
 export interface HistoryEntry {
   id: string;

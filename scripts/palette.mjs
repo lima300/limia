@@ -1,4 +1,4 @@
-// LIMIA: writes the color and contrast docs from @limia/tokens.
+// LIMIA: writes the color and contrast docs from @limia-ds/tokens.
 // Ramps, roles and contrast pairs live in the package; this script only writes.
 //
 // Usage:

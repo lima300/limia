@@ -1,16 +1,16 @@
-# @limia/stylelint-config
+# @limia-ds/stylelint-config
 
 stylelint rules for CSS built on LIMIA: values come from tokens, and colors come from semantic tokens only. They keep components themeable.
 
 ## Use
 
 ```sh
-pnpm add -D stylelint @limia/stylelint-config
+pnpm add -D stylelint @limia-ds/stylelint-config
 ```
 
 ```json
 {
-  "extends": ["@limia/stylelint-config"]
+  "extends": ["@limia-ds/stylelint-config"]
 }
 ```
 

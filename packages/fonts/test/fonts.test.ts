@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 const read = (p: string) => readFileSync(fileURLToPath(new URL(p, import.meta.url)), "utf8");
 
-describe("@limia/fonts", () => {
+describe("@limia-ds/fonts", () => {
   it("fits the 120 KB first-visit budget", () => {
     const { firstVisitBytes } = JSON.parse(read("../dist/budget.json"));
     expect(firstVisitBytes).toBeLessThanOrEqual(120 * 1024);

@@ -1,12 +1,12 @@
-# @limia/tokens
+# @limia-ds/tokens
 
 LIMIA tokens in CSS, JS and JSON, plus `createTheme` for building your own themes.
 
 ## Use the default theme
 
 ```css
-@import "@limia/fonts";
-@import "@limia/tokens/css";
+@import "@limia-ds/fonts";
+@import "@limia-ds/tokens/css";
 ```
 
 With no attribute, the page follows the system (light or dark). To pin it: `<html data-theme="light">` or `data-theme="dark"`. The attribute works on any part of the page.
@@ -14,7 +14,7 @@ With no attribute, the page follows the system (light or dark). To pin it: `<htm
 ## Create a theme
 
 ```ts
-import { createTheme } from "@limia/tokens";
+import { createTheme } from "@limia-ds/tokens";
 
 const acme = createTheme({
   name: "acme",

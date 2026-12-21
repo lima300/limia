@@ -9,7 +9,7 @@ import {
   type Theme,
   themeDeclarations,
   type ThemeSeeds,
-} from "@limia/tokens";
+} from "@limia-ds/tokens";
 
 export type Neutral = keyof typeof NEUTRALS;
 
@@ -52,7 +52,7 @@ export const DEFAULT_DRAFT: ThemeDraft = {
   sans: "atkinson",
 };
 
-/** The sample themes from @limia/tokens, as starting points. */
+/** The sample themes from @limia-ds/tokens, as starting points. */
 export const STARTERS: Record<string, ThemeDraft> = {
   ocean: { ...DEFAULT_DRAFT, brand: SAMPLE_SEEDS.ocean.brand, accent: SAMPLE_SEEDS.ocean.accent, neutral: "cool", radius: "round", density: "comfortable" },
   graphite: { ...DEFAULT_DRAFT, brand: SAMPLE_SEEDS.graphite.brand, accent: "", neutral: "pure", radius: "sharp", density: "compact", display: "sans" },

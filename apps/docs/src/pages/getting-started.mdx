@@ -10,23 +10,23 @@ prose: true
 ## Install
 
 ```bash
-pnpm add @limia/react @limia/tokens @limia/fonts
+pnpm add @limia-ds/react @limia-ds/tokens @limia-ds/fonts
 ```
 
 | Package | What it has |
 |---|---|
-| `@limia/tokens` | CSS variables for color, type, space, shape and motion; `createTheme` for your own themes |
-| `@limia/fonts` | Fraunces, Atkinson Hyperlegible Next and Mono, self-hosted, with adjusted fallbacks |
-| `@limia/react` | The components. React 19 |
+| `@limia-ds/tokens` | CSS variables for color, type, space, shape and motion; `createTheme` for your own themes |
+| `@limia-ds/fonts` | Fraunces, Atkinson Hyperlegible Next and Mono, self-hosted, with adjusted fallbacks |
+| `@limia-ds/react` | The components. React 19 |
 
 ## Load the CSS
 
 Once, at the root of your app:
 
 ```ts
-import "@limia/fonts";
-import "@limia/tokens/css";
-import "@limia/react/styles.css";
+import "@limia-ds/fonts";
+import "@limia-ds/tokens/css";
+import "@limia-ds/react/styles.css";
 ```
 
 The CSS uses cascade layers (`limia.reset`, `limia.tokens`, `limia.components`), so any style of your own wins without `!important`.
@@ -34,7 +34,7 @@ The CSS uses cascade layers (`limia.reset`, `limia.tokens`, `limia.components`),
 ## Render a component
 
 ```tsx
-import { Button, LimiaProvider, TextField } from "@limia/react";
+import { Button, LimiaProvider, TextField } from "@limia-ds/react";
 
 export function App() {
   return (

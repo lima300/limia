@@ -1,6 +1,6 @@
-# @limia/ai
+# @limia-ds/ai
 
-Lets a model build screens with LIMIA components only. A model writes a screen as data; this package checks it against the design system and renders it with [`@limia/react`](../react).
+Lets a model build screens with LIMIA components only. A model writes a screen as data; this package checks it against the design system and renders it with [`@limia-ds/react`](../react).
 
 - **Catalog** (`manifest`, `describeCatalog()`): the 26 components a screen may use, their props and the values each prop accepts. There is no style, class or color prop, so a generated screen uses tokens only.
 - **Wire format** (`WireScreen`, `wireJsonSchema()`): what the model writes, a flat list of nodes that fits Claude's structured outputs. Why it is flat: [ADR 0009](../../docs/adr/0009-flat-wire-format.md).
@@ -10,7 +10,7 @@ Lets a model build screens with LIMIA components only. A model writes a screen a
 ## Use
 
 ```ts
-import { describeCatalog, renderScreen, toJsx, validate, wireJsonSchema } from "@limia/ai";
+import { describeCatalog, renderScreen, toJsx, validate, wireJsonSchema } from "@limia-ds/ai";
 
 // 1. Ask a model for a screen, with describeCatalog() in the prompt
 //    and wireJsonSchema() as the output format.

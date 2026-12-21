@@ -17,7 +17,7 @@ export default defineConfig({
   trailingSlash: "always",
   vite: {
     resolve: {
-      alias: [{ find: /^@limia\/react$/, replacement: resolve(reactSrc, "index.ts") }],
+      alias: [{ find: /^@limia-ds\/react$/, replacement: resolve(reactSrc, "index.ts") }],
       dedupe: ["react", "react-dom"],
     },
     css: {

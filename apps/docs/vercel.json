@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "installCommand": "cd ../.. && npm install --global corepack@0.37.0 && corepack enable pnpm && pnpm install --frozen-lockfile",
-  "buildCommand": "cd ../.. && pnpm turbo run build --filter=@limia/docs...",
+  "buildCommand": "cd ../.. && pnpm turbo run build --filter=@limia-ds/docs...",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "headers": [

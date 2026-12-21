@@ -9,9 +9,9 @@ The release criterion from [F6](09-implementation-plan.md): every [checklist](10
 - **Needs a person:** it can't be done by a script.
 
 **Evidence:**
-- [release-audit.md](generated/release-audit.md): `pnpm --filter @limia/apps-e2e audit` measures the site, the docs and the playground (38 pages, light and dark) for the items no test covers.
+- [release-audit.md](generated/release-audit.md): `pnpm --filter @limia-ds/apps-e2e audit` measures the site, the docs and the playground (38 pages, light and dark) for the items no test covers.
 - [colors-and-contrast.md](generated/colors-and-contrast.md): `node scripts/palette.mjs`, 58 pairs per theme, 0 failures.
-- Lighthouse: `pnpm --filter @limia/apps-e2e lighthouse`, 36 of 36 site and docs pages pass (mobile, simulated throttling).
+- Lighthouse: `pnpm --filter @limia-ds/apps-e2e lighthouse`, 36 of 36 site and docs pages pass (mobile, simulated throttling).
 - The e2e suites: [apps/e2e/tests](../apps/e2e/tests) (pages) and [packages/react/e2e](../packages/react/e2e) (components in Storybook).
 
 ## Visual and brand
@@ -43,7 +43,7 @@ The release criterion from [F6](09-implementation-plan.md): every [checklist](10
 | Only semantic or component tokens | Automated | stylelint in `pnpm check`. |
 | No theme means the LIMIA theme | Automated | `theming.spec.ts`. |
 | Custom test theme, no hard-coded color | Automated | `theming.spec.ts` with the ocean theme. |
-| `createTheme` contrast; locked status, focus and targets | Automated | `create-theme.test.ts` in `@limia/tokens`. |
+| `createTheme` contrast; locked status, focus and targets | Automated | `create-theme.test.ts` in `@limia-ds/tokens`. |
 | Unit, interaction and visual tests in CI | Automated, with one gap | CI passes on `main`. Visual comparison is skipped in CI because the baselines are macOS-only (open finding 8). |
 | Size budget; fonts up to 120 KB | Automated and checked | `size-limit` passes (all components 34.8 of 40 kB). Release audit: 17 to 78 KB of fonts on a first visit. |
 | LCP < 2.0s, INP < 200ms, CLS < 0.1 | Checked, lab only | Lighthouse: LCP about 0.9s, CLS 0.000, TBT 0ms (the lab stand-in for INP). Field INP needs real traffic after launch. |
@@ -96,4 +96,4 @@ The status of each [11.4](11-audit.md#114-gaps-and-next-steps) gap at release.
 | 5. Casca vs success green | Rules in place, not tested with people | Proposal: run a color-blindness simulation before 1.0; testing with people after. |
 | 6. Validation with people | Not done | Needs people. |
 | 7. Brazilian foundry | After 1.0 | As planned. |
-| 8. Atkinson Next and Mono | Resolved | Shipped through `@limia/fonts`: Next and Mono as variable fonts (every weight), with italics, in Latin and Latin Extended subsets. |
+| 8. Atkinson Next and Mono | Resolved | Shipped through `@limia-ds/fonts`: Next and Mono as variable fonts (every weight), with italics, in Latin and Latin Extended subsets. |

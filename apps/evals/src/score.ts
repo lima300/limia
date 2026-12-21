@@ -1,5 +1,5 @@
-import type { ComponentName, UiScreen } from "@limia/ai";
-import { walk } from "@limia/ai";
+import type { ComponentName, UiScreen } from "@limia-ds/ai";
+import { walk } from "@limia-ds/ai";
 
 /**
  * Tokens only, measured on the rendered HTML: every class is a LIMIA class

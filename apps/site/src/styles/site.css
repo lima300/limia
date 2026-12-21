@@ -1,5 +1,5 @@
 /* Site styles: page layout and the expressive layer (hero, hatching, brise,
-   arch). Components come from @limia/react; this file only places them.
+   arch). Components come from @limia-ds/react; this file only places them.
    Tokens only, like the components. */
 @layer site {
   /* ---------- Page ---------- */

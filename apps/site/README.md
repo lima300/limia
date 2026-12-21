@@ -1,4 +1,4 @@
-# @limia/site
+# @limia-ds/site
 
 The public site of LIMIA: the landing page that explains the design system, and the free lessons. It is built with Astro and LIMIA components only ([decision 0008](../../docs/adr/0008-product-site.md)).
 
@@ -49,7 +49,7 @@ Previews leave `SITE_URL` unset on purpose, so they have no canonical links. A n
 To build locally as production does:
 
 ```bash
-SITE_URL=https://limia.otaviolima.dev DOCS_URL=https://docs.limia.otaviolima.dev pnpm --filter @limia/site build
+SITE_URL=https://limia.otaviolima.dev DOCS_URL=https://docs.limia.otaviolima.dev pnpm --filter @limia-ds/site build
 ```
 
 After the first deploy, submit both sitemaps (`/sitemap.xml`) in Google Search Console and Bing Webmaster Tools.

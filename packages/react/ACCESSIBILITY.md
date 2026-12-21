@@ -1,4 +1,4 @@
-# Accessibility of @limia/react
+# Accessibility of @limia-ds/react
 
 How each component behaves with a keyboard and a screen reader, what is tested automatically, and the manual test log.
 

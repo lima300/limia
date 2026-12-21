@@ -1,5 +1,5 @@
 {
-  "name": "@limia/tokens",
+  "name": "@limia-ds/tokens",
   "version": "0.1.0",
   "description": "LIMIA design tokens: CSS, JS and JSON, plus createTheme for custom themes.",
   "type": "module",

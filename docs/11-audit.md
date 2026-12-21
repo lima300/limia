@@ -72,4 +72,4 @@ The status of each gap at the 1.0 review is in [14](14-release-review.md#audit-g
 5. **Closeness between casca and the success green.** The rules solve it on paper (hue, chroma, mandatory icon), but it needs testing with people with color vision deficiency. *Action:* color blindness simulation in F2 and user testing in F6.
 6. **Nothing has been validated with people yet.** Contrasts were calculated, not tested in context. *Action:* F0 and F6.
 7. **Brazilian type foundry.** A display face from a Brazilian foundry would reinforce the origin; today the fonts don't carry that story. *Action:* optional research after 1.0.
-8. **Availability of the Atkinson Next and Mono fonts.** Confirm weights, italics and coverage at implementation time. *Action:* F2. *Resolved:* both ship in `@limia/fonts` as variable fonts with italics, Latin and Latin Extended.
+8. **Availability of the Atkinson Next and Mono fonts.** Confirm weights, italics and coverage at implementation time. *Action:* F2. *Resolved:* both ship in `@limia-ds/fonts` as variable fonts with italics, Latin and Latin Extended.

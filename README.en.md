@@ -46,12 +46,12 @@ pnpm check
 
 | Package | What it has |
 |---|---|
-| [`@limia/tokens`](packages/tokens) | Tokens in CSS, JS and JSON; `createTheme` for custom themes; contrast report |
-| [`@limia/fonts`](packages/fonts) | Self-hosted Fraunces and Atkinson Hyperlegible, with metric-adjusted fallbacks |
-| [`@limia/stylelint-config`](packages/stylelint-config) | Rules that make components use semantic tokens only |
-| [`@limia/react`](packages/react) | P0 React components and a command palette, with Storybook, tests in Chrome and axe in every theme |
-| [`@limia/ai`](packages/ai) | Lets a model build screens with LIMIA components only: catalog, output schema, validator with fixable errors, renderer and JSX export |
-| [`@limia/mcp`](packages/mcp) | MCP server: any AI assistant (Claude, Cursor) reads the catalog and tokens and validates its screens, with no model calls |
+| [`@limia-ds/tokens`](packages/tokens) | Tokens in CSS, JS and JSON; `createTheme` for custom themes; contrast report |
+| [`@limia-ds/fonts`](packages/fonts) | Self-hosted Fraunces and Atkinson Hyperlegible, with metric-adjusted fallbacks |
+| [`@limia-ds/stylelint-config`](packages/stylelint-config) | Rules that make components use semantic tokens only |
+| [`@limia-ds/react`](packages/react) | P0 React components and a command palette, with Storybook, tests in Chrome and axe in every theme |
+| [`@limia-ds/ai`](packages/ai) | Lets a model build screens with LIMIA components only: catalog, output schema, validator with fixable errors, renderer and JSX export |
+| [`@limia-ds/mcp`](packages/mcp) | MCP server: any AI assistant (Claude, Cursor) reads the catalog and tokens and validates its screens, with no model calls |
 
 Apps:
 

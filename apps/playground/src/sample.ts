@@ -1,4 +1,4 @@
-import type { WireScreen } from "@limia/ai";
+import type { WireScreen } from "@limia-ds/ai";
 import type { HistoryEntry } from "./history.ts";
 
 type Props = Record<string, string>;

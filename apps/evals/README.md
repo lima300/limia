@@ -1,6 +1,6 @@
 # LIMIA AI evals
 
-Measures how well Claude builds screens with LIMIA: 58 prompts, each sent through `generateScreen()` from [`@limia/ai`](../../packages/ai), the same function the playground uses. The latest published results are in [docs/generated/ai-evals.md](../../docs/generated/ai-evals.md).
+Measures how well Claude builds screens with LIMIA: 58 prompts, each sent through `generateScreen()` from [`@limia-ds/ai`](../../packages/ai), the same function the playground uses. The latest published results are in [docs/generated/ai-evals.md](../../docs/generated/ai-evals.md).
 
 ## What is measured
 
@@ -23,7 +23,7 @@ A run that misses a threshold exits with an error.
 ```sh
 pnpm evals                                  # all prompts; updates docs/generated/ai-evals.md
 pnpm evals -- --only pricing,forms          # some prompts, by id or kind
-pnpm --filter @limia/evals evals --fake     # the harness with a stand-in model: no key, no cost
+pnpm --filter @limia-ds/evals evals --fake     # the harness with a stand-in model: no key, no cost
 pnpm evals -- --rescore                     # score the last run's answers again: no model calls, no cost
 ```
 

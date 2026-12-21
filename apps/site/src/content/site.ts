@@ -104,7 +104,7 @@ export const components = [
   { name: "Layout", slug: "layout" },
 ] as const;
 
-export const themeCode = `import { createTheme } from "@limia/tokens";
+export const themeCode = `import { createTheme } from "@limia-ds/tokens";
 
 const acme = createTheme({
   name: "acme",
@@ -117,13 +117,13 @@ const acme = createTheme({
 acme.toCSS();        // [data-theme="acme"] and "acme-dark"
 acme.adjustments;    // colors changed to pass contrast`;
 
-export const installCode = `pnpm add @limia/react @limia/tokens @limia/fonts`;
+export const installCode = `pnpm add @limia-ds/react @limia-ds/tokens @limia-ds/fonts`;
 
-export const usageCode = `import "@limia/fonts";
-import "@limia/tokens/css";
-import "@limia/react/styles.css";
+export const usageCode = `import "@limia-ds/fonts";
+import "@limia-ds/tokens/css";
+import "@limia-ds/react/styles.css";
 
-import { Button, TextField } from "@limia/react";`;
+import { Button, TextField } from "@limia-ds/react";`;
 
 /** The landing page. */
 export const landing = {

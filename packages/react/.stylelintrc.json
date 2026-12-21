@@ -1,1 +1,1 @@
-{ "extends": ["@limia/stylelint-config"] }
+{ "extends": ["@limia-ds/stylelint-config"] }

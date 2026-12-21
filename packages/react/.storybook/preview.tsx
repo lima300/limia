@@ -1,6 +1,6 @@
-import "@limia/fonts";
-import "@limia/tokens/css";
-import "@limia/tokens/css/sample-themes";
+import "@limia-ds/fonts";
+import "@limia-ds/tokens/css";
+import "@limia-ds/tokens/css/sample-themes";
 import "../src/styles/base.css";
 import type { Preview } from "@storybook/react-vite";
 import { LimiaProvider } from "../src/components/Provider/LimiaProvider";

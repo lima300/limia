@@ -1,4 +1,4 @@
-import { Alert, Button, LimiaProvider, Radio, RadioGroup } from "@limia/react";
+import { Alert, Button, LimiaProvider, Radio, RadioGroup } from "@limia-ds/react";
 import { type FormEvent, useState } from "react";
 import type { QuizStrings } from "./strings";
 

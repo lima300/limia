@@ -1,5 +1,5 @@
 {
-  "name": "@limia/stylelint-config",
+  "name": "@limia-ds/stylelint-config",
   "version": "0.1.0",
   "description": "LIMIA stylelint rules: components use tokens only, and only semantic color tokens.",
   "type": "module",

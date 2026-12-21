@@ -1,4 +1,4 @@
-import type { ComponentName, WireScreen } from "@limia/ai";
+import type { ComponentName, WireScreen } from "@limia-ds/ai";
 
 export interface EvalCase {
   id: string;

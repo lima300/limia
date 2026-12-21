@@ -27,7 +27,7 @@ export interface FontFamilies {
 }
 
 /**
- * LIMIA font families, with the metric-adjusted fallbacks from @limia/fonts:
+ * LIMIA font families, with the metric-adjusted fallbacks from @limia-ds/fonts:
  * one per platform (Apple and Windows, Linux, Android), in that order.
  */
 export const LIMIA_FONTS: FontFamilies = {

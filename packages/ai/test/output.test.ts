@@ -62,9 +62,9 @@ describe("renderScreen", () => {
 });
 
 describe("toJsx", () => {
-  it("writes code that imports what it uses from @limia/react", () => {
+  it("writes code that imports what it uses from @limia-ds/react", () => {
     const code = toJsx(screenOf(signUp), "SignUp");
-    expect(code).toMatch(/^import \{ Button, ButtonLink, Card, Checkbox, Container, Heading, Radio, RadioGroup, Select, Stack, Text, TextField \} from "@limia\/react";/);
+    expect(code).toMatch(/^import \{ Button, ButtonLink, Card, Checkbox, Container, Heading, Radio, RadioGroup, Select, Stack, Text, TextField \} from "@limia-ds\/react";/);
     expect(code).toContain("export function SignUp() {");
     expect(code).toContain('<Heading level={1}>Create your account</Heading>');
     expect(code).toContain('<TextField name="email" label="Email" type="email" required />');
