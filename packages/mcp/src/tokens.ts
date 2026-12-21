@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { colorValue, limiaTheme, ROLE_NAMES, roleVar } from "@limia/tokens";
+import { colorValue, limiaTheme, ROLE_NAMES, roleVar } from "@limia-ds/tokens";
 
 export const TOKEN_GROUPS = ["color", "space", "radius", "typography", "motion", "elevation", "layout"] as const;
 export type TokenGroup = (typeof TOKEN_GROUPS)[number];
@@ -25,7 +25,7 @@ const PREFIXES: Record<Exclude<TokenGroup, "color">, string[]> = {
 
 let flat: Record<string, string | number> | undefined;
 function flatTokens(): Record<string, string | number> {
-  flat ??= JSON.parse(readFileSync(fileURLToPath(import.meta.resolve("@limia/tokens/json")), "utf8")) as Record<string, string | number>;
+  flat ??= JSON.parse(readFileSync(fileURLToPath(import.meta.resolve("@limia-ds/tokens/json")), "utf8")) as Record<string, string | number>;
   return flat;
 }
 

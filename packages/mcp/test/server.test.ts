@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
-import { componentNames } from "@limia/ai";
+import { componentNames } from "@limia-ds/ai";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createServer } from "../src/server.ts";
 
@@ -76,7 +76,7 @@ describe("LIMIA MCP server", () => {
     const result = await client.callTool({ name: "validate_screen", arguments: { screen: VALID } });
     const out = result.structuredContent as { valid: boolean; jsx?: string };
     expect(out.valid).toBe(true);
-    expect(out.jsx).toContain('from "@limia/react"');
+    expect(out.jsx).toContain('from "@limia-ds/react"');
     expect(textOf(result)).toContain("```tsx");
   });
 

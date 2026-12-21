@@ -39,4 +39,4 @@ Measured with `size-limit` (minified and brotli, without React):
 | Tabs (React Aria) | 22.0 KB | 26 KB |
 | All components | 33.0 KB | 40 KB |
 
-React Aria costs about 10 to 20 KB per complex component, shared between them. That is the price of tested keyboard, focus and screen reader behavior. It supports React 19. The budgets live in `packages/react/.size-limit.json`; `pnpm --filter @limia/react size` fails above them.
+React Aria costs about 10 to 20 KB per complex component, shared between them. That is the price of tested keyboard, focus and screen reader behavior. It supports React 19. The budgets live in `packages/react/.size-limit.json`; `pnpm --filter @limia-ds/react size` fails above them.

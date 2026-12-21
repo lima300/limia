@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import { openStory, stories } from "./stories";
 
 const require = createRequire(import.meta.url);
-const tokens = JSON.parse(readFileSync(require.resolve("@limia/tokens/json"), "utf8")) as Record<string, string>;
+const tokens = JSON.parse(readFileSync(require.resolve("@limia-ds/tokens/json"), "utf8")) as Record<string, string>;
 
 function rgb(hex: string): string {
   const n = Number.parseInt(hex.slice(1), 16);

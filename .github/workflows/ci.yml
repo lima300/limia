@@ -29,7 +29,7 @@ jobs:
       - name: Color docs up to date
         run: node scripts/palette.mjs --check
       - name: Bundle budgets
-        run: pnpm --filter @limia/react size
+        run: pnpm --filter @limia-ds/react size
 
   stories:
     # axe in 5 themes, primitive-color scan, reflow at 320px and 30% longer
@@ -44,8 +44,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm turbo run build --filter=@limia/react...
-      - run: pnpm --filter @limia/react test:e2e
+      - run: pnpm turbo run build --filter=@limia-ds/react...
+      - run: pnpm --filter @limia-ds/react test:e2e
 
   apps:
     # The product site, the lessons and the docs site: axe in light and
@@ -61,7 +61,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm turbo run build --filter=@limia/site... --filter=@limia/docs... --filter=@limia/playground...
-      - run: pnpm --filter @limia/apps-e2e test:e2e
+      - run: pnpm turbo run build --filter=@limia-ds/site... --filter=@limia-ds/docs... --filter=@limia-ds/playground...
+      - run: pnpm --filter @limia-ds/apps-e2e test:e2e
       - name: Lighthouse (performance and accessibility >= 95, LCP < 2s)
-        run: pnpm --filter @limia/apps-e2e lighthouse
+        run: pnpm --filter @limia-ds/apps-e2e lighthouse

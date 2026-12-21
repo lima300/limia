@@ -13,7 +13,7 @@ F0 Validation ─► F1 Identity ─► F2 Tokens ─► F3 P0 components ─►
 **Deliverables:**
 - Perception test with 5 to 8 people (recruiters and tech leads, devs, people learning): show the Corte territory and the other two, collect adjectives.
 - Symbol test: show it at 16, 32 and 160px to people who do not know the brand and ask "what do you see?".
-- Prior-rights search: INPI (classes 9, 41 and 42), domain, npm name (`limia`, `@limia/*`), GitHub and social networks.
+- Prior-rights search: INPI (classes 9, 41 and 42), domain, npm name (`limia`, `@limia-ds/*`), GitHub and social networks.
 - Typography test: Fraunces × Newsreader in a real hero, with PT-BR sentences.
 
 **Depends on:** nothing.
@@ -40,7 +40,7 @@ F0 Validation ─► F1 Identity ─► F2 Tokens ─► F3 P0 components ─►
 |---|---|
 | CI fails contrast below the minimum | Done: LIMIA in strict mode, 29 pairs × 2 modes per theme |
 | Theme switching without reloading the page | Done: checked in the browser with `packages/tokens/demo` |
-| stylelint blocks loose values | Done: `@limia/stylelint-config`, 16 tests |
+| stylelint blocks loose values | Done: `@limia-ds/stylelint-config`, 16 tests |
 | LIMIA with `createTheme`, identical to the current values | Done: the 88 primitive colors match those from phase 1; CSS and `createTheme` match role by role |
 | Three test themes with no failing pair | Done: ocean, graphite and contrast, with no adjustments |
 | Self-hosted fonts with adjusted fallbacks | Done: 111.5 KB on the first visit |
@@ -85,7 +85,7 @@ Visual comparisons run on macOS only for now; CI skips them until Linux baseline
 | Introduction page live, using only the system | **Changed, pending deploy:** now the LIMIA product site ([ADR 0008](adr/0008-product-site.md)), built with LIMIA components and tokens only; not deployed yet |
 | First lesson | Done: "Visible focus", with an illustration, a code sample, a quiz with explained feedback and track progress |
 
-Two server-rendering bugs found while building the docs were fixed in `@limia/react`: an open Tooltip crashed on the server, and Tabs rendered no selected tab until hydration. `ButtonLink` (a link with the Button look) was added for calls to action that navigate.
+Two server-rendering bugs found while building the docs were fixed in `@limia-ds/react`: an open Tooltip crashed on the server, and Tabs rendered no selected tab until hydration. `ButtonLink` (a link with the Button look) was added for calls to action that navigate.
 
 ## F5 — AI layer (2 weeks)
 
@@ -99,7 +99,7 @@ Two server-rendering bugs found while building the docs were fixed in `@limia/re
 | Component manifest | Done: 26 components in [`packages/ai`](../packages/ai), with props, allowed values, children, parents and slots |
 | JSON Schema for the UI tree | Done: a flat wire format that fits structured outputs ([ADR 0009](adr/0009-flat-wire-format.md)); Zod generates it ([ADR 0007](adr/0007-ai-schema.md)) |
 | Validator | Done: structure, props, placement, and design and accessibility rules, with errors a model can fix |
-| Renderer | Done: renders with `@limia/react`; also exports the screen as JSX |
+| Renderer | Done: renders with `@limia-ds/react`; also exports the screen as JSX |
 | Model call | Done: a Vercel Function calls Claude Opus 5.5 with structured outputs, validates the answer and sends the errors back up to twice ([ADR 0010](adr/0010-playground-hosting.md)) |
 | Playground | Done. First version: prompt, live preview in an iframe, checks, component tree, JSX export, history, accessible progress announcements. Theme builder: the `createTheme` seeds live on the preview, a contrast report, CSS and JSON export, a sample screen. ⌘K: the command palette (screen, preview, inspector and history commands; typing "limia" turns the wheel). The component tree is an ARIA tree the arrows move through, and the preview outlines the selected element in polpa |
 | Evals | Done: 58 prompts in [`apps/evals`](../apps/evals), scored on valid screens, tokens only, axe in two themes, cost and time; results in [docs/generated/ai-evals.md](generated/ai-evals.md). Runs from the Actions tab, since each run costs money |

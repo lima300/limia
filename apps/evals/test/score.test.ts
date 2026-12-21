@@ -1,4 +1,4 @@
-import { validate } from "@limia/ai";
+import { validate } from "@limia-ds/ai";
 import { describe, expect, it } from "vitest";
 import { cases } from "../src/cases.ts";
 import { screenHtml } from "../src/page.ts";

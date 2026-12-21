@@ -1,4 +1,4 @@
-// Every story file of @limia/react, from source. The docs render these same
+// Every story file of @limia-ds/react, from source. The docs render these same
 // stories, so the site and Storybook never drift apart.
 import type { ComponentType, ReactNode } from "react";
 

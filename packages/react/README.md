@@ -1,14 +1,14 @@
-# @limia/react
+# @limia-ds/react
 
 LIMIA's React components: accessible, token-driven and themeable. Simple components use native elements; complex ones use React Aria hooks ([ADR 0004](../../docs/adr/0004-react-aria.md)).
 
 ## Use
 
 ```tsx
-import "@limia/fonts";
-import "@limia/tokens/css";
-import "@limia/react/styles.css";
-import { Button, LimiaProvider, TextField } from "@limia/react";
+import "@limia-ds/fonts";
+import "@limia-ds/tokens/css";
+import "@limia-ds/react/styles.css";
+import { Button, LimiaProvider, TextField } from "@limia-ds/react";
 
 export function SignUp() {
   return (
@@ -23,7 +23,7 @@ export function SignUp() {
 ```
 
 - **Data attributes:** every component passes `data-*` attributes to its root element (form fields, to their input), so tests and tools can find them.
-- **Themes:** set `data-theme` on `<html>` (`light`, `dark`, or a theme made with `createTheme` from `@limia/tokens`). Without it, LIMIA follows the system setting. Components read only semantic tokens, so they adapt to any theme.
+- **Themes:** set `data-theme` on `<html>` (`light`, `dark`, or a theme made with `createTheme` from `@limia-ds/tokens`). Without it, LIMIA follows the system setting. Components read only semantic tokens, so they adapt to any theme.
 - **Overrides:** component styles live in the `limia.components` CSS layer. Your own CSS, outside layers, wins without `!important`. Class names are stable (`lm-button-root`, `lm-card-title`).
 - **Language:** `LimiaProvider` sets the language of the components' own text and of React Aria's behavior. English and Brazilian Portuguese are included.
 

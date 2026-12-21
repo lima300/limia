@@ -1,6 +1,6 @@
-import { NODE_ATTRIBUTE, renderScreen, type UiScreen } from "@limia/ai";
-import { LimiaProvider } from "@limia/react";
-import type { Mode, Theme } from "@limia/tokens";
+import { NODE_ATTRIBUTE, renderScreen, type UiScreen } from "@limia-ds/ai";
+import { LimiaProvider } from "@limia-ds/react";
+import type { Mode, Theme } from "@limia-ds/tokens";
 import { useEffect, useRef, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 

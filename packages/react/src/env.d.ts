@@ -4,6 +4,6 @@ declare module "*.module.css" {
 }
 
 declare module "*.css";
-declare module "@limia/tokens/css";
-declare module "@limia/tokens/css/sample-themes";
-declare module "@limia/fonts";
+declare module "@limia-ds/tokens/css";
+declare module "@limia-ds/tokens/css/sample-themes";
+declare module "@limia-ds/fonts";

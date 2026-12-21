@@ -1,5 +1,5 @@
 {
-  "name": "@limia/ai",
+  "name": "@limia-ds/ai",
   "version": "0.0.0",
   "description": "Lets a model build screens with LIMIA components only: the component catalog, the output schema, a validator with fixable errors, a renderer and a JSX export.",
   "type": "module",
@@ -28,7 +28,7 @@
   },
   "peerDependencies": {
     "@anthropic-ai/sdk": ">=1.20.0",
-    "@limia/react": "workspace:^",
+    "@limia-ds/react": "workspace:^",
     "react": "^19.0.0"
   },
   "peerDependenciesMeta": {
@@ -41,7 +41,7 @@
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "1.20.0",
-    "@limia/react": "workspace:*",
+    "@limia-ds/react": "workspace:*",
     "@types/node": "22.20.8",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

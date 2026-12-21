@@ -24,7 +24,7 @@ import {
   Text,
   Textarea,
   TextField,
-} from "@limia/react";
+} from "@limia-ds/react";
 import { type ComponentType, createElement, type ReactElement, type ReactNode } from "react";
 import type { ComponentName } from "./manifest.ts";
 import type { UiNode, UiScreen } from "./tree.ts";

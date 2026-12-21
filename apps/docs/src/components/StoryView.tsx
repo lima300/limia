@@ -1,4 +1,4 @@
-import { LimiaProvider } from "@limia/react";
+import { LimiaProvider } from "@limia-ds/react";
 import { createElement, Suspense, use } from "react";
 import { Specimen, type SpecimenOptions, Stage } from "../../../../packages/react/src/storybook/Specimen";
 import { type StoryLike, type StoryModule, storyLoaders, storyModules } from "../lib/story-modules";

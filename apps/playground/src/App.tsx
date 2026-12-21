@@ -1,6 +1,6 @@
-import { type Issue, toJsx, type UiNode, type UiScreen, validate, type WireScreen } from "@limia/ai";
-import type { Mode, Theme } from "@limia/tokens";
-import { Alert, Badge, Button, type Command, CommandPalette, Heading, Spinner, Stack, Switch, TabItem, Tabs, Text, Textarea, VisuallyHidden } from "@limia/react";
+import { type Issue, toJsx, type UiNode, type UiScreen, validate, type WireScreen } from "@limia-ds/ai";
+import type { Mode, Theme } from "@limia-ds/tokens";
+import { Alert, Badge, Button, type Command, CommandPalette, Heading, Spinner, Stack, Switch, TabItem, Tabs, Text, Textarea, VisuallyHidden } from "@limia-ds/react";
 import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GenerateEvent } from "../api/_lib/events.ts";
 import { requestScreen } from "./api.ts";

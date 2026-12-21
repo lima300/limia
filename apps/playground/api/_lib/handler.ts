@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { generateScreen, WireScreen } from "@limia/ai";
+import { generateScreen, WireScreen } from "@limia-ds/ai";
 import { Budget, type Counter, MemoryCounter, RedisCounter } from "./budget.js";
 import type { GenerateEvent, GenerateRequest } from "./events.js";
 

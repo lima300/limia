@@ -10,10 +10,10 @@ body:
     attributes:
       label: Package
       options:
-        - "@limia/react"
-        - "@limia/tokens"
-        - "@limia/fonts"
-        - "@limia/stylelint-config"
+        - "@limia-ds/react"
+        - "@limia-ds/tokens"
+        - "@limia-ds/fonts"
+        - "@limia-ds/stylelint-config"
         - Docs site
         - Product site
     validations:
@@ -49,6 +49,6 @@ body:
     attributes:
       label: Environment
       description: LIMIA version, React version, browser and OS, and assistive technology if relevant.
-      placeholder: "@limia/react 0.1.0, React 19.3, Chrome 143, macOS, VoiceOver"
+      placeholder: "@limia-ds/react 0.1.0, React 19.3, Chrome 143, macOS, VoiceOver"
     validations:
       required: true

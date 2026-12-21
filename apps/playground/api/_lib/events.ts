@@ -1,4 +1,4 @@
-import type { GenerateOutcome, GenerateStatus, WireScreen } from "@limia/ai";
+import type { GenerateOutcome, GenerateStatus, WireScreen } from "@limia-ds/ai";
 
 /**
  * What /api/generate streams back, one JSON object per line: status

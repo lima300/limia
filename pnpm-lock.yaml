@@ -193,13 +193,13 @@ importers:
       '@astrojs/react':
         specifier: 7.1.10
         version: 7.1.10(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(yaml@2.9.1))
-      '@limia/fonts':
+      '@limia-ds/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
-      '@limia/react':
+      '@limia-ds/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@limia/tokens':
+      '@limia-ds/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       astro:
@@ -227,13 +227,13 @@ importers:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.65.2)
-      '@limia/docs':
+      '@limia-ds/docs':
         specifier: workspace:*
         version: link:../docs
-      '@limia/playground':
+      '@limia-ds/playground':
         specifier: workspace:*
         version: link:../playground
-      '@limia/site':
+      '@limia-ds/site':
         specifier: workspace:*
         version: link:../site
       '@playwright/test':
@@ -260,16 +260,16 @@ importers:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.65.2)
-      '@limia/ai':
+      '@limia-ds/ai':
         specifier: workspace:*
         version: link:../../packages/ai
-      '@limia/fonts':
+      '@limia-ds/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
-      '@limia/react':
+      '@limia-ds/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@limia/tokens':
+      '@limia-ds/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       playwright:
@@ -300,16 +300,16 @@ importers:
       '@anthropic-ai/sdk':
         specifier: 1.20.0
         version: 1.20.0(zod@4.6.7)
-      '@limia/ai':
+      '@limia-ds/ai':
         specifier: workspace:*
         version: link:../../packages/ai
-      '@limia/fonts':
+      '@limia-ds/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
-      '@limia/react':
+      '@limia-ds/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@limia/tokens':
+      '@limia-ds/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       react:
@@ -343,13 +343,13 @@ importers:
       '@astrojs/react':
         specifier: 7.1.10
         version: 7.1.10(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(yaml@2.9.1))
-      '@limia/fonts':
+      '@limia-ds/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
-      '@limia/react':
+      '@limia-ds/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@limia/tokens':
+      '@limia-ds/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       astro:
@@ -378,7 +378,7 @@ importers:
       '@anthropic-ai/sdk':
         specifier: 1.20.0
         version: 1.20.0(zod@4.6.7)
-      '@limia/react':
+      '@limia-ds/react':
         specifier: workspace:*
         version: link:../react
       '@types/node':
@@ -423,13 +423,13 @@ importers:
 
   packages/mcp:
     dependencies:
-      '@limia/ai':
+      '@limia-ds/ai':
         specifier: workspace:^
         version: link:../ai
-      '@limia/react':
+      '@limia-ds/react':
         specifier: workspace:^
         version: link:../react
-      '@limia/tokens':
+      '@limia-ds/tokens':
         specifier: workspace:^
         version: link:../tokens
       '@modelcontextprotocol/server':
@@ -470,13 +470,13 @@ importers:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.65.2)
-      '@limia/fonts':
+      '@limia-ds/fonts':
         specifier: workspace:*
         version: link:../fonts
-      '@limia/stylelint-config':
+      '@limia-ds/stylelint-config':
         specifier: workspace:*
         version: link:../stylelint-config
-      '@limia/tokens':
+      '@limia-ds/tokens':
         specifier: workspace:*
         version: link:../tokens
       '@playwright/test':

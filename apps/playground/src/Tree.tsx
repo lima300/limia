@@ -1,4 +1,4 @@
-import type { UiNode } from "@limia/ai";
+import type { UiNode } from "@limia-ds/ai";
 import { type CSSProperties, type KeyboardEvent, useMemo, useRef, useState } from "react";
 
 interface Row {

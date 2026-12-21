@@ -1,5 +1,5 @@
 {
-  "name": "@limia/react",
+  "name": "@limia-ds/react",
   "version": "0.1.0",
   "description": "LIMIA React components: accessible, token-driven, themeable.",
   "type": "module",
@@ -46,9 +46,9 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@limia/fonts": "workspace:*",
-    "@limia/stylelint-config": "workspace:*",
-    "@limia/tokens": "workspace:*",
+    "@limia-ds/fonts": "workspace:*",
+    "@limia-ds/stylelint-config": "workspace:*",
+    "@limia-ds/tokens": "workspace:*",
     "@playwright/test": "1.65.2",
     "@size-limit/preset-small-lib": "14.3.0",
     "@storybook/addon-a11y": "11.0.3",

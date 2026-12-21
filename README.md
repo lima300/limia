@@ -46,12 +46,12 @@ pnpm check
 
 | Pacote | O que tem |
 |---|---|
-| [`@limia/tokens`](packages/tokens) | Tokens em CSS, JS e JSON; `createTheme` para temas próprios; relatório de contraste |
-| [`@limia/fonts`](packages/fonts) | Fraunces e Atkinson Hyperlegible hospedadas, com fallbacks de métricas ajustadas |
-| [`@limia/stylelint-config`](packages/stylelint-config) | Regras que obrigam os componentes a usar só tokens semânticos |
-| [`@limia/react`](packages/react) | Componentes P0 em React e uma paleta de comandos, com Storybook, testes no Chrome e axe em todos os temas |
-| [`@limia/ai`](packages/ai) | Permite que um modelo monte telas só com componentes da LIMIA: catálogo, schema de saída, validador com erros corrigíveis, renderizador e exportação para JSX |
-| [`@limia/mcp`](packages/mcp) | Servidor MCP: qualquer assistente de IA (Claude, Cursor) consulta o catálogo e os tokens e valida suas telas, sem chamar modelo |
+| [`@limia-ds/tokens`](packages/tokens) | Tokens em CSS, JS e JSON; `createTheme` para temas próprios; relatório de contraste |
+| [`@limia-ds/fonts`](packages/fonts) | Fraunces e Atkinson Hyperlegible hospedadas, com fallbacks de métricas ajustadas |
+| [`@limia-ds/stylelint-config`](packages/stylelint-config) | Regras que obrigam os componentes a usar só tokens semânticos |
+| [`@limia-ds/react`](packages/react) | Componentes P0 em React e uma paleta de comandos, com Storybook, testes no Chrome e axe em todos os temas |
+| [`@limia-ds/ai`](packages/ai) | Permite que um modelo monte telas só com componentes da LIMIA: catálogo, schema de saída, validador com erros corrigíveis, renderizador e exportação para JSX |
+| [`@limia-ds/mcp`](packages/mcp) | Servidor MCP: qualquer assistente de IA (Claude, Cursor) consulta o catálogo e os tokens e valida suas telas, sem chamar modelo |
 
 Aplicações:
 

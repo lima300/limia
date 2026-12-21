@@ -2,13 +2,13 @@ import { createRequire } from "node:module";
 import { McpServer } from "@modelcontextprotocol/server";
 import {
   componentNames, describeCatalog, describeComponent, LIMITS, manifest, SCREEN_RULES, toJsx, validate, wireJsonSchema,
-} from "@limia/ai";
+} from "@limia-ds/ai";
 import { z } from "zod";
 import { TOKEN_GROUPS, tokensOf } from "./tokens.ts";
 
 const { version } = createRequire(import.meta.url)("../package.json") as { version: string };
 
-export const INSTRUCTIONS = `LIMIA is an accessible React design system (@limia/react). This server lets you build screens with its components only, and checks them.
+export const INSTRUCTIONS = `LIMIA is an accessible React design system (@limia-ds/react). This server lets you build screens with its components only, and checks them.
 
 To build a screen: read get_screen_format once, look up the components you need with get_component, write the screen as a flat list of nodes, and call validate_screen. Fix every error it reports and call it again until the screen is valid; it then returns the screen as React code. For custom CSS around LIMIA, use the tokens from get_tokens, never raw colors or sizes.`;
 
@@ -120,7 +120,7 @@ export function createServer(): McpServer {
     "validate_screen",
     {
       title: "Validate a LIMIA screen",
-      description: "Checks a screen against the catalog and the design and accessibility rules. Returns every error with what to change; fix them all and call it again. When the screen is valid, returns it as React code that imports @limia/react.",
+      description: "Checks a screen against the catalog and the design and accessibility rules. Returns every error with what to change; fix them all and call it again. When the screen is valid, returns it as React code that imports @limia-ds/react.",
       inputSchema: z.object({ screen: ScreenInput }),
       outputSchema: z.object({
         valid: z.boolean(),

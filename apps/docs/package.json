@@ -1,5 +1,5 @@
 {
-  "name": "@limia/docs",
+  "name": "@limia-ds/docs",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,9 +11,9 @@
   },
   "dependencies": {
     "@astrojs/react": "7.1.10",
-    "@limia/fonts": "workspace:*",
-    "@limia/react": "workspace:*",
-    "@limia/tokens": "workspace:*",
+    "@limia-ds/fonts": "workspace:*",
+    "@limia-ds/react": "workspace:*",
+    "@limia-ds/tokens": "workspace:*",
     "astro": "7.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -1,5 +1,5 @@
 {
-  "name": "@limia/mcp",
+  "name": "@limia-ds/mcp",
   "version": "0.0.0",
   "description": "An MCP server that lets any AI assistant build screens with LIMIA: the component catalog, the tokens, and a validator with fixable errors.",
   "type": "module",
@@ -33,9 +33,9 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@limia/ai": "workspace:^",
-    "@limia/react": "workspace:^",
-    "@limia/tokens": "workspace:^",
+    "@limia-ds/ai": "workspace:^",
+    "@limia-ds/react": "workspace:^",
+    "@limia-ds/tokens": "workspace:^",
     "@modelcontextprotocol/server": "2.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

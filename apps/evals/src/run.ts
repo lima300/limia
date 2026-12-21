@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
-import { DEFAULT_MODEL, type GenerateOutcome, generateScreen, type Issue, validate } from "@limia/ai";
+import { DEFAULT_MODEL, type GenerateOutcome, generateScreen, type Issue, validate } from "@limia-ds/ai";
 import { chromium } from "playwright";
 import { type Category, cases, type EvalCase } from "./cases.ts";
 import { fakeAnswers } from "./fake.ts";

@@ -1,5 +1,5 @@
-import { Alert, Badge, Button, Heading, Radio, RadioGroup, Select, Stack, Switch, Text, TextField } from "@limia/react";
-import { type Mode, STEPS, type Theme } from "@limia/tokens";
+import { Alert, Badge, Button, Heading, Radio, RadioGroup, Select, Stack, Switch, Text, TextField } from "@limia-ds/react";
+import { type Mode, STEPS, type Theme } from "@limia-ds/tokens";
 import { useState } from "react";
 import { asHex, type Built, FONTS, type FontChoice, type SavedTheme, STARTERS, type ThemeDraft, themeJson } from "./theme.ts";
 
@@ -249,7 +249,7 @@ function Export({ draft, theme }: { draft: ThemeDraft; theme: Theme }) {
         Export
       </Heading>
       <Text size="sm" tone="secondary">
-        {`The CSS works after @limia/tokens/css. Put data-theme="${theme.name}" or "${theme.name}-dark" on any element. The JSON has the seeds for createTheme and every variable.`}
+        {`The CSS works after @limia-ds/tokens/css. Put data-theme="${theme.name}" or "${theme.name}-dark" on any element. The JSON has the seeds for createTheme and every variable.`}
       </Text>
       <div className="theme__starters">
         <Button variant="secondary" size="sm" onClick={() => void copy("css")}>

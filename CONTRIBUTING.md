@@ -57,7 +57,7 @@ Write them in the imperative, in plain English: "Add ButtonLink", "Fix focus rin
 
 ## Changesets
 
-A pull request that changes a published package (`@limia/tokens`, `@limia/fonts`, `@limia/react`, `@limia/stylelint-config`) needs a changeset. CI fails without one.
+A pull request that changes a published package (`@limia-ds/tokens`, `@limia-ds/fonts`, `@limia-ds/react`, `@limia-ds/stylelint-config`) needs a changeset. CI fails without one.
 
 ```bash
 pnpm changeset
@@ -77,7 +77,7 @@ Until 1.0, a breaking change is a `minor` bump. Changes only to the apps, the do
 
 Maintainers only. The [Release workflow](.github/workflows/release.yml) keeps a "Version Packages" pull request open with the pending version bumps and changelog entries. Merging it releases.
 
-- **Publishing** to npm is off until 1.0. To turn it on, set the repository variable `NPM_PUBLISH` to `true` and add an npm automation token as the secret `NPM_TOKEN`. Packages are published with provenance.
+- **Publishing** to npm needs the repository variable `NPM_PUBLISH` set to `true` and an npm token that can publish to the `@limia-ds` scope as the secret `NPM_TOKEN`. Without them, merging the pull request only versions the packages. Packages are published with provenance.
 - **Checks on the Version Packages PR:** pull requests opened with the default GitHub token don't start other workflows, so its required checks wouldn't run. Add a fine-grained token with read and write access to contents and pull requests as the secret `RELEASE_TOKEN`, or push an empty commit to that branch.
 
 ## Review and merge rules

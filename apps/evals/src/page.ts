@@ -3,13 +3,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
-import { renderScreen, type UiScreen } from "@limia/ai";
-import { LimiaProvider } from "@limia/react";
+import { renderScreen, type UiScreen } from "@limia-ds/ai";
+import { LimiaProvider } from "@limia-ds/react";
 import type { Browser } from "playwright";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-const css = ["@limia/fonts", "@limia/tokens/css", "@limia/react/styles.css"].map((specifier) => fileURLToPath(import.meta.resolve(specifier)));
+const css = ["@limia-ds/fonts", "@limia-ds/tokens/css", "@limia-ds/react/styles.css"].map((specifier) => fileURLToPath(import.meta.resolve(specifier)));
 const dir = mkdtempSync(join(tmpdir(), "limia-evals-"));
 /** What an app sets on its page: the background and text color of the theme. */
 const PAGE = "body { margin: 0; padding: var(--lm-space-6); background: var(--lm-color-bg-page); color: var(--lm-color-text-primary); }";

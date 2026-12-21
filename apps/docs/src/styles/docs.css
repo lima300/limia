@@ -1,5 +1,5 @@
 /* Docs site chrome: header, sidebar and the reading column. Components come
-   from @limia/react. Tokens only. */
+   from @limia-ds/react. Tokens only. */
 @layer site {
   body {
     min-block-size: 100vh;

@@ -1,5 +1,5 @@
 {
-  "name": "@limia/evals",
+  "name": "@limia-ds/evals",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,10 +11,10 @@
   "dependencies": {
     "@anthropic-ai/sdk": "1.20.0",
     "@axe-core/playwright": "4.14.1",
-    "@limia/ai": "workspace:*",
-    "@limia/fonts": "workspace:*",
-    "@limia/react": "workspace:*",
-    "@limia/tokens": "workspace:*",
+    "@limia-ds/ai": "workspace:*",
+    "@limia-ds/fonts": "workspace:*",
+    "@limia-ds/react": "workspace:*",
+    "@limia-ds/tokens": "workspace:*",
     "playwright": "1.65.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
