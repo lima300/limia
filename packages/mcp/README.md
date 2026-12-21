@@ -38,7 +38,7 @@ claude mcp add limia -- npx -y @limia/mcp
 }
 ```
 
-Until the package is on npm (Phase 6), build it from this repository and point the client at the file:
+To run a local build instead, for example while changing the server:
 
 ```sh
 pnpm install && pnpm turbo run build --filter=@limia/mcp...

@@ -132,7 +132,7 @@ export const landing = {
     metaDescription:
       "LIMIA is an open-source design system for React: design tokens, accessible components and themes made from a few colors, with contrast checked on every build. MIT licensed.",
     hero: {
-      eyebrow: "Open source · MIT · v0.1, pre-release",
+      eyebrow: "Open source · MIT · v1.0",
       titleLead: "LIMIA is a design system where the accessible path is",
       titleEmphasis: "the easy one.",
       intro:
@@ -216,7 +216,6 @@ export const landing = {
       lead: "No build plugin and no provider required. React 19.",
       install: "Install",
       use: "Use",
-      notOnNpm: "LIMIA isn't on npm yet: the packages are published with version 1.0. Until then, use them from the repository.",
       guide: "Read the guide",
     },
     learn: {
@@ -243,7 +242,7 @@ export const landing = {
     metaDescription:
       "LIMIA é um design system de código aberto para React: design tokens, componentes acessíveis e temas feitos a partir de poucas cores, com contraste verificado em todo build. Licença MIT.",
     hero: {
-      eyebrow: "Código aberto · MIT · v0.1, pré-lançamento",
+      eyebrow: "Código aberto · MIT · v1.0",
       titleLead: "LIMIA é um design system em que o caminho acessível é",
       titleEmphasis: "o mais fácil.",
       intro:
@@ -327,7 +326,6 @@ export const landing = {
       lead: "Sem plugin de build e sem provider obrigatório. React 19.",
       install: "Instalar",
       use: "Usar",
-      notOnNpm: "A LIMIA ainda não está no npm: os pacotes serão publicados na versão 1.0. Até lá, use-os a partir do repositório.",
       guide: "Ler o guia",
     },
     learn: {

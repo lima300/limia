@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "LIMIA fonts, self-hosted, with metric-adjusted fallbacks.",
   "type": "module",
-  "license": "MIT",
+  "license": "MIT AND OFL-1.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lima300/limia.git",
