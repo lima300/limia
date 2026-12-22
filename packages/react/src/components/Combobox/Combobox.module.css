@@ -1,0 +1,102 @@
+@layer limia.components {
+  .control {
+    padding-inline-end: var(--lm-space-1);
+  }
+
+  /* The chevron opens the whole list. It is out of the tab order: the field is the stop. */
+  .button {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--lm-size-control-sm);
+    block-size: var(--lm-size-control-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--lm-radius-sm);
+    background: transparent;
+    color: var(--lm-color-text-secondary);
+    cursor: pointer;
+  }
+
+  .button:hover { background: var(--lm-color-action-ghost-bg-hover); }
+
+  .button:disabled {
+    background: transparent;
+    color: inherit;
+    cursor: not-allowed;
+  }
+
+  .button > svg {
+    inline-size: var(--lm-size-icon-md);
+    block-size: var(--lm-size-icon-md);
+  }
+
+  .list {
+    max-block-size: 18rem;
+    padding: var(--lm-space-1);
+    overflow-y: auto;
+    outline: none;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: var(--lm-space-3);
+    min-block-size: var(--lm-size-control-md);
+    padding: var(--lm-space-2) var(--lm-space-3);
+    border-radius: var(--lm-radius-md);
+    font-size: var(--lm-typography-body-md-font-size);
+    line-height: var(--lm-typography-body-md-line-height);
+    cursor: pointer;
+  }
+
+  .option[data-focused] {
+    background: var(--lm-color-action-ghost-bg-hover);
+    box-shadow: inset var(--lm-focus-width) 0 0 var(--lm-color-brand-polpa);
+  }
+
+  .option[data-selected] { font-weight: var(--lm-font-weight-semibold); }
+
+  .option[data-disabled] {
+    color: var(--lm-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .description {
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-body-sm-font-size);
+    font-weight: var(--lm-font-weight-regular);
+    line-height: var(--lm-typography-body-sm-line-height);
+  }
+
+  .check {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--lm-size-icon-md);
+  }
+
+  .check > svg {
+    inline-size: var(--lm-size-icon-md);
+    block-size: var(--lm-size-icon-md);
+  }
+
+  .empty {
+    padding: var(--lm-space-4) var(--lm-space-3);
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-body-sm-font-size);
+    line-height: var(--lm-typography-body-sm-line-height);
+  }
+
+  @media (forced-colors: active) {
+    .option[data-focused] { outline: var(--lm-focus-width) solid Highlight; }
+    .option[data-disabled] { color: GrayText; }
+  }
+}

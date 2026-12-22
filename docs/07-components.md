@@ -99,12 +99,28 @@
 
 - Styled native `<select>` in P0 (better experience on mobile and with screen readers). Long options or options with search use Combobox (P1).
 
+### Combobox
+
+- **Base:** React Aria's combobox (`useComboBox`) with its list in a non-modal popover, so focus stays in the field. `useFilter` matches, so accents and case don't matter ("sao" finds "São Paulo").
+- **When:** one of many known options (more than about 15), where typing is faster than scrolling. For fewer options, Select; for free text with suggestions, `allowsCustomValue`.
+- **Anatomy:** the field's label, help and error, like TextField · field · chevron that opens the whole list · list of options (optional second line, check on the selected one). Nothing matches: a line that repeats the search.
+- **Behavior:** the list opens as you type or with the arrows; arrows move, Enter picks, Esc closes and then clears. Leaving the field with an unknown value restores the selected option's text.
+- **Visual:** the list is at least as wide as the field; the active option has the polpa edge, like the command palette.
+
 ### Tabs
 
 - **Anatomy:** tab list · tab (label, optional icon, optional counter) · indicator · panel.
 - **Visual:** 2px indicator below the active tab, sliding over 220ms; casca-800 in light, polpa in dark.
 - **Accessibility:** ARIA tabs pattern (React Aria): arrows move between tabs, Home and End go to the ends, automatic activation when content loads fast; `aria-controls` and `aria-labelledby` linking tab and panel.
 - **Responsive:** tabs that do not fit scroll horizontally with a visual cue that there are more; they do not wrap onto two lines.
+
+### Menu
+
+- **Base:** React Aria's menu (`useMenuTrigger`, `useMenu`) in a popover.
+- **When:** a short list of actions on what is in front of the person ("Edit", "Duplicate", "Delete"). To go somewhere, links; to find any action in the app, the command palette.
+- **Anatomy:** trigger (a Button or IconButton) · items (optional icon, second line and shortcut) · sections with an optional title and a line between them.
+- **Behavior:** Enter, Space or the arrows open it on the first (or, with ↑, the last) item; arrows move and skip disabled items; typing jumps to an item; Enter runs it, the menu closes and focus returns to the trigger. With `selectionMode` the items stay checked, for choices that apply at once, such as sorting.
+- **Content:** labels start with a verb; destructive items take the `danger` tone, go in their own section at the end, and open a confirmation Dialog.
 
 ### Card
 
@@ -117,6 +133,17 @@
 
 - **Alert (inline):** icon + title + text + optional action. Variants `info`, `success`, `warning`, `danger` with a `*-50` background and `*-700` or `*-800` text. `role="status"` for information, `role="alert"` only for errors that need immediate attention.
 - **Toast:** confirmation of actions ("Salvo" / "Saved"). Stays at least 6 seconds and pauses on hover and focus; never carries the only path to an important action; `aria-live="polite"` region; stacks at most 3.
+  - **Base:** React Aria's toast region (`useToastRegion`, `useToast`) and one queue for the app: `<Toaster />` once near the root, `toast("Lesson saved")` from anywhere. More than three wait their turn.
+  - **Anatomy:** tone icon · title · description (optional) · one action (optional, such as "Undo") · close button.
+  - **Visual:** an inverse band, like the tooltip, in the bottom corner (full width on phones), newest nearest the corner; it rises in on the landing curve.
+
+### Popover
+
+- **Base:** React Aria's popover with a dialog inside (`useOverlayTrigger`, `usePopover`, `useDialog`).
+- **When:** extra content next to the button that opens it, which may be interactive: details, a short form, a filter. A plain hint is a Tooltip; a list of actions is a Menu; anything that needs full attention is a Dialog.
+- **Anatomy:** trigger · box with an optional title (its accessible name) · content.
+- **Behavior:** opens on press; focus moves in; Esc, a click outside or Tab past the end closes it, and focus returns to the trigger. It flips to the other side when there's no room.
+- **Visual:** `radius-lg`, `elevation-2`, a subtle border, 8px from the trigger; it settles in from the trigger's side on the landing curve.
 
 ### Dialog and Drawer
 

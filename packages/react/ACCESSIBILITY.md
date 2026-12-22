@@ -71,6 +71,33 @@ Automated checks find about a third of accessibility problems. They don't replac
 - **Keyboard:** Tab enters at the selected tab; arrow keys move and select; Home and End go to the first and last; Tab again moves into the panel.
 - The selected tab is marked by weight and by a bar, not by color alone.
 
+### Combobox (React Aria)
+
+- The field is a `combobox` named by its label, with `aria-expanded`, `aria-controls` on the `listbox` and `aria-activedescendant` on the active option, so focus stays in the field. Help and error are linked with `aria-describedby`; an error sets `aria-invalid`.
+- **Keyboard:** typing filters and opens the list; ↓ and ↑ open it and move; Enter picks; Esc closes, and a second Esc clears the field. The chevron button is out of the tab order, since the field already opens the list.
+- An option's second line is read as its description, not as part of its name. React Aria announces the number of options as the list changes.
+- When nothing matches, the list stays open and says so.
+
+### Menu (React Aria)
+
+- The trigger has `aria-haspopup` and `aria-expanded`. The menu is named by the trigger.
+- **Keyboard:** Enter, Space or ↓ open it on the first item, ↑ on the last; the arrows move and skip disabled items; typing jumps to the item that starts with those letters; Enter or Space runs the item; Esc closes. Focus returns to the trigger.
+- Sections are `group`s named by their title. Selection menus use `menuitemradio` or `menuitemcheckbox` with `aria-checked`, and show a check mark.
+- An item's second line and shortcut are read as its description, not as part of its name.
+
+### Popover (React Aria)
+
+- The trigger has `aria-expanded` and `aria-controls`. The popover is a `dialog` named by its title (or `aria-label`).
+- Focus moves into it on open and returns to the trigger on close. Esc, a click outside or Tab past the end closes it; hidden dismiss buttons at both ends let screen reader users close it too.
+- While it is open, the rest of the page is hidden from screen readers.
+
+### Toast (React Aria)
+
+- `<Toaster />` is a landmark `region` named "Notifications"; F6 moves focus to the toasts and back.
+- Each toast is announced politely (`role="status"`), title first. It stays at least 6 seconds, and the timer pauses while the pointer or focus is on the toasts (WCAG 2.2.1).
+- The tone has an icon, so it never depends on color. The close button is named "Close"; the action is a real button.
+- A toast never holds the only way to do something: an action in it, such as Undo, also exists elsewhere.
+
 ### Tooltip (React Aria)
 
 - Opens on hover after 500ms and at once on keyboard focus; Esc closes it.

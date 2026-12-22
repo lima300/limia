@@ -27,17 +27,18 @@ export function SignUp() {
 - **Overrides:** component styles live in the `limia.components` CSS layer. Your own CSS, outside layers, wins without `!important`. Class names are stable (`lm-button-root`, `lm-card-title`).
 - **Language:** `LimiaProvider` sets the language of the components' own text and of React Aria's behavior. English and Brazilian Portuguese are included.
 
-## Components (P0)
+## Components
 
 | Group | Components |
 |---|---|
 | Layout | `Box`, `Stack`, `Grid`, `Container` |
 | Actions | `Button`, `ButtonLink`, `IconButton`, `Link` |
-| Forms | `TextField`, `Textarea`, `Select`, `Checkbox`, `RadioGroup` + `Radio`, `Switch`, `Fieldset` |
-| Navigation | `Tabs` + `TabItem` |
+| Typography | `Heading`, `Text` |
+| Forms | `TextField`, `Textarea`, `Select`, `Combobox` + `ComboboxItem`, `Checkbox`, `RadioGroup` + `Radio`, `Switch`, `Fieldset` |
+| Navigation | `Tabs` + `TabItem`, `Menu` + `MenuItem` + `MenuSection` |
 | Content | `Card`, `Badge` |
-| Overlays | `Tooltip`, `Dialog` |
-| Feedback and states | `Alert`, `EmptyState`, `Skeleton`, `Spinner` |
+| Overlays | `Tooltip`, `Popover`, `Dialog`, `CommandPalette` |
+| Feedback and states | `Alert`, `Toaster` + `toast()`, `EmptyState`, `Skeleton`, `Spinner` |
 | Utilities | `LimiaProvider`, `VisuallyHidden` |
 
 Keyboard and screen reader behavior for each one: [ACCESSIBILITY.md](ACCESSIBILITY.md). Story format (description, centered cards, one card per variant): [docs/13](../../docs/13-storybook-stories.md).
@@ -56,4 +57,4 @@ Tests run in Google Chrome (`channel: "chrome"`), so no Playwright browser downl
 
 Visual baselines are per platform. The committed ones are from macOS; update them with `pnpm e2e --update-snapshots` after an intended visual change.
 
-Sizes, minified and brotli without React: Button 1.5 KB, Dialog 2.8 KB, TextField 3.5 KB, Tooltip 11 KB, Tabs 22 KB, everything 33 KB. CSS: 33 KB, 5.7 KB gzipped.
+Sizes, minified and brotli without React: Button 1.7 KB, Dialog 3 KB, TextField 3.7 KB, Tooltip 11 KB, Toast 17 KB, Popover 22 KB, Tabs 22 KB, Menu 36 KB, Combobox 44 KB, everything 60 KB. The React Aria ones share most of that code, and an app only loads what it imports. CSS: 33 KB, 5.7 KB gzipped.

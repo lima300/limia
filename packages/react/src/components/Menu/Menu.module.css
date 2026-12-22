@@ -1,0 +1,93 @@
+@layer limia.components {
+  .list {
+    min-inline-size: 12rem;
+    padding: var(--lm-space-1);
+    outline: none;
+  }
+
+  .heading {
+    padding: var(--lm-space-2) var(--lm-space-3) var(--lm-space-1);
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-caption-font-size);
+    font-weight: var(--lm-font-weight-semibold);
+    line-height: var(--lm-typography-caption-line-height);
+  }
+
+  .separator {
+    margin-block: var(--lm-space-1);
+    border-block-start: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: var(--lm-space-3);
+    min-block-size: var(--lm-size-control-md);
+    padding: var(--lm-space-2) var(--lm-space-3);
+    border-radius: var(--lm-radius-md);
+    font-size: var(--lm-typography-body-md-font-size);
+    line-height: var(--lm-typography-body-md-line-height);
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* Focus moves with the arrows and the pointer: the polpa edge, like the command palette. */
+  .item[data-focused] {
+    background: var(--lm-color-action-ghost-bg-hover);
+    box-shadow: inset var(--lm-focus-width) 0 0 var(--lm-color-brand-polpa);
+  }
+
+  .item[data-tone="danger"] {
+    color: var(--lm-color-feedback-danger-text);
+  }
+
+  .item[data-disabled] {
+    color: var(--lm-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  .check,
+  .icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--lm-size-icon-md);
+    color: var(--lm-color-text-secondary);
+  }
+
+  .item[data-tone="danger"] .icon { color: inherit; }
+
+  .check > svg,
+  .icon > svg {
+    inline-size: var(--lm-size-icon-md);
+    block-size: var(--lm-size-icon-md);
+  }
+
+  .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .description {
+    color: var(--lm-color-text-secondary);
+    font-size: var(--lm-typography-body-sm-font-size);
+    line-height: var(--lm-typography-body-sm-line-height);
+  }
+
+  .shortcut {
+    padding: 0 var(--lm-space-1);
+    border: var(--lm-border-width-1) solid var(--lm-color-border-strong);
+    border-radius: var(--lm-radius-sm);
+    color: var(--lm-color-text-secondary);
+    font-family: var(--lm-font-family-mono);
+    font-size: var(--lm-typography-caption-font-size);
+    line-height: var(--lm-typography-caption-line-height);
+  }
+
+  @media (forced-colors: active) {
+    .item[data-focused] { outline: var(--lm-focus-width) solid Highlight; }
+    .item[data-disabled] { color: GrayText; }
+  }
+}
