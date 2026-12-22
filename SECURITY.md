@@ -2,7 +2,12 @@
 
 ## Supported versions
 
-LIMIA is in pre-release (0.x) and not yet on npm. Fixes go to `main` and to the latest published version once there is one.
+| Version | Supported |
+| --- | --- |
+| 1.x | Yes |
+| Below 1.0 | No (never published) |
+
+Security fixes go to `main` and ship in a new 1.x release of every `@limia-ds` package they affect.
 
 ## Reporting a vulnerability
 

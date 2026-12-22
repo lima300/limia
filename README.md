@@ -4,7 +4,7 @@
 
 Identidade visual e design system da **LIMIA**, a marca autoral de Otávio Lima, desenvolvedor frontend brasileiro.
 
-> **Status:** Fases 2 (tokens), 3 (componentes P0) e 4 (site de documentação, site do produto e primeira aula) implementadas; faltam o teste manual com leitores de tela e a publicação. Identidade ainda **proposta a validar**. Nada aqui foi testado com pessoas ainda. Contrastes de cor foram calculados por script, o que não é uma declaração de conformidade.
+> **Status:** versão 1.0, publicada no npm como `@limia-ds` (`npm install @limia-ds/react @limia-ds/tokens @limia-ds/fonts`). Alvo de acessibilidade: WCAG 2.2 AA; falta registrar o teste manual com leitores de tela (VoiceOver e NVDA). Identidade ainda **proposta a validar**: nada aqui foi testado com pessoas ainda. Contrastes de cor foram calculados por script, o que não é uma declaração de conformidade. O que falta está na [revisão da versão](docs/14-release-review.md).
 
 **Essência:** cuidar bem, crescer junto. **Promessa:** bem-feito, para todo mundo.
 

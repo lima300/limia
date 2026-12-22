@@ -4,7 +4,7 @@
 
 Visual identity and design system of **LIMIA**, the personal brand of Otávio Lima, a Brazilian frontend developer.
 
-> **Status:** Phases 2 (tokens), 3 (P0 components) and 4 (docs site, product site and first lesson) are implemented; still to do: manual screen reader testing and deployment. The identity is still a **proposal to validate**. Nothing here has been tested with people yet. Color contrast was calculated by script, which is not a conformance claim.
+> **Status:** version 1.0, published on npm as `@limia-ds` (`npm install @limia-ds/react @limia-ds/tokens @limia-ds/fonts`). Accessibility target: WCAG 2.2 AA; the manual screen reader test (VoiceOver and NVDA) is still to be recorded. The identity is still a **proposal to validate**: nothing here has been tested with people yet. Color contrast was calculated by script, which is not a conformance claim. What's left is in the [release review](docs/14-release-review.md).
 
 **Essence:** "Cuidar bem, crescer junto" (take good care, grow together). **Promise:** "Bem-feito, para todo mundo" (well made, for everyone).
 
