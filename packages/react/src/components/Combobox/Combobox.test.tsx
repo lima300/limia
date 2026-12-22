@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -26,14 +26,17 @@ describe("Combobox", () => {
     );
     const input = screen.getByRole("combobox", { name: "City" });
     expect(input.getAttribute("aria-describedby")).toBeTruthy();
-    await userEvent.click(input);
-    await userEvent.keyboard("SAO");
+    await act(() => userEvent.click(input));
+    await act(() => userEvent.keyboard("SAO"));
     const listbox = await screen.findByRole("listbox");
+    const popup = listbox.parentElement!.getBoundingClientRect();
+    expect(popup.left).toBeGreaterThanOrEqual(0);
+    expect(popup.right).toBeLessThanOrEqual(window.innerWidth);
     expect([...listbox.querySelectorAll('[role="option"]')].map((o) => o.textContent)).toEqual(["São Paulo", "São Luís"]);
-    await userEvent.keyboard("{ArrowDown}");
+    await act(() => userEvent.keyboard("{ArrowDown}"));
     // The active option is set after the list renders; wait for it before Enter.
     await expect.poll(() => document.getElementById(input.getAttribute("aria-activedescendant") ?? "")?.textContent).toBe("São Paulo");
-    await userEvent.keyboard("{Enter}");
+    await act(() => userEvent.keyboard("{Enter}"));
     expect(onSelectionChange).toHaveBeenCalledWith("São Paulo");
     expect((input as HTMLInputElement).value).toBe("São Paulo");
     expect(screen.queryByRole("listbox")).toBeNull();

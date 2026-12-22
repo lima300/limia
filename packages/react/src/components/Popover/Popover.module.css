@@ -8,7 +8,7 @@
   .root {
     z-index: var(--lm-layer-dropdown);
     box-sizing: border-box;
-    min-inline-size: var(--_trigger-width, auto);
+    min-inline-size: min(var(--_trigger-width, 0px), calc(100vw - var(--lm-space-8)));
     max-inline-size: min(24rem, calc(100vw - var(--lm-space-8)));
     overflow: auto;
     border: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
