@@ -26,7 +26,9 @@ describe("Combobox", () => {
     );
     const input = screen.getByRole("combobox", { name: "City" });
     expect(input.getAttribute("aria-describedby")).toBeTruthy();
-    await userEvent.click(input);
+    // Click the label, not the field: a pointer resting where the list opens would move the active option.
+    await userEvent.click(screen.getByText("City"));
+    expect(document.activeElement).toBe(input);
     await userEvent.keyboard("SAO");
     const listbox = await screen.findByRole("listbox");
     expect([...listbox.querySelectorAll('[role="option"]')].map((o) => o.textContent)).toEqual(["São Paulo", "São Luís"]);
@@ -34,9 +36,10 @@ describe("Combobox", () => {
     // The active option is set after the list renders; wait for it before Enter.
     await expect.poll(() => document.getElementById(input.getAttribute("aria-activedescendant") ?? "")?.textContent).toBe("São Paulo");
     await userEvent.keyboard("{Enter}");
-    expect(onSelectionChange).toHaveBeenCalledWith("São Paulo");
-    expect((input as HTMLInputElement).value).toBe("São Paulo");
-    expect(screen.queryByRole("listbox")).toBeNull();
+    // The selection is reported after React commits, which can take a frame on a slow machine.
+    await expect.poll(() => onSelectionChange.mock.calls.at(-1)?.[0]).toBe("São Paulo");
+    await expect.poll(() => (input as HTMLInputElement).value).toBe("São Paulo");
+    await expect.poll(() => screen.queryByRole("listbox")).toBeNull();
   });
 
   it("says when nothing matches", async () => {
