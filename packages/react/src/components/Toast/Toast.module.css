@@ -1,0 +1,130 @@
+@layer limia.components {
+  .region {
+    position: fixed;
+    inset-block-end: var(--lm-space-6);
+    inset-inline-end: var(--lm-space-6);
+    z-index: var(--lm-layer-toast);
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--lm-space-3);
+    inline-size: min(24rem, calc(100vw - var(--lm-space-8)));
+    outline: none;
+  }
+
+  .region:focus-visible {
+    outline: var(--lm-focus-width) solid var(--lm-color-focus-ring);
+    outline-offset: var(--lm-focus-offset);
+  }
+
+  /* A dark band, like the tooltip: it reads as separate from the page in both themes. */
+  .toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--lm-space-3);
+    padding: var(--lm-space-3) var(--lm-space-2) var(--lm-space-3) var(--lm-space-4);
+    border-radius: var(--lm-radius-lg);
+    background: var(--lm-color-surface-inverse);
+    color: var(--lm-color-text-inverse);
+    box-shadow: var(--lm-elevation-3);
+    outline: none;
+
+    /* The landing curve: a toast settles in from below. */
+    transition:
+      opacity var(--lm-duration-base) var(--lm-ease-enter),
+      translate var(--lm-duration-base) var(--lm-ease-enter);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 var(--lm-motion-distance);
+    }
+  }
+
+  .toast:focus-visible {
+    outline: var(--lm-focus-width) solid var(--lm-color-focus-ring);
+    outline-offset: var(--lm-focus-offset);
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+    --_nudge: 0.15em;
+
+    padding-block-start: var(--_nudge);
+  }
+
+  .icon > svg {
+    inline-size: var(--lm-size-icon-md);
+    block-size: var(--lm-size-icon-md);
+  }
+
+  .content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--lm-space-1);
+    min-inline-size: 0;
+    padding-block: var(--lm-space-1);
+  }
+
+  .title {
+    font-size: var(--lm-typography-label-md-font-size);
+    font-weight: var(--lm-typography-label-md-font-weight);
+    line-height: var(--lm-typography-label-md-line-height);
+  }
+
+  .description {
+    font-size: var(--lm-typography-body-sm-font-size);
+    line-height: var(--lm-typography-body-sm-line-height);
+  }
+
+  .action,
+  .close {
+    flex: none;
+    min-block-size: var(--lm-size-control-sm);
+    border: 0;
+    border-radius: var(--lm-radius-md);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .action {
+    padding-inline: var(--lm-space-3);
+    font-size: var(--lm-typography-label-md-font-size);
+    font-weight: var(--lm-typography-label-md-font-weight);
+    text-decoration: underline;
+    text-decoration-color: var(--lm-color-brand-polpa);
+    text-underline-offset: 3px;
+  }
+
+  .close {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--lm-size-control-sm);
+    padding: 0;
+  }
+
+  .close > svg {
+    inline-size: var(--lm-size-icon-md);
+    block-size: var(--lm-size-icon-md);
+  }
+
+  .action:focus-visible,
+  .close:focus-visible {
+    outline: var(--lm-focus-width) solid var(--lm-color-focus-ring);
+    outline-offset: calc(var(--lm-focus-width) * -1);
+  }
+
+  @media (width < 40rem) {
+    .region {
+      inset-inline: var(--lm-space-4);
+      inset-block-end: var(--lm-space-4);
+      inline-size: auto;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .toast { border: var(--lm-border-width-1) solid CanvasText; }
+  }
+}

@@ -31,6 +31,9 @@ export default defineConfig({
     include: ["src/**/*.test.tsx"],
     globals: true,
     setupFiles: ["src/test/setup.ts"],
+    // One file at a time: files that run together share the browser's focus,
+    // and a combobox that loses focus reverts its text. Just as fast here.
+    fileParallelism: false,
     browser: {
       enabled: true,
       headless: true,

@@ -70,6 +70,46 @@
     "limit": "14 kB"
   },
   {
+    "name": "Popover (React Aria)",
+    "path": "dist/index.js",
+    "import": "{ Popover }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "24 kB"
+  },
+  {
+    "name": "Menu (React Aria)",
+    "path": "dist/index.js",
+    "import": "{ Menu, MenuItem, MenuSection }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "40 kB"
+  },
+  {
+    "name": "Combobox (React Aria)",
+    "path": "dist/index.js",
+    "import": "{ Combobox, ComboboxItem }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "49 kB"
+  },
+  {
+    "name": "Toast (React Aria)",
+    "path": "dist/index.js",
+    "import": "{ Toaster, toast }",
+    "ignore": [
+      "react",
+      "react-dom"
+    ],
+    "limit": "19 kB"
+  },
+  {
     "name": "All components",
     "path": "dist/index.js",
     "import": "*",
@@ -77,6 +117,6 @@
       "react",
       "react-dom"
     ],
-    "limit": "40 kB"
+    "limit": "66 kB"
   }
 ]

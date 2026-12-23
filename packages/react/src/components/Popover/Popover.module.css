@@ -1,0 +1,62 @@
+@layer limia.components {
+  /* Catches the click outside a modal popover, so it closes without acting on the page. */
+  .underlay {
+    position: fixed;
+    inset: 0;
+  }
+
+  .root {
+    z-index: var(--lm-layer-dropdown);
+    box-sizing: border-box;
+    min-inline-size: min(var(--_trigger-width, 0px), calc(100vw - var(--lm-space-8)));
+    max-inline-size: min(24rem, calc(100vw - var(--lm-space-8)));
+    overflow: auto;
+    border: var(--lm-border-width-1) solid var(--lm-color-border-subtle);
+    border-radius: var(--lm-radius-lg);
+    background: var(--lm-color-surface-raised);
+    color: var(--lm-color-text-primary);
+    box-shadow: var(--lm-elevation-2);
+    overscroll-behavior: contain;
+
+    /* The landing curve: menus and popovers settle in from the trigger's side. */
+    transition:
+      opacity var(--lm-duration-fast) var(--lm-ease-enter),
+      translate var(--lm-duration-fast) var(--lm-ease-enter);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 calc(var(--lm-motion-distance) / -2);
+    }
+  }
+
+  .root[data-placement="top"] {
+    @starting-style { translate: 0 calc(var(--lm-motion-distance) / 2); }
+  }
+
+  .root[data-placement="left"],
+  .root[data-placement="right"] {
+    @starting-style { translate: 0 0; }
+  }
+
+  .dialog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-2);
+    padding: var(--lm-space-4);
+    font-size: var(--lm-typography-body-sm-font-size);
+    line-height: var(--lm-typography-body-sm-line-height);
+    outline: none;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--lm-typography-heading-sm-font-size);
+    font-weight: var(--lm-typography-heading-sm-font-weight);
+    line-height: var(--lm-typography-heading-sm-line-height);
+    letter-spacing: var(--lm-typography-heading-sm-letter-spacing);
+  }
+
+  @media (forced-colors: active) {
+    .root { border-color: CanvasText; }
+  }
+}

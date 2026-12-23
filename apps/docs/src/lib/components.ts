@@ -45,7 +45,11 @@ const SPEC: Record<string, string> = {
   RadioGroup: "Checkbox, Radio and Switch",
   Switch: "Checkbox, Radio and Switch",
   Select: "Select",
+  Combobox: "Combobox",
   Tabs: "Tabs",
+  Menu: "Menu",
+  Popover: "Popover",
+  Toast: "Alert and Toast",
   Card: "Card",
   Alert: "Alert and Toast",
   Dialog: "Dialog and Drawer",
@@ -71,6 +75,10 @@ const A11Y: Record<string, string> = {
   Switch: "Checkbox, RadioGroup, Switch and Fieldset",
   Tabs: "Tabs (React Aria)",
   Tooltip: "Tooltip (React Aria)",
+  Combobox: "Combobox (React Aria)",
+  Menu: "Menu (React Aria)",
+  Popover: "Popover (React Aria)",
+  Toast: "Toast (React Aria)",
   Dialog: "Dialog",
   CommandPalette: "CommandPalette",
   Alert: "Alert",
@@ -82,10 +90,17 @@ const A11Y: Record<string, string> = {
 };
 
 /** Components whose examples need JavaScript (state, overlays, counters). The rest ship as HTML only. */
-const INTERACTIVE = new Set(["Dialog", "Tabs", "Tooltip", "IconButton", "TextField", "Textarea", "Checkbox"]);
+const INTERACTIVE = new Set(["Dialog", "Tabs", "Tooltip", "IconButton", "TextField", "Textarea", "Checkbox", "Combobox", "Menu", "Popover", "Toast"]);
 
 /** Stories left out of the site: they open a modal on load, which would cover the page. */
-const SKIP: Record<string, string[]> = { Dialog: ["Default", "Destructive"], CommandPalette: ["Default", "NoResults"] };
+const SKIP: Record<string, string[]> = {
+  Dialog: ["Default", "Destructive"],
+  CommandPalette: ["Default", "NoResults"],
+  // Open on load: a modal popover would cover the page, and the toasts would stay in its corner.
+  Menu: ["Open", "Selection"],
+  Popover: ["Open", "Top"],
+  Toast: ["Open"],
+};
 
 const GROUP_ORDER = ["Layout", "Typography", "Actions", "Forms", "Navigation", "Content", "Indicators", "Overlays", "Feedback", "States"];
 
