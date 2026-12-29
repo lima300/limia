@@ -7,6 +7,8 @@ The public site of LIMIA: the landing page that explains the design system, and 
 | Landing | `/` | `/pt/` |
 | Lessons | `/learn/` | `/pt/learn/` |
 | Lesson 1, "Visible focus" | `/learn/visible-focus/` | `/pt/learn/visible-focus/` |
+| Lesson 2, "Semantics before ARIA" | `/learn/semantics-before-aria/` | `/pt/learn/semantics-before-aria/` |
+| Lesson 3, "Contrast and color" | `/learn/contrast-and-color/` | `/pt/learn/contrast-and-color/` |
 
 ```bash
 pnpm dev:site            # from the repository root: builds the packages, then astro dev
@@ -25,7 +27,7 @@ Everything the site says outside the lessons is in [`src/content/site.ts`](src/c
 
 ## Lessons
 
-A lesson is a folder in `src/lessons/` with its text in each language (`Body.en.astro`, `Body.pt.astro`), the page strings and the quiz (`strings.ts`), and a page per language in `src/pages/`. The layout gives it the header with the language switch, breadcrumbs, the track progress and the previous and next links. The track, in both languages, is listed in [`src/content/lessons.ts`](src/content/lessons.ts).
+A lesson is a folder in `src/lessons/` with its text in each language (`Body.en.astro`, `Body.pt.astro`), its illustration, the page strings and the quiz (`strings.ts`), and a page per language in `src/pages/`. The layout gives it the header with the language switch, breadcrumbs, the track progress and the previous and next links, worked out from the track. The quiz (`src/lessons/Quiz.tsx`) and the strings every lesson shares (`src/lessons/strings.ts`) are one level up. The track and the planned tracks, in both languages, are listed in [`src/content/lessons.ts`](src/content/lessons.ts); the full plan, and what a lesson needs to ship, is in [docs 15](../../docs/15-learning-plan.md).
 
 ## Search engines
 

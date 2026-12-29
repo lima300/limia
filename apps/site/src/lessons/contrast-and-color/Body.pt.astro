@@ -1,0 +1,90 @@
+---
+import { Alert } from "@limia-ds/react";
+import { Quiz } from "../Quiz";
+import ContrastScale from "./ContrastScale.astro";
+import { quiz } from "./strings";
+
+interface Props {
+  completeEvent: string;
+}
+const { completeEvent } = Astro.props;
+---
+<p>
+  Texto cinza-claro no branco parece elegante num mockup num monitor bem iluminado. Num celular no sol, numa tela barata, ou
+  para alguém cuja visão está mudando com a idade, ele não está lá. Texto com pouco contraste é a falha de
+  acessibilidade mais comum que as ferramentas automáticas encontram na web: a análise anual da WebAIM com um milhão de páginas
+  iniciais detecta o problema na maioria delas, ano após ano.
+</p>
+
+<ContrastScale
+  thresholds={["3:1 texto grande, controles", "4,5:1 texto comum (AA)", "7:1 AAA"]}
+  pairs={["Lima no branco, 1,48:1", "Texto discreto, 4,65:1", "Texto principal, 17,57:1"]}
+  ends={["1:1", "21:1"]}
+  caption="Uma escala de contraste de 1:1 a 21:1, em espaçamento logarítmico. Marcas em 3:1 para texto grande e controles, 4,5:1 para texto comum no nível AA e 7:1 para o nível AAA. Três pares da LIMIA estão nela: lima no branco em 1,48:1, abaixo de todos os mínimos; texto discreto em 4,65:1, logo acima de 4,5:1; texto principal em 17,57:1."
+/>
+
+<h2>Como ler a razão</h2>
+<p>
+  A razão de contraste compara quanta luz duas cores emitem, de 1:1 (a mesma cor) a 21:1 (preto no branco). Ela ignora o
+  matiz: um vermelho e um verde de claridade parecida ficam perto de 1:1, por mais diferentes que pareçam para a maioria das
+  pessoas. A WCAG 2.2 define os mínimos do nível AA:
+</p>
+<ul>
+  <li><strong>4,5:1</strong> para texto (1.4.3, Contraste Mínimo).</li>
+  <li><strong>3:1</strong> para texto grande: 24px ou mais, ou 18,66px em negrito.</li>
+  <li><strong>3:1</strong> para o que você precisa ver para usar um controle ou ler um gráfico: a borda de um campo, um checkbox, um ícone sem texto, uma linha num gráfico (1.4.11, Contraste Não Textual).</li>
+</ul>
+<p>
+  O nível AAA pede 7:1 para texto (1.4.6), uma boa meta para leituras longas. Controles desabilitados, logotipos e decoração
+  pura estão isentos. Placeholder não está: se ele diz alguma coisa, precisa de 4,5:1 como qualquer outro texto.
+</p>
+
+<h2>A mesma cor, outro trabalho</h2>
+<p>
+  A razão pertence a um par, não a uma cor. O lima da LIMIA, <code>#BDE33A</code>, tem 1,48:1 no branco: ilegível como texto.
+  Atrás de texto verde-escuro, o mesmo lima chega a 12,40:1. Por isso, no tema claro da LIMIA, o lima é fundo, destaque ou
+  sublinhado, e nunca texto.
+</p>
+<p>
+  Então confira cada par que você realmente usa, em cada tema. Um cinza que passa no branco pode falhar no painel cinza ao lado,
+  e um tema escuro é um conjunto inteiro de pares novos. E trate o mínimo como piso, não como meta: uma fonte fina em 14px pode
+  passar de 4,5:1 e ainda assim ser difícil de ler.
+</p>
+
+<h2>A cor nunca é o único sinal</h2>
+<p>
+  Cerca de 1 em cada 12 homens e 1 em cada 200 mulheres têm alguma deficiência na visão de cores, quase sempre com vermelhos e
+  verdes que parecem iguais. Uma borda vermelha no campo errado, verde para "pago" e vermelho para "atrasado", um link que só se
+  distingue do texto pela cor: cada um esconde informação dessas pessoas, e de quem lê em escala de cinza ou sob sol forte. O
+  critério 1.4.1 da WCAG, Uso de Cor, pede um segundo sinal:
+</p>
+<ul>
+  <li>Erros: um ícone e uma mensagem, não só uma borda vermelha.</li>
+  <li>Status: uma palavra ou uma forma junto da cor, como "Pago" e "Atrasado".</li>
+  <li>Links num parágrafo: sublinhado.</li>
+  <li>Gráficos: rótulos ou padrões por cima das cores.</li>
+</ul>
+<p>
+  Um teste rápido: ligue um filtro de escala de cinza (a maioria dos sistemas tem um nas configurações de acessibilidade). O que
+  deixar de fazer sentido dependia só da cor. O Chrome DevTools também simula deficiências na visão de cores, no painel
+  Rendering.
+</p>
+
+<Alert tone="info" title="Na prática">
+  A LIMIA calcula cada par de cores de texto e de controle no claro e no escuro, em todos os temas, e o build falha se algum
+  ficar abaixo do mínimo. O texto discreto, o mais claro que a LIMIA permite, fica em 4,65:1 na página. Um campo com erro ganha
+  um ícone, uma mensagem ligada por <code>aria-describedby</code> e <code>aria-invalid</code>, então o erro nunca depende do
+  vermelho.
+</Alert>
+
+<pre class="code"><code>{`<label for="email">E-mail</label>
+<input id="email" type="email"
+       aria-invalid="true" aria-describedby="email-erro">
+
+<!-- O segundo sinal: um ícone e palavras, não só uma borda vermelha. -->
+<p id="email-erro" class="erro-campo">
+  <svg aria-hidden="true">…</svg>
+  Digite um endereço de e-mail, como ana@exemplo.com.
+</p>`}</code></pre>
+
+<Quiz client:visible strings={quiz.pt} locale="pt-BR" completeEvent={completeEvent} />

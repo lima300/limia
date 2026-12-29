@@ -1,0 +1,88 @@
+---
+import { Alert } from "@limia-ds/react";
+import { Quiz } from "../Quiz";
+import ContrastScale from "./ContrastScale.astro";
+import { quiz } from "./strings";
+
+interface Props {
+  completeEvent: string;
+}
+const { completeEvent } = Astro.props;
+---
+<p>
+  Light gray text on white looks refined in a mockup on a bright monitor. On a phone in the sun, on a cheap screen, or for
+  someone whose eyesight is changing with age, it isn't there. Low contrast text is the most common accessibility failure that
+  automated tools find on the web: WebAIM's yearly analysis of a million home pages detects it on most of them, year after year.
+</p>
+
+<ContrastScale
+  thresholds={["3:1 large text, controls", "4.5:1 body text (AA)", "7:1 AAA"]}
+  pairs={["Lime on white, 1.48:1", "Muted text, 4.65:1", "Primary text, 17.57:1"]}
+  ends={["1:1", "21:1"]}
+  caption="A contrast scale from 1:1 to 21:1, spaced logarithmically. Marks at 3:1 for large text and controls, 4.5:1 for body text at level AA, and 7:1 for level AAA. Three LIMIA pairs sit on it: lime on white at 1.48:1, below every minimum; muted text at 4.65:1, just above 4.5:1; primary text at 17.57:1."
+/>
+
+<h2>Reading the ratio</h2>
+<p>
+  A contrast ratio compares how much light two colors give off, from 1:1 (the same color) to 21:1 (black on white). It ignores
+  hue: a red and a green of similar lightness score close to 1:1, however different they look to most people. WCAG 2.2 sets
+  the minimums at level AA:
+</p>
+<ul>
+  <li><strong>4.5:1</strong> for text (1.4.3, Contrast (Minimum)).</li>
+  <li><strong>3:1</strong> for large text: 24px or more, or 18.66px bold.</li>
+  <li><strong>3:1</strong> for what you need to see to use a control or read a graphic: a field's border, a checkbox, an icon with no text, a line in a chart (1.4.11, Non-text Contrast).</li>
+</ul>
+<p>
+  Level AAA asks for 7:1 for text (1.4.6), worth aiming for in long reading. Disabled controls, logos and pure decoration are
+  exempt. Placeholder text is not: if it says something, it needs 4.5:1 like any other text.
+</p>
+
+<h2>Same color, different job</h2>
+<p>
+  A ratio belongs to a pair, not to a color. LIMIA's lime, <code>#BDE33A</code>, is 1.48:1 on white: unreadable as text.
+  Behind dark green text, the same lime reaches 12.40:1. That's why, in LIMIA's light theme, lime is a background, a highlight
+  or an underline, and never text.
+</p>
+<p>
+  So check each pair you actually use, in every theme. A gray that passes on white can fail on the gray panel next to it, and
+  a dark theme is a whole new set of pairs. And treat the minimum as a floor, not a goal: a thin font at 14px can pass 4.5:1
+  and still be hard to read.
+</p>
+
+<h2>Color is never the only signal</h2>
+<p>
+  About 1 in 12 men and 1 in 200 women have a color vision deficiency, most often with reds and greens that look alike. A red
+  border on a wrong field, green for "paid" and red for "late", a link told apart from text only by its color: each one hides
+  information from them, and from anyone reading in grayscale or in bright sun. WCAG 1.4.1, Use of Color, asks for a second
+  signal:
+</p>
+<ul>
+  <li>Errors: an icon and a message, not just a red border.</li>
+  <li>Status: a word or a shape next to the color, like "Paid" and "Late".</li>
+  <li>Links in a paragraph: an underline.</li>
+  <li>Charts: labels or patterns on top of the colors.</li>
+</ul>
+<p>
+  A quick test: turn on a grayscale filter (most operating systems have one in their accessibility settings). Anything that
+  stops making sense was carried by color alone. Chrome DevTools can also simulate color vision deficiencies, in the
+  Rendering panel.
+</p>
+
+<Alert tone="info" title="In practice">
+  LIMIA calculates every text and control color pair in light and dark, in every theme, and the build fails if one drops below
+  its minimum. Muted text, the lightest text LIMIA allows, sits at 4.65:1 on the page. A field with an error gets an icon, a
+  message linked with <code>aria-describedby</code> and <code>aria-invalid</code>, so the error never depends on red.
+</Alert>
+
+<pre class="code"><code>{`<label for="email">Email</label>
+<input id="email" type="email"
+       aria-invalid="true" aria-describedby="email-error">
+
+<!-- The second signal: an icon and words, not only a red border. -->
+<p id="email-error" class="field-error">
+  <svg aria-hidden="true">…</svg>
+  Enter an email address, like ana@example.com.
+</p>`}</code></pre>
+
+<Quiz client:visible strings={quiz.en} locale="en-US" completeEvent={completeEvent} />

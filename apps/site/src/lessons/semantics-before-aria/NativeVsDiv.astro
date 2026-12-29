@@ -1,0 +1,46 @@
+---
+// "Corte" illustration: a native button and a div styled to look the same,
+// with what each one gives. 1.5px strokes; only the native button can take
+// focus, so only it wears the polpa ring. The caption describes it.
+interface Props {
+  labels: { save: string; rows: [string, string, string, string] };
+  caption: string;
+}
+const { labels, caption } = Astro.props;
+const rows = labels.rows.map((text, i) => ({ text, y: 166 + i * 32 }));
+---
+<figure class="illustration">
+  <svg viewBox="0 0 640 300" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="1" y="1" width="638" height="298" rx="16" stroke-opacity="0.35" />
+    <path d="M320 24 V276" stroke-opacity="0.35" />
+    <g fill="currentColor" stroke="none" font-size="15" text-anchor="middle" style="font-family: var(--lm-font-family-mono)">
+      <text x="168" y="46">&lt;button&gt;</text>
+      <text x="472" y="46">&lt;div&gt;</text>
+    </g>
+    <!-- The two look the same. Only the button takes focus: outline plus halo. -->
+    <rect x="81" y="65" width="174" height="58" rx="12" stroke="var(--lm-color-focus-halo)" stroke-width="6" />
+    <rect x="84" y="68" width="168" height="52" rx="10" stroke="var(--lm-color-brand-polpa)" stroke-width="3" />
+    <rect x="88" y="72" width="160" height="44" rx="8" />
+    <rect x="392" y="72" width="160" height="44" rx="8" />
+    <g fill="currentColor" stroke="none" font-size="15" text-anchor="middle">
+      <text x="168" y="99">{labels.save}</text>
+      <text x="472" y="99">{labels.save}</text>
+    </g>
+    <!-- What each one gives: a check for the button, a dash for the div. -->
+    {rows.map(({ y }) => (
+      <>
+        <path d={`M48 ${y - 5} l5 5 l10 -11`} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d={`M354 ${y - 4} h12`} stroke-width="2" stroke-linecap="round" />
+      </>
+    ))}
+    <g fill="currentColor" stroke="none" font-size="14">
+      {rows.map(({ text, y }) => (
+        <>
+          <text x="72" y={y}>{text}</text>
+          <text x="378" y={y}>{text}</text>
+        </>
+      ))}
+    </g>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>

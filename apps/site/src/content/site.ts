@@ -224,8 +224,8 @@ export const landing = {
     },
     learn: {
       eyebrow: "Learn",
-      title: "Lessons on accessible interfaces",
-      lead: "Short, free lessons, in English and Portuguese. Each one ends with something you can use the same day.",
+      title: "Lessons on modern frontend",
+      lead: "Short, free lessons, in English and Portuguese, starting with accessibility. Each one ends with something you can use the same day.",
       all: "All lessons",
     },
     next: {
@@ -334,8 +334,8 @@ export const landing = {
     },
     learn: {
       eyebrow: "Aprenda",
-      title: "Aulas sobre interfaces acessíveis",
-      lead: "Aulas curtas e gratuitas, em português e inglês. Cada uma termina com algo que você pode usar no mesmo dia.",
+      title: "Aulas de frontend moderno",
+      lead: "Aulas curtas e gratuitas, em português e inglês, começando pela acessibilidade. Cada uma termina com algo que você pode usar no mesmo dia.",
       all: "Todas as aulas",
     },
     next: {
@@ -356,23 +356,45 @@ export const landing = {
 /** The /learn/ index. */
 export const learnPage = {
   en: {
-    metaTitle: "Learn accessible interfaces · LIMIA",
+    metaTitle: "Learn modern frontend · LIMIA",
     metaDescription:
-      "Free, short lessons on accessible interfaces from the LIMIA design system: visible focus, semantics, contrast and more, in English and Portuguese.",
+      "Free, short lessons on modern frontend from the LIMIA design system, starting with accessibility: visible focus, semantics, contrast and more, in English and Portuguese.",
     eyebrow: "Learn",
-    title: "Accessible interfaces, one lesson at a time",
-    lead: "A free track on the ideas behind LIMIA. Each lesson takes a few minutes and ends with a quick quiz.",
+    title: "Modern frontend, one lesson at a time",
+    lead: "Free tracks on how interfaces are built today, from HTML to AI, with accessibility in every lesson. Each lesson takes a few minutes and ends with a quick quiz.",
+    track: {
+      title: "Track 1: Accessibility",
+      lead: "Who can use what you build? Eight lessons, ending with an audit of a real page.",
+    },
+    planned: {
+      title: "Next tracks",
+      lead: "Planned in this order. Each one opens with a question and ends with something you build.",
+      eyebrow: (track: number, lessons: number) => `Track ${track} · ${lessons} lessons`,
+      builds: "You build",
+      badge: "Planned",
+    },
     breadcrumbLabel: "Breadcrumb",
     home: "Home",
     labels: { lesson: "Lesson", available: "Available", soon: "Coming soon", minutes: "min" },
   },
   pt: {
-    metaTitle: "Aprenda interfaces acessíveis · LIMIA",
+    metaTitle: "Aprenda frontend moderno · LIMIA",
     metaDescription:
-      "Aulas curtas e gratuitas sobre interfaces acessíveis, do design system LIMIA: foco visível, semântica, contraste e mais, em português e inglês.",
+      "Aulas curtas e gratuitas de frontend moderno, do design system LIMIA, começando pela acessibilidade: foco visível, semântica, contraste e mais, em português e inglês.",
     eyebrow: "Aprenda",
-    title: "Interfaces acessíveis, uma aula de cada vez",
-    lead: "Uma trilha gratuita sobre as ideias por trás da LIMIA. Cada aula leva poucos minutos e termina com um quiz rápido.",
+    title: "Frontend moderno, uma aula de cada vez",
+    lead: "Trilhas gratuitas sobre como se fazem interfaces hoje, do HTML à IA, com acessibilidade em todas as aulas. Cada aula leva poucos minutos e termina com um quiz rápido.",
+    track: {
+      title: "Trilha 1: Acessibilidade",
+      lead: "Quem consegue usar o que você faz? Oito aulas, terminando com a auditoria de uma página real.",
+    },
+    planned: {
+      title: "Próximas trilhas",
+      lead: "Planejadas nesta ordem. Cada uma abre com uma pergunta e termina com algo que você constrói.",
+      eyebrow: (track: number, lessons: number) => `Trilha ${track} · ${lessons} aulas`,
+      builds: "Você constrói",
+      badge: "Planejada",
+    },
     breadcrumbLabel: "Trilha de navegação",
     home: "Início",
     labels: { lesson: "Aula", available: "Disponível", soon: "Em breve", minutes: "min" },

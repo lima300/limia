@@ -1,7 +1,9 @@
 ---
-// The /learn/ page: the whole accessibility track, in one language.
+// The /learn/ page, in one language: the accessibility track, lesson by
+// lesson, then the tracks planned after it.
 import { LessonCard } from "../components/LessonCard";
-import { lessons } from "../content/lessons";
+import { TrackCard } from "../components/TrackCard";
+import { lessons, tracks } from "../content/lessons";
 import { learnPage, type Locale, paths } from "../content/site";
 import Page from "../layouts/Page.astro";
 
@@ -25,11 +27,28 @@ const t = learnPage[locale];
         <h1 class="display-md" id="learn-title">{t.title}</h1>
         <p class="lead">{t.lead}</p>
       </div>
-      <ul class="card-list">
-        {lessons[locale].map((lesson) => (
-          <li><LessonCard lesson={lesson} labels={t.labels} headingLevel={2} /></li>
-        ))}
-      </ul>
+      <section aria-labelledby="track-title" class="track">
+        <div class="track__header">
+          <h2 class="track__title" id="track-title">{t.track.title}</h2>
+          <p>{t.track.lead}</p>
+        </div>
+        <ul class="card-list">
+          {lessons[locale].map((lesson) => (
+            <li><LessonCard lesson={lesson} labels={t.labels} headingLevel={3} /></li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="planned-title" class="track">
+        <div class="track__header">
+          <h2 class="track__title" id="planned-title">{t.planned.title}</h2>
+          <p>{t.planned.lead}</p>
+        </div>
+        <ul class="card-list">
+          {tracks[locale].map((track, i) => (
+            <li><TrackCard track={track} eyebrow={t.planned.eyebrow(i + 2, track.lessons)} labels={t.planned} /></li>
+          ))}
+        </ul>
+      </section>
     </div>
   </section>
 </Page>
