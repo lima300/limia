@@ -1,0 +1,10 @@
+---
+import LessonLayout from "../../lessons/LessonLayout.astro";
+import Body from "../../lessons/semantics-before-aria/Body.en.astro";
+import { paths, strings } from "../../lessons/semantics-before-aria/strings";
+
+const event = "limia:lesson-complete:semantics-before-aria";
+---
+<LessonLayout lessonId="semantics-before-aria" lesson={2} locale="en" strings={strings.en} hrefs={paths} completeEvent={event}>
+  <Body completeEvent={event} />
+</LessonLayout>

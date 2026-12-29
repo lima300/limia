@@ -201,7 +201,7 @@ const jsonLd = [
         <p class="lead">{t.learn.lead}</p>
       </div>
       <ul class="card-list">
-        {lessons[locale].map((lesson) => (
+        {lessons[locale].filter((lesson) => lesson.href).map((lesson) => (
           <li><LessonCard lesson={lesson} labels={labels} /></li>
         ))}
       </ul>

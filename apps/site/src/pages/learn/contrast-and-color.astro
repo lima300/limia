@@ -1,0 +1,10 @@
+---
+import LessonLayout from "../../lessons/LessonLayout.astro";
+import Body from "../../lessons/contrast-and-color/Body.en.astro";
+import { paths, strings } from "../../lessons/contrast-and-color/strings";
+
+const event = "limia:lesson-complete:contrast-and-color";
+---
+<LessonLayout lessonId="contrast-and-color" lesson={3} locale="en" strings={strings.en} hrefs={paths} completeEvent={event}>
+  <Body completeEvent={event} />
+</LessonLayout>

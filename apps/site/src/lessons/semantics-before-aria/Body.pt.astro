@@ -1,0 +1,97 @@
+---
+import { Alert } from "@limia-ds/react";
+import { Quiz } from "../Quiz";
+import NativeVsDiv from "./NativeVsDiv.astro";
+import { quiz } from "./strings";
+
+interface Props {
+  completeEvent: string;
+}
+const { completeEvent } = Astro.props;
+---
+<p>
+  Um botão feito com <code>div</code> pode ficar idêntico a um de verdade. Mas não é um. O Tab pula ele, Enter e Espaço não
+  fazem nada, e o leitor de tela lê "Salvar" como texto comum, sem indicar que ele faz alguma coisa. Um
+  <code>&lt;button&gt;</code> de verdade ganha tudo isso de graça, do navegador, antes de você escrever uma linha de JavaScript.
+</p>
+
+<NativeVsDiv
+  labels={{ save: "Salvar", rows: ["Recebe foco com Tab", "Funciona com Enter e Espaço", "Anunciado como botão", "Pode ser desabilitado"] }}
+  caption="Dois botões Salvar com a mesma aparência. À esquerda, um elemento button nativo: recebe foco com Tab, funciona com Enter e Espaço, é anunciado como botão e pode ser desabilitado, e mostra o anel de foco lima. À direita, uma div com os mesmos estilos: não tem nenhuma dessas quatro coisas."
+/>
+
+<h2>O que um elemento nativo dá de graça</h2>
+<p>
+  Todo elemento tem um papel, o role (o que ele é), um nome (como ele se chama) e, se for um controle, um estado (marcado,
+  expandido, desabilitado). O navegador publica isso na árvore de acessibilidade, uma segunda versão da página que leitores
+  de tela, controle por voz e acionadores leem no lugar dos pixels. Os elementos nativos preenchem essa árvore do jeito certo
+  e trazem o comportamento que vem com o papel deles:
+</p>
+<ul>
+  <li><code>&lt;button&gt;</code> recebe foco, funciona com Enter e Espaço, pode ficar <code>disabled</code> e envia o formulário, a não ser que tenha <code>type="button"</code>.</li>
+  <li><code>&lt;a href&gt;</code> recebe foco, segue com Enter, pode abrir em nova aba e mostra o endereço. Link leva a algum lugar; botão faz alguma coisa.</li>
+  <li><code>&lt;input&gt;</code>, <code>&lt;select&gt;</code> e <code>&lt;textarea&gt;</code> ganham o nome de um <code>&lt;label&gt;</code>, e clicar no rótulo foca o campo.</li>
+  <li>Títulos e landmarks (<code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>) são o que quem usa leitor de tela percorre para se localizar, como quem enxerga passa os olhos pela página.</li>
+</ul>
+
+<h2>Estrutura também é semântica</h2>
+<p>
+  Uma página feita de <code>div</code>s e texto em negrito parece organizada e soa como um parágrafo só. Dê à página um
+  <code>h1</code> e depois níveis de título em ordem, sem pular, para que o sumário faça sentido sozinho. Coloque o conteúdo
+  principal em <code>&lt;main&gt;</code>, a navegação em <code>&lt;nav&gt;</code> e as listas em <code>&lt;ul&gt;</code> ou
+  <code>&lt;ol&gt;</code>: o leitor de tela diz "lista, 8 itens" antes do primeiro. É o critério 1.3.1 da WCAG, Informações e
+  Relações: o que o layout mostra, o código precisa dizer.
+</p>
+
+<h2>Quando ARIA ajuda</h2>
+<p>
+  ARIA (Accessible Rich Internet Applications) é um conjunto de atributos que muda o que entra na árvore de acessibilidade. Não
+  muda mais nada: nem foco, nem teclado, nem comportamento. É exatamente para isso que serve, quando o HTML não tem uma palavra
+  para o que você quer dizer:
+</p>
+<ul>
+  <li>Um nome que a tela não mostra: um botão só com ícone precisa de <code>aria-label="Fechar"</code>.</li>
+  <li>Um estado que o HTML não tem: <code>aria-expanded</code> num botão que abre um painel, <code>aria-current="page"</code> no link da página atual.</li>
+  <li>Uma relação: <code>aria-describedby</code> liga uma dica ou uma mensagem de erro ao campo.</li>
+  <li>Um anúncio: uma região viva (<code>role="status"</code>) lê "Salvo" em voz alta sem mover o foco.</li>
+  <li>Um componente que o HTML não tem, como abas, menu ou combobox. ARIA dá os papéis; você constrói o comportamento de teclado que cada papel promete.</li>
+</ul>
+
+<h2>Quando ARIA atrapalha</h2>
+<p>
+  A primeira regra de ARIA, no próprio guia do W3C, é usar um elemento nativo quando existe um que faz o que você precisa. Um
+  role é uma promessa: <code>role="button"</code> diz ao leitor de tela "isto é um botão", e aí o Tab pula e o Enter não faz
+  nada. Os jeitos mais comuns de ARIA quebrar uma página:
+</p>
+<ul>
+  <li>Um role sem o comportamento: <code>&lt;div role="button"&gt;</code> ainda precisa de <code>tabindex="0"</code> e de tratar Enter e Espaço. Um <code>&lt;button&gt;</code> já tem tudo isso.</li>
+  <li>Um role que apaga outro: <code>&lt;h2 role="button"&gt;</code> deixa de ser título e some da lista de títulos.</li>
+  <li><code>aria-hidden="true"</code> em algo focável: quem usa teclado cai num elemento que o leitor de tela diz que não existe.</li>
+  <li>Um <code>aria-label</code> que contradiz o texto visível: quem usa controle por voz diz "clicar em Enviar", mas o nome do botão é "Submeter formulário", e nada acontece (critério 2.5.3 da WCAG, Rótulo no Nome).</li>
+</ul>
+<p>
+  A análise anual da WebAIM com um milhão de páginas iniciais encontra, ano após ano, mais erros nas páginas que usam ARIA do
+  que nas que não usam. ARIA não causa os erros sozinha, mas costuma vir junto com componentes personalizados que não fazem o
+  que seus roles prometem.
+</p>
+
+<Alert tone="info" title="Na prática">
+  Os componentes da LIMIA partem do elemento nativo. Button renderiza um <code>&lt;button&gt;</code> e ButtonLink um
+  <code>&lt;a&gt;</code>, então fazer e ir continuam diferentes no código. IconButton exige um <code>label</code>, que vira o
+  nome dele. Abas, Menu e Combobox, que o HTML não tem, são construídos sobre React Aria, que traz os papéis e o comportamento
+  de teclado que eles prometem.
+</Alert>
+
+<pre class="code"><code>{`<!-- Parece um botão. Não é: sem foco, sem teclado, sem role. -->
+<div class="button" onclick="salvar()">Salvar</div>
+
+<!-- É um: o Tab chega nele, Enter e Espaço acionam,
+     e o leitor de tela diz "Salvar, botão". -->
+<button type="button" onclick="salvar()">Salvar</button>
+
+<!-- ARIA onde o HTML não tem palavra: o estado do painel que ele abre. -->
+<button type="button" aria-expanded="false" aria-controls="filtros">
+  Filtros
+</button>`}</code></pre>
+
+<Quiz client:visible strings={quiz.pt} locale="pt-BR" completeEvent={completeEvent} />

@@ -1,51 +1,36 @@
-// The lesson page's own strings, outside the body text, in both languages.
-// The header, footer and breadcrumbs come from src/content/site.ts.
+// Lesson 1's page strings and quiz, in both languages. The track, progress
+// and navigation strings are shared, in ../strings.ts.
 
 import type { Locale } from "../../content/site";
+import type { LessonText, QuizText } from "../strings";
 
 export const paths: Record<Locale, string> = {
   en: "/learn/visible-focus/",
   pt: "/pt/learn/visible-focus/",
 };
 
-export const strings = {
+export const strings: LessonText = {
   en: {
     metaTitle: "Visible focus: why it matters and how to do it well · LIMIA",
     metaDescription:
       "Lesson 1 of the accessibility track: who relies on the focus indicator, why it disappears, and three rules to keep it visible on any background.",
-    topic: "Accessibility",
     current: "Visible focus",
-    progressLabel: "Track progress",
-    progressText: (lesson: number, total: number) => `Lesson ${lesson} of ${total}`,
-    complete: "Lesson complete. One more, at your own pace.",
     titleLead: "Visible focus:",
     titleRest: "why it matters and how to do it well",
     meta: "12 min · beginner",
-    lessonNavLabel: "Lessons",
-    previous: "All lessons",
-    next: "Next: Semantics before ARIA",
-    nextSoon: "coming soon",
   },
   pt: {
     metaTitle: "Foco visível: por que importa e como fazer bem · LIMIA",
     metaDescription:
       "Aula 1 da trilha de acessibilidade: quem depende do indicador de foco, por que ele some e três regras para mantê-lo visível em qualquer fundo.",
-    topic: "Acessibilidade",
     current: "Foco visível",
-    progressLabel: "Progresso na trilha",
-    progressText: (lesson: number, total: number) => `Aula ${lesson} de ${total}`,
-    complete: "Aula concluída. Mais uma no seu ritmo.",
     titleLead: "Foco visível:",
     titleRest: "por que importa e como fazer bem",
     meta: "12 min · iniciante",
-    lessonNavLabel: "Aulas",
-    previous: "Todas as aulas",
-    next: "Próxima: Semântica antes de ARIA",
-    nextSoon: "em breve",
   },
-} as const;
+};
 
-export const quiz = {
+export const quiz: QuizText = {
   en: {
     legend: "Quick quiz",
     question: "A focus ring sits around a dark green button on a white page. What must it contrast with, at 3:1 or more?",
@@ -82,6 +67,4 @@ export const quiz = {
     wrong:
       "O contorno pode sumir num fundo de cor parecida. Por isso ele precisa de 3:1 contra as cores ao lado dele: o botão e a página em volta. Tente de novo.",
   },
-} as const;
-
-export type QuizStrings = (typeof quiz)[Locale];
+};

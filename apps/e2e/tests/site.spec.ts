@@ -41,6 +41,39 @@ test("the lesson quiz explains wrong answers and completes the lesson with the r
   await expect(bar).toHaveAttribute("aria-valuenow", "1");
 });
 
+for (const lesson of [
+  { path: "/learn/semantics-before-aria/", wrong: /role="button"/, almost: /A role only changes/, right: /title a link/ },
+  { path: "/learn/contrast-and-color/", wrong: /borders need 7:1/, almost: /Borders and other parts/, right: /A second signal/ },
+]) {
+  test(`the quiz on ${lesson.path} explains the chosen wrong answer, then completes`, async ({ page }) => {
+    await page.goto(lesson.path);
+    const quiz = page.locator("form.quiz");
+    await quiz.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => !document.querySelector("astro-island[ssr]"));
+
+    await quiz.getByRole("radio", { name: lesson.wrong }).check();
+    await quiz.getByRole("button", { name: "Check answer" }).click();
+    await expect(quiz.getByText(lesson.almost)).toBeVisible();
+
+    await quiz.getByRole("radio", { name: lesson.right }).check();
+    await quiz.getByRole("button", { name: "Check answer" }).click();
+    await expect(quiz.getByText("Right.")).toBeVisible();
+    await expect(page.getByRole("progressbar", { name: "Track progress" })).toHaveAttribute("aria-valuenow", /^[23]$/);
+  });
+}
+
+test("each lesson links the previous and next ones", async ({ page }) => {
+  await page.goto("/learn/visible-focus/");
+  const nav = page.getByRole("navigation", { name: "Lessons" });
+  await nav.getByRole("link", { name: "Next: Semantics before ARIA" }).click();
+  await expect(page).toHaveURL(/\/learn\/semantics-before-aria\/$/);
+  await nav.getByRole("link", { name: "Next: Contrast and color" }).click();
+  await expect(page).toHaveURL(/\/learn\/contrast-and-color\/$/);
+  await expect(nav.getByText("Next: Keyboard patterns (coming soon)")).toBeVisible();
+  await nav.getByRole("link", { name: "Previous: Semantics before ARIA" }).click();
+  await expect(page).toHaveURL(/\/learn\/semantics-before-aria\/$/);
+});
+
 test("the landing page links its Portuguese version", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("design system");

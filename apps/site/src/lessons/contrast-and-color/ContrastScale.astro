@@ -1,0 +1,45 @@
+---
+// "Corte" illustration: the contrast scale from 1:1 to 21:1, spaced by the
+// logarithm of the ratio, with the WCAG minimums above the line and three
+// LIMIA pairs below it. 1.5px strokes; the lime pair is the polpa dot.
+// The caption describes it.
+interface Props {
+  /** Thresholds, low to high: 3:1, 4.5:1, 7:1. */
+  thresholds: [string, string, string];
+  /** LIMIA pairs: lime on white, muted text, primary text. */
+  pairs: [string, string, string];
+  ends: [string, string];
+  caption: string;
+}
+const { thresholds, pairs, ends, caption } = Astro.props;
+
+const left = 48;
+const width = 544;
+const x = (ratio: number) => left + (width * Math.log(ratio)) / Math.log(21);
+const axis = 112;
+const marks = [3, 4.5, 7].map((ratio, i) => ({ x: x(ratio), top: 30 + i * 24, label: thresholds[i]! }));
+const dots = [1.48, 4.65, 17.57].map((ratio, i) => ({ x: x(ratio), label: pairs[i]! }));
+---
+<figure class="illustration">
+  <svg viewBox="0 0 640 184" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="1" y="1" width="638" height="182" rx="16" stroke-opacity="0.35" />
+    <path d={`M${left} ${axis} H${left + width}`} />
+    <path d={`M${left} ${axis - 6} V${axis + 6} M${left + width} ${axis - 6} V${axis + 6}`} />
+    {marks.map((mark) => <path d={`M${mark.x} ${mark.top} V${axis}`} stroke-dasharray="3 4" />)}
+    <g fill="currentColor" stroke="none" font-size="13">
+      {marks.map((mark) => <text x={mark.x + 6} y={mark.top + 6}>{mark.label}</text>)}
+      <text x={left} y={axis + 22}>{ends[0]}</text>
+      <text x={left + width} y={axis + 22} text-anchor="end">{ends[1]}</text>
+    </g>
+    <!-- Three LIMIA pairs on the scale. -->
+    <circle cx={dots[0]!.x} cy={axis} r="6" fill="var(--lm-color-brand-polpa)" />
+    <circle cx={dots[1]!.x} cy={axis} r="6" fill="currentColor" />
+    <circle cx={dots[2]!.x} cy={axis} r="6" fill="currentColor" />
+    <g fill="currentColor" stroke="none" font-size="13" text-anchor="middle">
+      <text x={dots[0]!.x + 24} y={axis + 48}>{dots[0]!.label}</text>
+      <text x={dots[1]!.x} y={axis + 48}>{dots[1]!.label}</text>
+      <text x={dots[2]!.x - 30} y={axis + 48}>{dots[2]!.label}</text>
+    </g>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>

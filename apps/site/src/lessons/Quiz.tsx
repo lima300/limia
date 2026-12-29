@@ -18,6 +18,7 @@ type Result = "right" | "wrong" | null;
 export function Quiz({ strings, locale, completeEvent }: QuizProps) {
   const [answer, setAnswer] = useState<string>();
   const [result, setResult] = useState<Result>(null);
+  const [checked, setChecked] = useState<string>();
   const [missing, setMissing] = useState(false);
 
   const check = (event: FormEvent) => {
@@ -28,9 +29,12 @@ export function Quiz({ strings, locale, completeEvent }: QuizProps) {
       return;
     }
     const right = answer === strings.answer;
+    setChecked(answer);
     setResult(right ? "right" : "wrong");
     if (right) window.dispatchEvent(new CustomEvent(completeEvent));
   };
+
+  const explanation = strings.options.find((option) => option.value === checked)?.explain ?? strings.wrong;
 
   return (
     <LimiaProvider locale={locale}>
@@ -55,7 +59,7 @@ export function Quiz({ strings, locale, completeEvent }: QuizProps) {
         {/* Always in the page, so screen readers announce what appears in it. */}
         <div aria-live="polite">
           {result === "right" && <Alert tone="success" title={strings.rightTitle}>{strings.right}</Alert>}
-          {result === "wrong" && <Alert tone="warning" title={strings.wrongTitle}>{strings.wrong}</Alert>}
+          {result === "wrong" && <Alert tone="warning" title={strings.wrongTitle}>{explanation}</Alert>}
         </div>
       </form>
     </LimiaProvider>

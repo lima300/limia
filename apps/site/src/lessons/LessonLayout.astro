@@ -1,37 +1,29 @@
 ---
 import Page from "../layouts/Page.astro";
 import Progress from "./Progress.astro";
-import { TRACK_LENGTH } from "../content/lessons";
+import { lessons, TRACK_LENGTH } from "../content/lessons";
 import { learnPage, type Locale, paths } from "../content/site";
+import { type LessonStrings, trackStrings } from "./strings";
 import "../styles/lesson.css";
 
 interface Props {
   lessonId: string;
   lesson: number;
   locale: Locale;
-  strings: {
-    metaTitle: string;
-    metaDescription: string;
-    topic: string;
-    current: string;
-    progressLabel: string;
-    progressText: (lesson: number, total: number) => string;
-    complete: string;
-    titleLead: string;
-    titleRest: string;
-    meta: string;
-    lessonNavLabel: string;
-    previous: string;
-    next: string;
-    nextSoon: string;
-  };
+  strings: LessonStrings;
   /** This lesson in each language. */
   hrefs: Record<Locale, string>;
   completeEvent: string;
 }
 
-const { lessonId, lesson, locale, strings: t, hrefs, completeEvent } = Astro.props;
+const { lessonId, lesson, locale, strings: page, hrefs, completeEvent } = Astro.props;
 const learn = learnPage[locale];
+const track = trackStrings[locale];
+const t = { ...track, ...page };
+// The short name: "Visible focus: why it matters…" → "Visible focus".
+const short = (title: string) => title.split(":")[0]!;
+const previous = lessons[locale].find((l) => l.number === lesson - 1 && l.href);
+const next = lessons[locale].find((l) => l.number === lesson + 1);
 ---
 <Page locale={locale} title={t.metaTitle} description={t.metaDescription} hrefs={hrefs}>
   <div class="lesson-bar">
@@ -68,8 +60,14 @@ const learn = learnPage[locale];
 
   <nav class="lesson-nav" aria-label={t.lessonNavLabel}>
     <div class="container container--prose lesson-nav__inner">
-      <a href={paths.learn[locale]} class="lesson-nav__link"><span aria-hidden="true">←</span> {t.previous}</a>
-      <span class="lesson-nav__soon">{t.next} <span class="lesson-nav__badge">({t.nextSoon})</span></span>
+      {previous
+        ? <a href={previous.href} class="lesson-nav__link"><span aria-hidden="true">←</span> {t.previous(short(previous.title))}</a>
+        : <a href={paths.learn[locale]} class="lesson-nav__link"><span aria-hidden="true">←</span> {t.allLessons}</a>}
+      {next?.href
+        ? <a href={next.href} class="lesson-nav__link">{t.next(short(next.title))} <span aria-hidden="true">→</span></a>
+        : next
+          ? <span class="lesson-nav__soon">{t.next(short(next.title))} <span class="lesson-nav__badge">({t.nextSoon})</span></span>
+          : <a href={paths.learn[locale]} class="lesson-nav__link">{t.allLessons} <span aria-hidden="true">→</span></a>}
     </div>
   </nav>
 </Page>

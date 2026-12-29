@@ -30,6 +30,7 @@ Documentation, code and comments are in English; only the README also has a Port
 | 12 | [Tech stack and decisions](docs/12-tech-stack.md) | Each technology chosen and why; open decisions |
 | 13 | [Storybook stories](docs/13-storybook-stories.md) | How every story is laid out: description, centered cards, one titled card per variant |
 | 14 | [Release review](docs/14-release-review.md) | Each checklist item with its evidence, and the status of each audit gap for 1.0 |
+| 15 | [Learning plan](docs/15-learning-plan.md) | The lessons at `/learn/`: 13 tracks on modern frontend, lesson by lesson, and what a lesson needs to ship |
 | — | [Architecture decision records](docs/adr/README.md) | Monorepo, computed tokens, CSS layers and proposed decisions |
 | — | [Colors and contrast (generated)](docs/generated/colors-and-contrast.md) | Every step in HEX and OKLCH; pairs checked in the LIMIA and test themes |
 

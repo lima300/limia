@@ -124,7 +124,7 @@ The first product is the AI playground from the [original project](../README.md#
 **Decisions:**
 - **Reading:** `body-lg` (18px), line height 1.65, 66-character column, Atkinson Hyperlegible Next.
 - **Progress as training, without being childish:** the consistency of sport. A bar with a polpa tip; when the lesson is complete, the bar fills with `ease-emphasis` and "Aula concluída. Mais uma no seu ritmo." ("Lesson complete. One more, at your own pace.") appears. No trophies, competitive points, punishing streaks or confetti.
-- **The track as a journey:** each track opens with a question and ends with something built, like the narrative of a good game.
+- **The track as a journey:** each track opens with a question and ends with something built, like the narrative of a good game. The tracks, lesson by lesson, are in the [learning plan](15-learning-plan.md).
 - **Feedback that teaches:** the right answer explains why; so does the wrong one, without a scolding tone ("Quase. O contorno sozinho pode sumir em fundos escuros; por isso..." / "Almost. The outline alone can disappear on dark backgrounds; that is why...").
 - **Languages:** PT/EN toggle at the top (correct `lang` on each page), consistent with the interest in cultures and languages.
 - **Accessibility:** correct heading structure; illustrations with text descriptions; videos with captions and transcripts; quick quiz operable by keyboard alone.

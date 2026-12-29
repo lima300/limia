@@ -333,6 +333,32 @@
     margin: var(--lm-space-8) 0 0;
   }
 
+  /* A track on the /learn/ page: a sans heading, then its cards. */
+  .track + .track {
+    margin-block-start: var(--lm-space-16);
+  }
+
+  .track__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lm-space-2);
+    margin-block-end: var(--lm-space-6);
+    max-inline-size: 40rem;
+  }
+
+  .track__header p {
+    margin: 0;
+    color: var(--lm-color-text-secondary);
+  }
+
+  .track__title {
+    margin: 0;
+    font-size: var(--lm-typography-heading-lg-font-size);
+    font-weight: var(--lm-typography-heading-lg-font-weight);
+    line-height: var(--lm-typography-heading-lg-line-height);
+    letter-spacing: var(--lm-typography-heading-lg-letter-spacing);
+  }
+
   .section__header .section__more {
     margin-block-start: var(--lm-space-3);
   }
